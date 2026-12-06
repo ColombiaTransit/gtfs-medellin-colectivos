@@ -186,8 +186,8 @@
     "Subject": "",
     "Category": "",
     "Version": "3.5.0",
-    "AntialiasingMode": "Fast",
-    "TextAntialiasingMode": "Force",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "None",
     "Keywords": "VC_Transporte,MapServer"
   },
   "supportsQueryDomains": true,
@@ -212,7 +212,7 @@
     "uwkid": 9001
   },
   "maxSelectionCount": 2000,
-  "maxRecordCount": 2000,
+  "maxRecordCount": 1000,
   "maxImageHeight": 4096,
   "maxImageWidth": 4096,
   "supportedExtensions": "",

@@ -169,7 +169,7 @@
   "canScaleSymbols": false,
   "hasLabels": false,
   "capabilities": "Map,Query,Data",
-  "maxRecordCount": 2000,
+  "maxRecordCount": 1000,
   "maxSelectionCount": 2000,
   "supportsStatistics": true,
   "supportsExceedsLimitStatistics": true,
