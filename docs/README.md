@@ -17,7 +17,7 @@ it rather than duplicates.
 | [Tax Maya](taxmaya.md) | Regular GTFS | 11 routes, all frequency-based |
 | [Metrosán](metrosan.md) | Regular GTFS | 11 routes, all frequency-based (1 with a marked partial assumption) |
 | [Transacoop](transacoop.md) | Regular GTFS | 9 routes, 8 frequency-based (provisional number-order match), 1 spatial-only |
-| [Transporte Medellín Castilla](castilla.md) | Regular GTFS | 34 routes, 1,251 stops, **spatial-only** (no frequency source; not in Gaceta 4325) |
+| [Transporte Medellín Castilla](castilla.md) | Regular GTFS | 34 routes, 11 frequency-based from 2025 act (Res. 202550076162), 23 spatial-only |
 | [Expreso Campo Valdés](campovaldes.md) | Regular GTFS | 7 routes, 5 frequency-based from Gaceta (2 provisional), 2 spatial-only; hours assumed 03:00–22:00 (marked) |
 | [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, all frequency-based from Gaceta with real hours (3 provisional variants) |
 | [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
@@ -29,3 +29,4 @@ it rather than duplicates.
 | [Copatra](copatra.md) | Regular GTFS | 12 routes, 1 frequency-based (112, 6A), 11 spatial-only (6F/6H: Moovit only) |
 | [Flota la Milagrosa](milagrosa.md) | Regular GTFS | 7 routes, 5 frequency-based (2 provisional variants + 1 ambiguous title), 2 spatial-only (register holds) |
 | [Flota la V](flotalav.md) | Regular GTFS | 5 routes, **spatial-only** (097 on hold, 096 no ficha) |
+| [Palenque Robledal](palenque.md) | Regular GTFS | 22 routes, 16 frequency-based from 2025 act (Res. 202550088689; matches probable/provisional), 6 spatial-only |

@@ -1,0 +1,434 @@
+# Palenque Robledal - route mapping + 2025 official intervals
+# Build: python scripts/build_gtfs_arcgis.py data/palenque_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (22 routes, sistema 2A).
+# Frequencies: Resolución 202550088689 de 2025 (30 Oct 2025, Gaceta 5694,
+# ASTREA), which restructured the whole Palenque network, as transcribed in
+#   data/resolutions/palenque_2025_official_route_service_intervals.csv
+# Old ArcGIS -> new legal route candidates from
+#   data/resolutions/palenque_2025_old_arcgis_to_new_legal_route_candidates.csv
+# Only ArcGIS routes with exactly ONE candidate get trips. multiple_possible
+# routes and the eliminated 253iAR Ramal stay spatial-only. The register marks
+# no old->new mapping as geometry-verified, so every match is probable
+# (same user code) or provisional (name/family only) - stated in route_desc.
+# Where two old ArcGIS routes map to one merged 2025 route (260-1 Córdoba/Torres,
+# 260-2 Clínica/Brisas) the legal interval is applied to each (may overstate).
+#
+# Period model (same as data/castilla_route_mapping.yml): span start - 04:30
+# and 20:30 - span end at the extreme-valley (PVE) maximum, 04:30 - 20:30 at the
+# midday-valley (PVM) maximum; peak not modelled (no clock times in the act).
+
+operator:
+  empresa: "Palenque Robledal"
+  agency_id: "palenque"
+  agency_name: "Palenque Robledal"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-palenque"
+
+routes:
+  - id_ruta: 90067
+    codigo: "250R"
+    legal_route_code: "250-3"
+    legal_route_name: "Robledales"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 250-3 Robledales (Robledales family). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:10-22:10 PP/PVE/PVM 8/15/8"
+        windows:
+          - {horario_inicio: "04:10:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 15}
+      sabado:
+        raw: "04:10-22:10 PP/PVE/PVM 10/18/10"
+        windows:
+          - {horario_inicio: "04:10:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 18}
+      domingo:
+        raw: "04:40-19:20 PP/PVE/PVM 13/24/13"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "19:20:00", headway_min: 13}
+
+  - id_ruta: 90068
+    codigo: "250iVF"
+    legal_route_code: "250-1i"
+    legal_route_name: "Villa Flora Integrada"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 250-1i Villa Flora Integrada (close name match but new route geometry not compared). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:20 PP/PVE/PVM 6/15/6"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 6}
+          - {horario_inicio: "20:30:00", horario_fin: "23:20:00", headway_min: 15}
+      sabado:
+        raw: "04:00-23:20 PP/PVE/PVM 7/18/7"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 7}
+          - {horario_inicio: "20:30:00", horario_fin: "23:20:00", headway_min: 18}
+      domingo:
+        raw: "04:40-21:50 PP/PVE/PVM 10/24/10"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "21:50:00", headway_min: 24}
+
+  - id_ruta: 90069
+    codigo: "250iR"
+    legal_route_code: "250-2i"
+    legal_route_name: "Robledales Integrada"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 250-2i Robledales Integrada (likely integrated Robledales family). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:30 PP/PVE/PVM 7/20/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:30:00", headway_min: 20}
+      sabado:
+        raw: "04:00-23:30 PP/PVE/PVM 8/20/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:30:00", headway_min: 20}
+      domingo:
+        raw: "04:40-22:00 PP/PVE/PVM 11/30/13"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 30}
+
+  - id_ruta: 90070
+    codigo: "250VF"
+    legal_route_code: "250-1"
+    legal_route_name: "Villa Flora"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 250-1 Villa Flora (Villa Flora name match). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-22:10 PP/PVE/PVM 8/15/9"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 9}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 15}
+      sabado:
+        raw: "04:00-22:10 PP/PVE/PVM 10/18/11"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 11}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 18}
+      domingo:
+        raw: "04:30-19:15 PP/PVE/PVM 13/24/14"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "19:15:00", headway_min: 14}
+
+  - id_ruta: 90071
+    codigo: "250AH"
+    legal_route_code: "250-4"
+    legal_route_name: "La Huerta"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 250-4 La Huerta (La Huerta name match). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:20-22:10 PP/PVE/PVM 9/20/9"
+        windows:
+          - {horario_inicio: "04:20:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 9}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 20}
+      sabado:
+        raw: "04:20-22:10 PP/PVE/PVM 11/20/11"
+        windows:
+          - {horario_inicio: "04:20:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 11}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 20}
+      domingo:
+        raw: "04:40-19:20 PP/PVE/PVM 14/30/14"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "19:20:00", headway_min: 14}
+
+  - id_ruta: 90072
+    codigo: "250M"
+    legal_route_code: "250-4i"
+    legal_route_name: "Moravia Integrada"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 250-4i Moravia Integrada (possible name only old Moravia versus new Moravia Integrada). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:20 PP/PVE/PVM 9/25/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 25}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:20:00", headway_min: 25}
+      sabado:
+        raw: "04:00-23:20 PP/PVE/PVM 11/20/12"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 12}
+          - {horario_inicio: "20:30:00", horario_fin: "23:20:00", headway_min: 20}
+      domingo:
+        raw: "04:25-22:00 PP/PVE/PVM 14/30/16"
+        windows:
+          - {horario_inicio: "04:25:00", horario_fin: "04:30:00", headway_min: 30}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 16}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 30}
+
+  - id_ruta: 90073
+    codigo: "250AP"
+    legal_route_code: "250-5"
+    legal_route_name: "Pajarito"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 250-5 Pajarito (Pajarito name match urban non integrated). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-22:10 PP/PVE/PVM 8/15/9"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 9}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 15}
+      sabado:
+        raw: "04:00-22:10 PP/PVE/PVM 10/18/11"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 11}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 18}
+      domingo:
+        raw: "04:30-19:20 PP/PVE/PVM 13/24/14"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "19:20:00", headway_min: 14}
+
+  - id_ruta: 90074
+    codigo: "251"
+    legal_route_code: "251"
+    legal_route_name: "Margaritas"
+    match_confidence: probable
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROBABLE: Res. 202550088689/2025, ruta 251 Margaritas (same user code but 2025 geometry still requires check). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "03:50-20:00 PP/PVE/PVM 15/15/15"
+        windows:
+          - {horario_inicio: "03:50:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:00:00", headway_min: 15}
+      sabado:
+        raw: "03:50-20:00 PP/PVE/PVM 18/18/18"
+        windows:
+          - {horario_inicio: "03:50:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:00:00", headway_min: 18}
+      domingo:
+        raw: "04:00-11:50 PP/PVE/PVM 24/24/24"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 24}
+          - {horario_inicio: "04:30:00", horario_fin: "11:50:00", headway_min: 24}
+
+  - id_ruta: 90075
+    codigo: "252"
+    legal_route_code: "252"
+    legal_route_name: "Kennedy"
+    match_confidence: probable
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROBABLE: Res. 202550088689/2025, ruta 252 Kennedy (same user code but 2025 geometry still requires check). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:15-20:50 PP/PVE/PVM 8/10/8"
+        windows:
+          - {horario_inicio: "04:15:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "20:50:00", headway_min: 10}
+      sabado:
+        raw: "04:15-20:50 PP/PVE/PVM 10/12/10"
+        windows:
+          - {horario_inicio: "04:15:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "20:50:00", headway_min: 12}
+      domingo:
+        raw: "05:00-18:40 PP/PVE/PVM 13/16/13"
+        windows:
+          - {horario_inicio: "05:00:00", horario_fin: "18:40:00", headway_min: 13}
+
+  - id_ruta: 90078
+    codigo: "253iA"
+    legal_route_code: "253-i"
+    legal_route_name: "Aures Integrada"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 253-i Aures Integrada (name family Aures Integrada). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:20 PP/PVE/PVM 7/15/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:20:00", headway_min: 15}
+      sabado:
+        raw: "04:00-23:20 PP/PVE/PVM 8/18/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:20:00", headway_min: 18}
+      domingo:
+        raw: "04:40-22:00 PP/PVE/PVM 11/24/13"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 24}
+
+  - id_ruta: 90094
+    codigo: "260CL"
+    legal_route_code: "260-2"
+    legal_route_name: "Clínica / Brisas"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 260-2 Clínica / Brisas (2025 Clínica Brisas merged name). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:40-21:00 PP/PVE/PVM 9/15/9"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 9}
+          - {horario_inicio: "20:30:00", horario_fin: "21:00:00", headway_min: 15}
+      sabado:
+        raw: "04:40-21:00 PP/PVE/PVM 11/18/11"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 11}
+          - {horario_inicio: "20:30:00", horario_fin: "21:00:00", headway_min: 18}
+      domingo:
+        raw: "06:00-17:00 PP/PVE/PVM 14/24/14"
+        windows:
+          - {horario_inicio: "06:00:00", horario_fin: "17:00:00", headway_min: 14}
+
+  - id_ruta: 90095
+    codigo: "260C"
+    legal_route_code: "260-1"
+    legal_route_name: "Córdoba / Torres"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 260-1 Córdoba / Torres (2025 Córdoba Torres merged name). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-22:20 PP/PVE/PVM 6/20/7"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 7}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 20}
+      sabado:
+        raw: "04:00-22:20 PP/PVE/PVM 7/20/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 20}
+      domingo:
+        raw: "04:45-20:40 PP/PVE/PVM 10/30/11"
+        windows:
+          - {horario_inicio: "04:45:00", horario_fin: "20:30:00", headway_min: 11}
+          - {horario_inicio: "20:30:00", horario_fin: "20:40:00", headway_min: 30}
+
+  - id_ruta: 90096
+    codigo: "260i"
+    legal_route_code: "260-i"
+    legal_route_name: "Diamante / Seminario Integrada"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 260-i Diamante / Seminario Integrada (family Diamante Seminario integrated). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:30 PP/PVE/PVM 3/15/5"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 5}
+          - {horario_inicio: "20:30:00", horario_fin: "23:30:00", headway_min: 15}
+      sabado:
+        raw: "04:00-23:30 PP/PVE/PVM 4/18/6"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 6}
+          - {horario_inicio: "20:30:00", horario_fin: "23:30:00", headway_min: 18}
+      domingo:
+        raw: "04:40-22:00 PP/PVE/PVM 5/24/8"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 24}
+
+  - id_ruta: 90097
+    codigo: "260BR"
+    legal_route_code: "260-2"
+    legal_route_name: "Clínica / Brisas"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 260-2 Clínica / Brisas (2025 Clínica Brisas merged name). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:40-21:00 PP/PVE/PVM 9/15/9"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 9}
+          - {horario_inicio: "20:30:00", horario_fin: "21:00:00", headway_min: 15}
+      sabado:
+        raw: "04:40-21:00 PP/PVE/PVM 11/18/11"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 11}
+          - {horario_inicio: "20:30:00", horario_fin: "21:00:00", headway_min: 18}
+      domingo:
+        raw: "06:00-17:00 PP/PVE/PVM 14/24/14"
+        windows:
+          - {horario_inicio: "06:00:00", horario_fin: "17:00:00", headway_min: 14}
+
+  - id_ruta: 90098
+    codigo: "260T"
+    legal_route_code: "260-1"
+    legal_route_name: "Córdoba / Torres"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550088689/2025, ruta 260-1 Córdoba / Torres (2025 Córdoba Torres merged name). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-22:20 PP/PVE/PVM 6/20/7"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 7}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 20}
+      sabado:
+        raw: "04:00-22:20 PP/PVE/PVM 7/20/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 20}
+      domingo:
+        raw: "04:45-20:40 PP/PVE/PVM 10/30/11"
+        windows:
+          - {horario_inicio: "04:45:00", horario_fin: "20:30:00", headway_min: 11}
+          - {horario_inicio: "20:30:00", horario_fin: "20:40:00", headway_min: 30}
+
+  - id_ruta: 90099
+    codigo: "267"
+    legal_route_code: "267"
+    legal_route_name: "Éxito"
+    match_confidence: probable
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_88689_2025.htm"
+    route_desc: "PROBABLE: Res. 202550088689/2025, ruta 267 Éxito (same user code but 2025 geometry still requires check). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:45-20:10 PP/PVE/PVM 13/15/12"
+        windows:
+          - {horario_inicio: "04:45:00", horario_fin: "20:10:00", headway_min: 12}
+      sabado:
+        raw: "04:45-20:10 PP/PVE/PVM 16/18/14"
+        windows:
+          - {horario_inicio: "04:45:00", horario_fin: "20:10:00", headway_min: 14}
+      domingo:
+        raw: "06:00-15:30 PP/PVE/PVM 21/24/19"
+        windows:
+          - {horario_inicio: "06:00:00", horario_fin: "15:30:00", headway_min: 19}
+
+# Spatial-only (no unique 2025 legal route):
+#   90065 250AiP Pajarito integrada: multiple_possible_new_routes
+#   90066 250Aii Tulipanes La Huerta integrada: multiple_possible_new_routes
+#   90076 253D Aures derecha: multiple_possible_new_routes
+#   90077 253I Aures izquierda: multiple_possible_new_routes
+#   90079 253iAR Robledo Aures integrada Ramal: no_separate_2025_authorized_route
+#   90365 250VF_C Villa Flora-Curazao: multiple_possible_new_routes
