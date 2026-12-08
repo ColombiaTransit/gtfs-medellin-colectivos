@@ -1,99 +1,58 @@
 # Metrosán
 
-Builder: `scripts/build_gtfs_metrosan.py` · Output: `gtfs-metrosan.zip`
+Builder: `scripts/build_gtfs_arcgis.py data/metrosan_route_mapping.yml` · Output: `gtfs-metrosan.zip`
 
-**11 routes**, all of Metrosán's known ArcGIS routes, all `frequencies.txt`-based.
-191 real stops, 63 trips.
+**11 routes**, all with frequency-based trips. The feed has 191 stops, 63 trips
+and 136 frequency windows. It serves San Javier and Comuna 13 and is integrated
+with Metro Line B.
 
-## Data sources
+> **Update December 2026:** this feed was first built from Gaceta 4325 (2015)
+> only, with an **assumed** headway for 229i borrowed from 226i. It now uses the
+> newer official acts already transcribed in `data/resolutions/`. The old
+> `build_gtfs_metrosan.py` has been removed.
 
-| Source | What it gives us | Where |
-|---|---|---|
-| Medellín ArcGIS transport layers (`VC_Transporte`) | Current official route geometry (per-direction) + stops (per-direction) for all 11 known Metrosán `id_ruta`s | `scripts/download_medellin_transporte_layers.py`, `raw/medellin_raw/` |
-| Gaceta Oficial N°4325 (Resolución 1042 de 2015) | Real official headway/schedule data for 10 of the 11 routes | `data/metrosan_route_mapping.yml` |
-| `metrosan.co/rutas` (live site, shared directly - Cloudflare Turnstile blocks automated access) | Real current (2026) start/end times for 9 routes, plus a Google My Maps `mid=` per route | `data/metrosan_route_mapping.yml`'s `mid_reference` field |
-| A community Facebook post (Noticias de la Comuna 13) + Metro de Medellín's own published schedule | Real confirmation and hours for the one route (`229i`) missing from the 2015 Gaceta | `data/metrosan_route_mapping.yml` |
+## Sources
 
-`metrosan.co`'s route list page only renders behind a Cloudflare
-Turnstile check — this project's own fetch tooling only ever got a
-"Cargando portal..." loading shell from it, unlike Tax Maya's site.
-Every route's data on this operator came from the person running this
-project pasting real page source directly, not automated scraping.
-
-## The 10 Gaceta-sourced routes
-
-All 10 Ficha Técnica pages confirmed Metrosán directly via their own
-"EMPRESA PRESTA SERVICIO" field, and every codigo matched the ArcGIS
-codigo exactly (aside from trivial spelling, e.g. Gaceta's "Colina" vs.
-ArcGIS's "Colinas") — all rated **confirmed**, the highest confidence
-level used in this project.
-
-Real headways cluster into 3 tiers, not one number for everyone:
-
-| Headway (Día/Sábado → Domingo) | Routes |
+| Routes | Source |
 |---|---|
-| 7 / 7 → 13 min | `225i-1`, `226i`, `227i-1`, `227i-A`, `227i-C`, `228i` |
-| 11 / 11 → 20 min | `226i-D`, `227i-B`, `227iB-2` |
-| 12 / 12 → 22 min | `225i-2` (unique) |
+| 225i-1, 226i, 226i-D, 227i-1, 227i-A, 227i-B, 227i-C, 228i | **Resolución 202550079848/2025** (ASTREA, Gaceta 5671): Metrosán's 2025 restructuring into codes 225-i … 228-i. Crosswalk: `data/resolutions/2025_metrosan_legal_to_arcgis_crosswalk.csv` (strong name plus family code). |
+| 229i Barrio Nuevo | **Resolución 202650039611/2026** (Gaceta 5830): a joint service of Tax Maya, Conducciones América and Metrosán. It is built **once**, here, because ArcGIS assigns 90377 to Metrosán. This **replaces the earlier assumption**. |
+| 225i-2 Colinas, 227iB-2 Socorro | Not in the 2025 table, so the feed uses the **Gaceta 4325 (2015)** fichas as visually verified in `data/resolutions/gaceta_4325_visual_verified.csv` (DÍA interval, general window). |
 
-Only the Gaceta's "DÍA" (normal) headway is used, never "HMD" (likely
-peak-hour) — same reasoning as every other operator in this project:
-no clock-time boundaries are ever stated for when peak hours apply. A
-general web claim that peak headway across this whole 8A system runs
-"8 to 15 minutes" was checked against these real numbers (Metrosán's
-own peak figures run 5-8 minutes, somewhat tighter) — treated as a
-loose sanity check, not a source, since it's coarser than what the
-Gaceta already gives per route and doesn't solve the peak-hour
-clock-time problem either.
+Geometry and stops come from Medellín ArcGIS `VC_Transporte/6` + `/5`. The
+2025 act prints its values once per legal route and leaves the return-direction
+row blank. The values are applied to both ArcGIS directions; they are not doubled.
 
-## `229i` "Barrio Nuevo" — the one route with a real, marked assumption
+## Routes
 
-Not in the Gaceta at all (confirmed by full-text search across all 336
-pages; its `id_ruta`, 90377, is notably higher than the other 10's
-90307-90316 range, consistent with having been added to the network
-after 2015). A real community Facebook post confirms this directly —
-announcing it as *"una nueva ruta integrada al metro"* — and gives
-real operational context: weekend/holiday dispatches sync to the
-Metro's own first/last train rather than a fixed schedule, rather than
-this being an unexplained gap in this project's research.
+| ArcGIS | Source | Weekday (raw) | Sunday/holiday (raw) |
+|---|---|---|---|
+| 225i-1 (90307) | Res. 202550079848/2025 ruta 225-i 20 DE JULIO | 04:15-23:25 PP/PVE/PVM 5/10/8 | 04:45-22:30 PP/PVE/PVM 8/16/13 |
+| 225i-2 (90308) | Gaceta 4325 Res. 1154/2015 p.198 ficha 225-i2 COLINA | 04:30-23:00 DÍA 12 | 04:30-23:00 DÍA 22 |
+| 226i (90309) | Res. 202550079848/2025 ruta 226-1i EL SALADO | 04:07-23:25 PP/PVE/PVM 5/10/8 | 04:39-22:30 PP/PVE/PVM 8/16/13 |
+| 226i-D (90310) | Res. 202550079848/2025 ruta 226-2i EL DEPÓSITO | 04:46-23:00 PP/PVE/PVM 13/15/15 | 05:15-20:00 PP/PVE/PVM 21/24/24 |
+| 227i-1 (90311) | Res. 202550079848/2025 ruta 227-4i QUINTAS | 04:07-23:25 PP/PVE/PVM 5/10/8 | 04:39-22:30 PP/PVE/PVM 8/16/13 |
+| 227i-A (90312) | Res. 202550079848/2025 ruta 227-1i LAS PEÑITAS | 04:07-23:25 PP/PVE/PVM 6/10/8 | 04:39-22:30 PP/PVE/PVM 10/16/13 |
+| 227i-B (90313) | Res. 202550079848/2025 ruta 227-2i LA GABRIELA | 04:30-23:25 PP/PVE/PVM 11/15/15 | 05:30-22:30 PP/PVE/PVM 18/24/24 |
+| 227iB-2 (90314) | Gaceta 4325 Res. 1154/2015 p.210 ficha 227-iB2 SOCORRO | 04:30-23:00 DÍA 11 | 04:30-23:00 DÍA 20 |
+| 227i-C (90315) | Res. 202550079848/2025 ruta 227-3i LA CASETA | 04:10-23:25 PP/PVE/PVM 5/10/8 | 04:39-22:30 PP/PVE/PVM 8/16/13 |
+| 228i (90316) | Res. 202550079848/2025 ruta 228-i CONQUISTADORES | 04:15-23:25 PP/PVE/PVM 5/10/8 | 04:39-22:30 PP/PVE/PVM 8/16/13 |
+| 229i (90377) | Res. 202650039611/2026 ruta 229-i Barrio Nuevo / Barrio Estación | 4:07-23:25 PP/PVE/PVM 6/10/8 | 4:39-22:30 PP/PVE/PVM 10/20/15 |
 
-Built with a **deliberately marked partial assumption**, per the
-project owner's explicit request:
-- **Hours are real**: weekday/Saturday (04:07 AM–11:15 PM) confirmed
-  via `metrosan.co` and the Facebook post; Sunday/holiday (05:00
-  AM–10:00 PM) corrected to match Metro Línea B's own real, genuinely
-  different Sunday schedule (confirmed directly from
-  metrodemedellin.gov.co) rather than reusing weekday's hours, since
-  the operator is documented as syncing to Metro's own timing.
-- **Headway is assumed**: borrowed from `226i` (Salado), not confirmed
-  for this route specifically. This is the only route in this
-  project's entire dataset where a headway number isn't route-specific
-  real data.
-- This caveat is written directly into the GTFS output itself
-  (`routes.txt`'s `route_desc` field), not just this doc, so it stays
-  visible to anyone consuming the feed. The build script also prints
-  an explicit `WARNING` for this route during generation.
+The 2025/2026 values are maximum intervals for the peak (PP), extreme valley
+(PVE) and midday valley (PVM). The model is the same as in
+[castilla.md](castilla.md): PVE before 04:30 and after 20:30, PVM from 04:30 to
+20:30, and no peak.
 
-One real, separate bug this route exposed: its "Destino-Origen"
-direction has only 1 real ArcGIS stop — too few for a usable GTFS
-trip. The builder now skips trip generation for any direction with
-fewer than 2 stops (stops/shape are still included), rather than
-emitting an invalid trip the validator would flag.
+## Known gaps
 
-## Not cross-validated against the real live-site geometry — yet
+- **229i:** the Destino-Origen direction has only 1 ArcGIS stop, so only the
+  Origen-Destino trips are built.
+- **Earlier 2015 values:** the first version used 7/7/13 for 227i-1 Quintas,
+  but the verified ficha reads 9/9/17. That route now uses the 2025 values, so
+  the mistake no longer affects the feed.
+- metrosan.co's Google My Maps (`mid_reference`) are kept for reference only and are not used.
 
-Unlike Coonatra's `310`/`311` (where cross-checking KML against ArcGIS
-caught a real projection bug), this build uses ArcGIS directly as the
-primary geometry source for all 11 routes. Real Google My Maps `mid=`
-IDs were collected from `metrosan.co`'s individual route pages for 9
-of the 11 routes and are stored in `mid_reference` for future
-reference — not fetched or used to build anything yet.
+## Validation
 
-## Known gaps / next steps
-- Cross-validate the 9 `mid_reference` KMLs against ArcGIS geometry,
-  the same technique that caught a real bug for Coonatra.
-- `225i-2` and `227iB-2` ("Colinas"/"Colina" and "Socorro") aren't
-  currently published on `metrosan.co`'s 9-route list — worth checking
-  periodically whether they're still active.
-- `229i`'s assumed headway could be replaced if a real, route-specific
-  number ever turns up.
+gtfs-validator v8.0.1: **0 errors** (built on `raw/medellin_raw` from 2026-12-06).

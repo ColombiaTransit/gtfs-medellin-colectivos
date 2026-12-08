@@ -105,11 +105,15 @@ routes:
       # ("Laureles Campestre-Estación Santa Lucía") is a clear subset
       # match of ArcGIS's fuller nombre
     empresa: "Tax Maya"
-    source: "Gaceta Oficial N°4325 (2015) - no other source exists for this route"
+    source: "Gaceta Oficial N°4325 (2015), Res. 1154/2015, PDF p. 194 - no other official source exists for this route"
+    # CORRECTED Dec 2026: values were 5/5/3, which is the "FRECUENCIAS DE
+    # OPERACIÓN" HMD row (services per peak hour), not a headway. The
+    # "INTERVALO DE DESPACHO" DÍA row reads 14 / 14 / 26 min - re-read from the
+    # page image and matching data/resolutions/gaceta_4325_visual_verified.csv.
     schedule:
-      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 5}
-      sabado: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 5}
-      domingo: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 3}
+      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 14}
+      sabado: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 14}
+      domingo: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 26}
 
   # --- C23 family: all Gaceta-sourced (2015), one flat horario per
   # route repeated across all 3 day-types, only headway varies.

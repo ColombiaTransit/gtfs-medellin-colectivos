@@ -1,14 +1,9 @@
 name: Build Metrosán GTFS
 
-# Builds the Metrosán GTFS feed from:
-#   - raw/medellin_raw/vc_transporte_rutas.json and
-#     vc_transporte_parada.json - Medellín's official ArcGIS route and
-#     stop data, committed by download-medellin-transporte-layers.yml
-#     (this workflow does NOT re-download it)
-#   - data/metrosan_route_mapping.yml - 11 ArcGIS routes, 10 with Gaceta 4325 (8A) frequencies, 229i with a
-#     marked assumed headway borrowed from 226i
-# Then validates the result with the MobilityData validator.
-# See docs/metrosan.md for sources and decisions. Manual trigger only.
+# Builds the Metrosán GTFS feed from the committed ArcGIS data in raw/medellin_raw/
+# and data/metrosan_route_mapping.yml (Res. 202550079848/2025, Res. 202650039611/2026
+# for 229i, Gaceta 4325 for Colinas/Socorro). Holidays are added by the builder.
+# Validates with the MobilityData validator. See docs/metrosan.md. Manual trigger only.
 
 on:
   workflow_dispatch:
@@ -46,10 +41,8 @@ jobs:
           fi
 
       - name: Build GTFS feed
-        run: python scripts/build_gtfs_metrosan.py
+        run: python scripts/build_gtfs_arcgis.py data/metrosan_route_mapping.yml
 
-      - name: Add Colombian holidays (calendar_dates.txt)
-        run: python scripts/gtfs_holidays.py gtfs-metrosan.zip
 
       - name: Setup Java
         uses: actions/setup-java@v4
