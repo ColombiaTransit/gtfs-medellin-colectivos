@@ -1,0 +1,183 @@
+# Metrosán route mapping: official ArcGIS route identity (Medellín
+# government transport layers, current) cross-referenced against real
+# frequency/technical data from Gaceta Oficial N°4325 (Resolución 1042
+# de 2015, "FICHA TÉCNICA" pages). Same approach as every other 8A-
+# system operator in this project (Coonatra, Tax Maya, Autobuses
+# Poblado Laureles): ArcGIS trusted for geometry/stops, this Gaceta
+# trusted for frequency, since it is 11 years older than the ArcGIS
+# layers. See docs/metrosan.md for the full source breakdown.
+#
+# A real, independent current (2026) geometry source ALSO exists for
+# 9 of these 10 routes - metrosan.co publishes a Google My Maps
+# embed per route (mid= IDs collected directly from the live site,
+# recorded below as `mid_reference` for future cross-validation, the
+# same technique that caught a real geometry bug for Coonatra's
+# 310/311). Per the project owner's explicit direction, ArcGIS is used
+# directly as the primary geometry source here (not cross-validated
+# against these KMLs first, unlike Coonatra) - the mid values are kept
+# for reference/future use, not fetched or used to build anything yet.
+#
+# CONFIDENCE: 10 of the 11 routes below are "confirmed" - each Ficha
+# Técnica page's own "EMPRESA PRESTA SERVICIO" field reads "METROSAN"
+# and the codigo matches the ArcGIS codigo exactly (aside from very
+# minor nombre spelling differences noted per-route, e.g. "Colina" vs
+# ArcGIS's "Colinas"). The 11th, "229i" (Barrio Nuevo), has real,
+# confirmed HOURS but an ASSUMED headway (borrowed from "226i", not
+# confirmed for this route specifically) - see its own entry below and
+# frequency_source/route_desc for why. This is the only route in this
+# file where headway is not from a real, route-specific source - built
+# in anyway per the project owner's explicit request, and marked with
+# a real route_desc field in the GTFS output itself (routes.txt), not
+# just in this comment, so it stays visible to anyone consuming the
+# feed directly.
+#
+# Only the Gaceta's "DÍA" (normal) headway is used, never "HMD" (likely
+# peak-hour) - same reasoning as every other operator in this project:
+# no clock-time boundaries are ever stated for when peak hours apply.
+
+routes:
+  - id_ruta: "90307"
+    codigo: "225i-1"
+    nombre: "20 de Julio"
+    mid_reference: "13aWjxPbPVuOcAf6CCeqFjJ3fTKA_bMQw"
+    longitud_km_gaceta: 3.01
+    schedule:
+      dia_normal: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
+      sabado: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
+      domingo: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 13}
+
+  - id_ruta: "90308"
+    codigo: "225i-2"
+    nombre: "Colina"  # ArcGIS nombre: "Colinas" - minor spelling difference only
+    mid_reference: null  # not currently in metrosan.co's 9 published routes
+    longitud_km_gaceta: 3.48
+    schedule:
+      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 12}
+      sabado: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 12}
+      domingo: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 22}
+
+  - id_ruta: "90309"
+    codigo: "226i"
+    nombre: "Salado"
+    mid_reference: "1ROb8Ss4c3S0svMXwbYYRMCF0MlOD32kD"
+    longitud_km_gaceta: 4.00
+    schedule:
+      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:05:00", headway_min: 7}
+      sabado: {horario_inicio: "04:07:00", horario_fin: "23:05:00", headway_min: 7}
+      domingo: {horario_inicio: "04:07:00", horario_fin: "23:05:00", headway_min: 13}
+
+  - id_ruta: "90310"
+    codigo: "226i-D"
+    nombre: "Depósito"
+    mid_reference: "1TvZ3KcLyJENm9cxH5bl1F_ROCDjINBWz"
+    longitud_km_gaceta: 4.01
+    schedule:
+      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:08:00", headway_min: 11}
+      sabado: {horario_inicio: "04:30:00", horario_fin: "23:08:00", headway_min: 11}
+      domingo: {horario_inicio: "04:30:00", horario_fin: "23:08:00", headway_min: 20}
+
+  - id_ruta: "90311"
+    codigo: "227i-1"
+    nombre: "Quintas"
+    mid_reference: "1FwLT4r1HNenIJSN0v5uGEfF6dT1NS3Ox"
+    longitud_km_gaceta: 5.60
+    schedule:
+      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
+      sabado: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
+      domingo: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 13}
+
+  - id_ruta: "90312"
+    codigo: "227i-A"
+    nombre: "Peñitas"
+    mid_reference: "1p6S5epK000FKzT8wQwpDH579eXBQP45P"
+    longitud_km_gaceta: 5.60
+    schedule:
+      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
+      sabado: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
+      domingo: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 13}
+
+  - id_ruta: "90313"
+    codigo: "227i-B"
+    nombre: "Gabriela"
+    mid_reference: "1m4mU1ZXIbfK5eMwbOMLkYoWujYZoYhYl"
+    longitud_km_gaceta: 3.10
+    schedule:
+      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:05:00", headway_min: 11}
+      sabado: {horario_inicio: "04:30:00", horario_fin: "23:05:00", headway_min: 11}
+      domingo: {horario_inicio: "04:30:00", horario_fin: "23:05:00", headway_min: 20}
+
+  - id_ruta: "90314"
+    codigo: "227iB-2"
+    nombre: "Socorro"
+    mid_reference: null  # not currently in metrosan.co's 9 published routes
+    longitud_km_gaceta: 2.70
+    schedule:
+      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:10:00", headway_min: 11}
+      sabado: {horario_inicio: "04:30:00", horario_fin: "23:10:00", headway_min: 11}
+      domingo: {horario_inicio: "04:30:00", horario_fin: "23:10:00", headway_min: 20}
+
+  - id_ruta: "90315"
+    codigo: "227i-C"
+    nombre: "Caseta"
+    mid_reference: "1LCEnCTiu-vWJhO-iTriAoRELyTzUdbMd"
+    longitud_km_gaceta: 4.80
+    schedule:
+      dia_normal: {horario_inicio: "04:10:00", horario_fin: "23:06:00", headway_min: 7}
+      sabado: {horario_inicio: "04:10:00", horario_fin: "23:06:00", headway_min: 7}
+      domingo: {horario_inicio: "04:10:00", horario_fin: "23:06:00", headway_min: 13}
+
+  - id_ruta: "90316"
+    codigo: "228i"
+    nombre: "Conquistadores"
+    mid_reference: "1qUElV-pXqac4Lhnt60q1BcykjZ_QmdFa"
+    longitud_km_gaceta: 3.81
+    schedule:
+      dia_normal: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
+      sabado: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
+      domingo: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 13}
+
+  - id_ruta: "90377"
+    codigo: "229i"
+    nombre: "Barrio Nuevo"
+    mid_reference: "1n6Zo-CZoMuN4-rpjFiGHQYqv0VP9OfE"
+    frequency_source: "ASSUMED - borrowed from 226i (Salado), not confirmed for this route"
+    route_desc: "Horario real lunes-sabado (metrosan.co + anuncio en Facebook, Noticias de la Comuna 13). Horario domingo/festivo AJUSTADO al horario oficial de Metro Línea B (5:00am-10:00pm), ya que el operador sincroniza despachos con el primer/ultimo tren, no un horario fijo propio. Frecuencia NO confirmada para esta ruta - valor ASUMIDO, igual al de la ruta 226i (Salado)."
+    longitud_km_gaceta: null  # no Ficha Técnica exists for this route - see note below
+    schedule:
+      # Horario for dia_normal/sabado is REAL for this route (confirmed
+      # via metrosan.co and the Facebook announcement, both giving
+      # 04:07 start / 23:15 last departure from Estación San Javier) -
+      # matches Metro Línea B's own Mon-Sat schedule being one single
+      # window (4:30am-11pm), not split by weekday/Saturday, confirmed
+      # directly from metrodemedellin.gov.co/en/travel-with-us/schedule.
+      # Domingo is DIFFERENT: the Facebook post states this route syncs
+      # weekend/holiday dispatches to the Metro's own first/last train,
+      # and Línea B's own real Sunday/holiday hours (5:00am-10:00pm) are
+      # genuinely different from its Mon-Sat hours - so domingo's
+      # horario below uses Línea B's real Sunday window, not a copy of
+      # dia_normal's hours. This is itself an approximation (229i's
+      # actual first/last DISPATCH likely differs slightly from the
+      # train's own arrival time, to allow travel time to/from the
+      # station), not a fully confirmed number - closer to real than
+      # assuming the wrong day-type's hours, but not station-specific
+      # confirmed for this route's own doors. Only headway_min is
+      # borrowed from 226i, per the project owner's explicit request.
+      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:15:00", headway_min: 7}
+      sabado: {horario_inicio: "04:07:00", horario_fin: "23:15:00", headway_min: 7}
+      domingo: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 13}
+
+# PREVIOUSLY spatial-only, now built with a borrowed/assumed frequency
+# per the project owner's explicit request - see the "229i" entry
+# above. Kept here as a record of why: no Ficha Técnica page found
+#   - id_ruta 90377, "229i" "Barrio Nuevo" (mid_reference:
+#     "1n6Zo-CZoMuN4-rpjFiGHQYqv0VP9OfE") - no Ficha Técnica page found
+#     anywhere in the 336-page Gaceta (only 2 mentions found at all, both
+#     in what looks like an unrelated summary/index table, not a route
+#     page). Its id_ruta (90377) is notably higher than the other 10
+#     Metrosán routes (90307-90316), consistent with this route having
+#     been added to the network after the 2015 resolution - real,
+#     current, and published on metrosan.co today, just outside what
+#     this particular document covers. CONFIRMED via a real community
+#     Facebook post (Noticias de la Comuna 13) announcing it as "una
+#     nueva ruta integrada al metro" - independent evidence this route
+#     is genuinely newer than 2015, not a gap in this project's search.

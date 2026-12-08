@@ -1,0 +1,167 @@
+# Cootransmallat route mapping: the operator's own website
+# (cootransmallat.com) explicitly frames its network as 2 real routes
+# (105, 106), each with real DESTINATION variants depending on time of
+# day, not the 8 separate ArcGIS id_ruta entries as 8 independent
+# routes. This file builds 2 GTFS routes, not 8, per the project
+# owner's explicit direction - each ArcGIS id_ruta becomes a trip
+# PATTERN (a geometry + stop set) within one of the 2 real routes,
+# selected by destination/origin, not a route of its own.
+#
+# System is "6F", NOT "8A" - confirmed this operator is entirely
+# outside the Gaceta Oficial N°4325 resolution this project has used
+# for every other 8A-system operator (Coonatra, Tax Maya, Metrosán,
+# Autobuses Poblado Laureles). No equivalent official frequency
+# document has been found for this operator - schedule data here is
+# real (hours), but comes entirely from the operator's own website, not
+# a government resolution.
+#
+# REAL DESTINATIONS (from the website, https://www.cootransmallat.com,
+# fetched directly - not JS-blocked, unlike metrosan.co):
+#   - "Centro - Maturín" ("el palo con el huevo") - main destination,
+#     all day, both routes.
+#   - "Minorista" - daytime destination, until 6:00 PM, both routes.
+#   - "Bolivia" - REPLACES Minorista after 6:00 PM ("Cambio de destino
+#     nocturno") - presented as ONE general rule covering both routes,
+#     not route-specific, in the website's own Horarios section.
+#
+# REAL ARCGIS GEOMETRY -> DESTINATION MAPPING: identified by real,
+# consistent shared endpoints across multiple id_ruta's, not by name
+# alone:
+#   - CR 43B 44-27 (Medellín) is the real shared endpoint for
+#     "Golondrinas" (90247), "El Faro" (90252), AND "Tres Esquinas"
+#     (90254) - confidently identified as Centro-Maturín.
+#   - CR 56C 55-76 (Medellín) is the real shared endpoint for
+#     "Golondrinas - Minorista" (90249) AND "Tres Esquinas - Minorista"
+#     (90255) - confidently identified as Minorista.
+#   - "Golondrinas horario nocturno" (90251) is used as the Bolivia
+#     variant for route 105 - moderately confident, not as certain as
+#     the two above: its own name ("nocturno") lines up with the
+#     website's "night" framing of the Minorista->Bolivia switch, and
+#     its geometry shares a real endpoint (CR 19 64) with "Golondrinas
+#     horario especial" (90250), but this is inference, not a labeled
+#     match the way the other two are.
+#
+# NOT MAPPED TO A DESTINATION - built as its own separate trip pattern:
+#   - "Golondrinas horario especial" (90250): real, distinct geometry
+#     (endpoint near CR 19 64/CR 19 59C), explicitly confirmed as a
+#     legitimate schedule variant by the website's own text ("variaciones
+#     horarias especiales de estas mismas rutas... operan en franjas
+#     horarias específicas según la demanda"), but with no destination
+#     label or specific time window given anywhere - built as a distinct
+#     "Horario Especial" trip pattern under route 105, not excluded, but
+#     not merged into Centro-Maturín/Minorista/Bolivia either.
+#
+# NO REAL GEOMETRY EXISTS for route 106's Bolivia variant, and this is
+# now CONFIRMED as a real absence, not a data gap: the operator's own
+# interactive map only shows a nocturno/Bolivia variant for route 105.
+# This independently matches ArcGIS (no "106 horario nocturno" id_ruta
+# exists) - route 106 genuinely only has 2 real destinations (Centro-
+# Maturín, Minorista), despite the website's Horarios section text
+# describing the Minorista->Bolivia switch as if it were a general rule
+# covering both routes.
+#
+# NO FREQUENCY/HEADWAY DATA EXISTS anywhere for this operator - only
+# real start/end times and the real 6:00 PM destination-switch time.
+# frequencies.txt is built using a single flat headway is NOT used here
+# (unlike every other operator in this project) since no real headway
+# number exists at all - see the builder script for how trips are
+# spaced instead (evenly across each time window, a real assumption,
+# not a confirmed dispatch pattern).
+
+routes:
+  - route_id: "105"
+    route_long_name: "Golondrinas / El Faro - Centro"
+    trip_patterns:
+      - id_ruta: "90247"
+        destino: "Centro - Maturín"
+        origen_nombre: "Golondrinas"
+        window: "todo_el_dia"
+        geometry_confidence: confirmed  # shared real endpoint with 2 other routes
+      - id_ruta: "90252"
+        destino: "Centro - Maturín"
+        origen_nombre: "El Faro"
+        window: "todo_el_dia"
+        geometry_confidence: confirmed
+      - id_ruta: "90249"
+        destino: "Minorista"
+        origen_nombre: "Golondrinas"
+        window: "diurno"  # hasta 6:00 PM
+        geometry_confidence: confirmed  # shared real endpoint with 106's Minorista
+      - id_ruta: "90251"
+        destino: "Bolivia"
+        origen_nombre: "Golondrinas"
+        window: "nocturno"  # despues de 6:00 PM
+        geometry_confidence: moderate  # inferred from "nocturno" naming +
+          # shared endpoint with 90250, not a labeled destination match
+      - id_ruta: "90250"
+        destino: "Horario Especial (destino no confirmado)"
+        origen_nombre: "Golondrinas"
+        window: "especial"  # sin horario especifico confirmado
+        geometry_confidence: real_but_unlabeled  # real, distinct geometry;
+          # confirmed as a legitimate variant by the website's own text,
+          # but with no destination name or specific time window given
+
+  - route_id: "106"
+    route_long_name: "Tres Esquinas - Centro"
+    trip_patterns:
+      - id_ruta: "90254"
+        destino: "Centro - Maturín"
+        origen_nombre: "Tres Esquinas"
+        window: "todo_el_dia"
+        geometry_confidence: confirmed
+      - id_ruta: "90255"
+        destino: "Minorista"
+        origen_nombre: "Tres Esquinas"
+        window: "diurno"
+        geometry_confidence: confirmed
+
+# NOT INCLUDED:
+#   - Route 106 does NOT have a Bolivia/horario nocturno variant -
+#     CONFIRMED, not just an absence of data: the real interactive map
+#     on cootransmallat.com only shows this variant for route 105, and
+#     this independently matches what ArcGIS already showed (no "106
+#     horario nocturno" id_ruta exists at all). The website's Horarios
+#     section text presenting "Minorista->Bolivia" as one general rule
+#     covering both routes is, per this direct confirmation, either
+#     imprecise or describes something that doesn't apply uniformly -
+#     an earlier version of this file built 106's Bolivia trips by
+#     reusing 106's own Minorista geometry as a marked stand-in, based
+#     on that general text; removed once the map directly confirmed
+#     this doesn't reflect a real route.
+#   - "Tres Esquinas - Minorista horario especial" (90256): same
+#     "real but unlabeled variant" situation as 90250, but for route 106
+#     - deliberately left out of this first build rather than doubling
+#     up on unlabeled-variant trip patterns; can be added the same way
+#     90250 was if wanted.
+#
+# REAL OPERATING HOURS (from the website, applies to all 3 named
+# origins uniformly - Golondrinas, El Faro, Tres Esquinas):
+#   Todos los días: 4:00 AM - 11:30 PM
+#   Cambio Minorista->Bolivia: 6:00 PM
+hours:
+  inicio: "04:00:00"
+  fin: "23:30:00"
+  cambio_nocturno: "18:00:00"
+
+# ASSUMED FREQUENCY - explicitly requested by the project owner as a
+# placeholder ("put a frequency in for a bus every 15 minutes for
+# now"), NOT a real, sourced headway for this operator. No real
+# frequency/headway number has been found anywhere for Cootransmallat -
+# not the website, not the Gaceta (this operator's sistema is 6F, not
+# 8A, so it isn't covered by Gaceta Oficial N°4325), not the freight/
+# household O-D survey checked and ruled out as irrelevant. This value
+# should be replaced the moment a real source turns up - it is marked
+# as assumed in the GTFS output itself (routes.txt route_desc), not
+# just in this file.
+assumed_headway_min: 15
+
+# Real time window per trip-pattern "window" tag, used together with
+# assumed_headway_min to build frequencies.txt. "especial" has no
+# confirmed window at all (see 90250's note above) - the full known
+# operating day is used as a rough placeholder for it too, same
+# assumed-not-real status as the headway itself.
+windows:
+  todo_el_dia: {horario_inicio: "04:00:00", horario_fin: "23:30:00"}
+  diurno: {horario_inicio: "04:00:00", horario_fin: "18:00:00"}
+  nocturno: {horario_inicio: "18:00:00", horario_fin: "23:30:00"}
+  especial: {horario_inicio: "04:00:00", horario_fin: "23:30:00"}
