@@ -28,6 +28,7 @@ from math import cos, radians, sqrt
 from pathlib import Path
 
 import yaml
+from gtfs_holidays import add_holiday_calendar_dates
 from pyproj import Transformer
 
 RUTAS_PATH = Path("raw/medellin_raw/vc_transporte_rutas.json")
@@ -278,6 +279,11 @@ def main():
     with (OUT_DIR / "feed_info.txt").open("w", newline="") as fh:
         fh.write("feed_publisher_name,feed_publisher_url,feed_lang\n")
         fh.write("ColombiaTransit,https://github.com/ColombiaTransit,es\n")
+
+    # Colombian holidays: Sunday service runs, weekday/Saturday services don't.
+    n_hol = add_holiday_calendar_dates(OUT_DIR)
+    if n_hol:
+        print(f"Added {n_hol} holiday calendar_dates row(s) (holidays.Colombia).")
 
     with zipfile.ZipFile(ZIP_PATH, "w", zipfile.ZIP_DEFLATED) as zf:
         for f in OUT_DIR.glob("*.txt"):
