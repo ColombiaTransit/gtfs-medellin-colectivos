@@ -39,3 +39,19 @@ it rather than duplicates.
 | [Conducciones América](conduccionesamerica.md) | Regular GTFS | 16 routes, 0 frequency-based, 16 spatial-only |
 | [Cootrabel](cootrabel.md) | Regular GTFS | 2 routes, 1 frequency-based, 1 spatial-only |
 | [Coopetransa](coopetransa.md) | Regular GTFS | 3 routes, 1 frequency-based (069, interval derived from 2023 act counts), 2 spatial-only |
+
+## Holidays (festivos)
+
+Every feed gets Colombian public holidays in `calendar_dates.txt`, through
+`scripts/gtfs_holidays.py`, which uses the [`holidays`](https://pypi.org/project/holidays/)
+package (`holidays.Colombia`, including the Ley Emiliani "observado" Monday moves).
+On a holiday, services that run on Sunday but not on that weekday are **added**,
+and services that run on that weekday but not on Sunday are **removed**. Daily
+services (`Diario`, e.g. TRSC and Cootransmallat) are left unchanged. So on a
+festivo the Sunday/holiday timetable runs, which matches the "DOMINGO Y FESTIVO"
+columns of the official fichas.
+
+- `scripts/build_gtfs_arcgis.py` does this automatically.
+- The older per-operator builders get it from a workflow step:
+  `python scripts/gtfs_holidays.py gtfs-<operator>.zip`.
+

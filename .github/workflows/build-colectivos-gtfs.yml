@@ -47,6 +47,9 @@ jobs:
         if: steps.config_check.outputs.configured == 'true'
         run: python scripts/build_gtfs.py
 
+      - name: Add Colombian holidays (calendar_dates.txt)
+        run: python scripts/gtfs_holidays.py gtfs-medellin-colectivos.zip
+
       - name: Setup Java
         if: steps.config_check.outputs.configured == 'true'
         uses: actions/setup-java@v4

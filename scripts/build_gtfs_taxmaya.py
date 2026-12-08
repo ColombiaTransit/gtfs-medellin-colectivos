@@ -20,10 +20,10 @@ gives clock-time boundaries for when peak hours apply, and guessing
 them isn't this project's practice.
 
 SERVICE PATTERN: 3 real weekly service days are built (weekday,
-Saturday, Sunday) via calendar.txt. "Festivo" (holidays) is NOT built
-as a separate service - it would need calendar_dates.txt with actual
-Colombian holiday dates, which isn't available, and its real values
-matched Sunday's exactly in every Gaceta-sourced route observed.
+Saturday, Sunday) via calendar.txt. "Festivo" (holidays) is not a
+separate service: its real values matched Sunday's in every Gaceta-sourced
+route observed, so scripts/gtfs_holidays.py (run as a workflow step) adds
+calendar_dates.txt rows that run the Sunday service on Colombian holidays.
 
 GEOMETRY: same per-direction ArcGIS approach validated for TRSC and
 Coonatra - each route has 2 directional records (Origen-Destino /

@@ -57,6 +57,9 @@ jobs:
       - name: Build GTFS feed
         run: python scripts/build_gtfs_transacoop.py
 
+      - name: Add Colombian holidays (calendar_dates.txt)
+        run: python scripts/gtfs_holidays.py gtfs-transacoop.zip
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
