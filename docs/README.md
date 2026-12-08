@@ -14,8 +14,8 @@ it rather than duplicates.
 | [Autobuses El Poblado](elpoblado.md) | GTFS-Flex | 11 routes, 4 with real hours |
 | [Coonatra](coonatra.md) | Regular GTFS | 17 routes, mix of literal-time/frequency-based/spatial-only |
 | [TRSC](trsc.md) | Regular GTFS | 21 routes, 554 trips |
-| [Tax Maya](taxmaya.md) | Regular GTFS | 11 routes, all frequency-based |
-| [Metrosán](metrosan.md) | Regular GTFS | 11 routes, all frequency-based (1 with a marked partial assumption) |
+| [Tax Maya](taxmaya.md) | Regular GTFS | 11 routes, all frequency-based (195ii corrected to 14/14/26 min, Dec 2026) |
+| [Metrosán](metrosan.md) | Regular GTFS | 11 routes, all frequency-based: 8 from 2025 act, 229i from 2026 act, 2 from Gaceta 4325 |
 | [Transacoop](transacoop.md) | Regular GTFS | 9 routes, 8 frequency-based (provisional number-order match), 1 spatial-only |
 | [Transporte Medellín Castilla](castilla.md) | Regular GTFS | 34 routes, 11 frequency-based from 2025 act (Res. 202550076162), 23 spatial-only |
 | [Expreso Campo Valdés](campovaldes.md) | Regular GTFS | 7 routes, 5 frequency-based from Gaceta (2 provisional), 2 spatial-only; hours assumed 03:00–22:00 (marked) |

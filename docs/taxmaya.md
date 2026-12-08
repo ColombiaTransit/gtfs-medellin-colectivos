@@ -68,6 +68,13 @@ Given this, `195`/`195i` use the real 2026 screenshot data (richer — real
 per-day-type hours, not just headway), and `195ii` uses the Gaceta data,
 since no other source exists for it at all.
 
+> **Correction (December 2026):** `195ii` was first built every 5 / 5 / 3 minutes
+> (weekday / Saturday / Sunday). Those numbers are the ficha's "FRECUENCIAS DE
+> OPERACIÓN" HMD row, which counts services per peak hour; they are not an
+> interval. The "INTERVALO DE DESPACHO" DÍA row on Gaceta 4325 p. 194 reads
+> **14 / 14 / 26 min** (04:30–23:00). The page image was re-read, and it matches
+> `data/resolutions/gaceta_4325_visual_verified.csv`. The feed now uses these values.
+
 ## The `C23` family — all Gaceta-sourced (2015)
 
 8 routes, all matched to real ArcGIS `id_ruta`s and confirmed as Tax Maya

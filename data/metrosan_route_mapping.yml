@@ -1,183 +1,295 @@
-# Metrosán route mapping: official ArcGIS route identity (Medellín
-# government transport layers, current) cross-referenced against real
-# frequency/technical data from Gaceta Oficial N°4325 (Resolución 1042
-# de 2015, "FICHA TÉCNICA" pages). Same approach as every other 8A-
-# system operator in this project (Coonatra, Tax Maya, Autobuses
-# Poblado Laureles): ArcGIS trusted for geometry/stops, this Gaceta
-# trusted for frequency, since it is 11 years older than the ArcGIS
-# layers. See docs/metrosan.md for the full source breakdown.
+# Metrosán - route mapping (Sistema 8A, San Javier / Comuna 13)
+# Build: python scripts/build_gtfs_arcgis.py data/metrosan_route_mapping.yml
 #
-# A real, independent current (2026) geometry source ALSO exists for
-# 9 of these 10 routes - metrosan.co publishes a Google My Maps
-# embed per route (mid= IDs collected directly from the live site,
-# recorded below as `mid_reference` for future cross-validation, the
-# same technique that caught a real geometry bug for Coonatra's
-# 310/311). Per the project owner's explicit direction, ArcGIS is used
-# directly as the primary geometry source here (not cross-validated
-# against these KMLs first, unlike Coonatra) - the mid values are kept
-# for reference/future use, not fetched or used to build anything yet.
-#
-# CONFIDENCE: 10 of the 11 routes below are "confirmed" - each Ficha
-# Técnica page's own "EMPRESA PRESTA SERVICIO" field reads "METROSAN"
-# and the codigo matches the ArcGIS codigo exactly (aside from very
-# minor nombre spelling differences noted per-route, e.g. "Colina" vs
-# ArcGIS's "Colinas"). The 11th, "229i" (Barrio Nuevo), has real,
-# confirmed HOURS but an ASSUMED headway (borrowed from "226i", not
-# confirmed for this route specifically) - see its own entry below and
-# frequency_source/route_desc for why. This is the only route in this
-# file where headway is not from a real, route-specific source - built
-# in anyway per the project owner's explicit request, and marked with
-# a real route_desc field in the GTFS output itself (routes.txt), not
-# just in this comment, so it stays visible to anyone consuming the
-# feed directly.
-#
-# Only the Gaceta's "DÍA" (normal) headway is used, never "HMD" (likely
-# peak-hour) - same reasoning as every other operator in this project:
-# no clock-time boundaries are ever stated for when peak hours apply.
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (11 routes).
+# Sources (updated Dec 2026, replacing the 2015-only build):
+#   - 8 routes: Resolución 202550079848/2025 (ASTREA, Gaceta 5671) - Metrosán's
+#     2025 restructuring; crosswalk data/resolutions/2025_metrosan_legal_to_arcgis_crosswalk.csv
+#     (strong name + family code). Values printed once per legal route (return
+#     GTPC row blank): applied to both ArcGIS directions, never doubled.
+#   - 229i Barrio Nuevo: Resolución 202650039611/2026 (Gaceta 5830; joint service of
+#     Tax Maya, Conducciones América and Metrosán, built ONCE here because ArcGIS
+#     assigns 90377 to Metrosán). Replaces the earlier ASSUMED headway borrowed from 226i.
+#   - 225i-2 Colinas, 227iB-2 Socorro: not in the 2025 table -> Gaceta 4325 (2015,
+#     Res. 1155) values as visually verified in data/resolutions/gaceta_4325_visual_verified.csv.
+# Period model for 2025/2026 acts: span start - 04:30 and 20:30 - end at the PVE
+# maximum, 04:30 - 20:30 at the PVM maximum; peak not modelled. Current validity of
+# the 2025 act not exhaustively verified (register screen of 2026 acts).
+# mid_reference = metrosan.co Google My Maps id (kept for reference, not used).
+
+operator:
+  empresa: "Metrosan"
+  agency_id: "metrosan"
+  agency_name: "Metrosán"
+  agency_url: "https://www.metrosan.co"
+  output: "gtfs-metrosan"
 
 routes:
-  - id_ruta: "90307"
+  - id_ruta: 90307
     codigo: "225i-1"
-    nombre: "20 de Julio"
+    source_ref: "Res. 202550079848/2025 ruta 225-i 20 DE JULIO"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "13aWjxPbPVuOcAf6CCeqFjJ3fTKA_bMQw"
-    longitud_km_gaceta: 3.01
+    route_desc: "Res. 202550079848/2025, ruta 225-i 20 De Julio: reestructuración 2025 (código antiguo 225i-1). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
-      sabado: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
-      domingo: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 13}
+      dia_normal:
+        raw: "04:15-23:25 PP/PVE/PVM 5/10/8"
+        windows:
+          - {horario_inicio: "04:15:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 10}
+      sabado:
+        raw: "04:16-23:28 PP/PVE/PVM 6/12/10"
+        windows:
+          - {horario_inicio: "04:16:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:28:00", headway_min: 12}
+      domingo:
+        raw: "04:45-22:30 PP/PVE/PVM 8/16/13"
+        windows:
+          - {horario_inicio: "04:45:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
 
-  - id_ruta: "90308"
+  - id_ruta: 90308
     codigo: "225i-2"
-    nombre: "Colina"  # ArcGIS nombre: "Colinas" - minor spelling difference only
-    mid_reference: null  # not currently in metrosan.co's 9 published routes
-    longitud_km_gaceta: 3.48
+    source_ref: "Gaceta 4325 Res. 1154/2015 p.198 ficha 225-i2 COLINA"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204325/4325.pdf"
+    route_desc: "Gaceta Oficial 4325 (Res. 1154/2015), ficha 225-i2 Colina: no figura en la tabla de 2025. Valores de 2015; vigencia actual no confirmada."
     schedule:
-      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 12}
-      sabado: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 12}
-      domingo: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 22}
+      dia_normal:
+        raw: "04:30-23:00 DÍA 12"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 12}
+      sabado:
+        raw: "04:30-23:00 DÍA 12"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 12}
+      domingo:
+        raw: "04:30-23:00 DÍA 22"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 22}
 
-  - id_ruta: "90309"
+  - id_ruta: 90309
     codigo: "226i"
-    nombre: "Salado"
+    source_ref: "Res. 202550079848/2025 ruta 226-1i EL SALADO"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "1ROb8Ss4c3S0svMXwbYYRMCF0MlOD32kD"
-    longitud_km_gaceta: 4.00
+    route_desc: "Res. 202550079848/2025, ruta 226-1i El Salado: reestructuración 2025 (código antiguo 226i). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:05:00", headway_min: 7}
-      sabado: {horario_inicio: "04:07:00", horario_fin: "23:05:00", headway_min: 7}
-      domingo: {horario_inicio: "04:07:00", horario_fin: "23:05:00", headway_min: 13}
+      dia_normal:
+        raw: "04:07-23:25 PP/PVE/PVM 5/10/8"
+        windows:
+          - {horario_inicio: "04:07:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 10}
+      sabado:
+        raw: "04:13-23:28 PP/PVE/PVM 6/12/10"
+        windows:
+          - {horario_inicio: "04:13:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:28:00", headway_min: 12}
+      domingo:
+        raw: "04:39-22:30 PP/PVE/PVM 8/16/13"
+        windows:
+          - {horario_inicio: "04:39:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
 
-  - id_ruta: "90310"
+  - id_ruta: 90310
     codigo: "226i-D"
-    nombre: "Depósito"
+    source_ref: "Res. 202550079848/2025 ruta 226-2i EL DEPÓSITO"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "1TvZ3KcLyJENm9cxH5bl1F_ROCDjINBWz"
-    longitud_km_gaceta: 4.01
+    route_desc: "Res. 202550079848/2025, ruta 226-2i El Depósito: reestructuración 2025 (código antiguo 226i-D). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:08:00", headway_min: 11}
-      sabado: {horario_inicio: "04:30:00", horario_fin: "23:08:00", headway_min: 11}
-      domingo: {horario_inicio: "04:30:00", horario_fin: "23:08:00", headway_min: 20}
+      dia_normal:
+        raw: "04:46-23:00 PP/PVE/PVM 13/15/15"
+        windows:
+          - {horario_inicio: "04:46:00", horario_fin: "20:30:00", headway_min: 15}
+          - {horario_inicio: "20:30:00", horario_fin: "23:00:00", headway_min: 15}
+      sabado:
+        raw: "04:46-20:00 PP/PVE/PVM 16/18/18"
+        windows:
+          - {horario_inicio: "04:46:00", horario_fin: "20:00:00", headway_min: 18}
+      domingo:
+        raw: "05:15-20:00 PP/PVE/PVM 21/24/24"
+        windows:
+          - {horario_inicio: "05:15:00", horario_fin: "20:00:00", headway_min: 24}
 
-  - id_ruta: "90311"
+  - id_ruta: 90311
     codigo: "227i-1"
-    nombre: "Quintas"
+    source_ref: "Res. 202550079848/2025 ruta 227-4i QUINTAS"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "1FwLT4r1HNenIJSN0v5uGEfF6dT1NS3Ox"
-    longitud_km_gaceta: 5.60
+    route_desc: "Res. 202550079848/2025, ruta 227-4i Quintas: reestructuración 2025 (código antiguo 227i-1). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
-      sabado: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
-      domingo: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 13}
+      dia_normal:
+        raw: "04:07-23:25 PP/PVE/PVM 5/10/8"
+        windows:
+          - {horario_inicio: "04:07:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 10}
+      sabado:
+        raw: "04:13-23:28 PP/PVE/PVM 6/12/10"
+        windows:
+          - {horario_inicio: "04:13:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:28:00", headway_min: 12}
+      domingo:
+        raw: "04:39-22:30 PP/PVE/PVM 8/16/13"
+        windows:
+          - {horario_inicio: "04:39:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
 
-  - id_ruta: "90312"
+  - id_ruta: 90312
     codigo: "227i-A"
-    nombre: "Peñitas"
+    source_ref: "Res. 202550079848/2025 ruta 227-1i LAS PEÑITAS"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "1p6S5epK000FKzT8wQwpDH579eXBQP45P"
-    longitud_km_gaceta: 5.60
+    route_desc: "Res. 202550079848/2025, ruta 227-1i Las Peñitas: reestructuración 2025 (código antiguo 227i-A). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
-      sabado: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 7}
-      domingo: {horario_inicio: "04:07:00", horario_fin: "23:03:00", headway_min: 13}
+      dia_normal:
+        raw: "04:07-23:25 PP/PVE/PVM 6/10/8"
+        windows:
+          - {horario_inicio: "04:07:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 10}
+      sabado:
+        raw: "04:10-23:28 PP/PVE/PVM 7/12/10"
+        windows:
+          - {horario_inicio: "04:10:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:28:00", headway_min: 12}
+      domingo:
+        raw: "04:39-22:30 PP/PVE/PVM 10/16/13"
+        windows:
+          - {horario_inicio: "04:39:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
 
-  - id_ruta: "90313"
+  - id_ruta: 90313
     codigo: "227i-B"
-    nombre: "Gabriela"
+    source_ref: "Res. 202550079848/2025 ruta 227-2i LA GABRIELA"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "1m4mU1ZXIbfK5eMwbOMLkYoWujYZoYhYl"
-    longitud_km_gaceta: 3.10
+    route_desc: "Res. 202550079848/2025, ruta 227-2i La Gabriela: reestructuración 2025 (código antiguo 227i-B). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:05:00", headway_min: 11}
-      sabado: {horario_inicio: "04:30:00", horario_fin: "23:05:00", headway_min: 11}
-      domingo: {horario_inicio: "04:30:00", horario_fin: "23:05:00", headway_min: 20}
+      dia_normal:
+        raw: "04:30-23:25 PP/PVE/PVM 11/15/15"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 15}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 15}
+      sabado:
+        raw: "04:31-23:28 PP/PVE/PVM 13/18/18"
+        windows:
+          - {horario_inicio: "04:31:00", horario_fin: "20:30:00", headway_min: 18}
+          - {horario_inicio: "20:30:00", horario_fin: "23:28:00", headway_min: 18}
+      domingo:
+        raw: "05:30-22:30 PP/PVE/PVM 18/24/24"
+        windows:
+          - {horario_inicio: "05:30:00", horario_fin: "20:30:00", headway_min: 24}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 24}
 
-  - id_ruta: "90314"
+  - id_ruta: 90314
     codigo: "227iB-2"
-    nombre: "Socorro"
-    mid_reference: null  # not currently in metrosan.co's 9 published routes
-    longitud_km_gaceta: 2.70
+    source_ref: "Gaceta 4325 Res. 1154/2015 p.210 ficha 227-iB2 SOCORRO"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204325/4325.pdf"
+    route_desc: "Gaceta Oficial 4325 (Res. 1154/2015), ficha 227-iB2 Socorro: no figura en la tabla de 2025. Valores de 2015; vigencia actual no confirmada."
     schedule:
-      dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:10:00", headway_min: 11}
-      sabado: {horario_inicio: "04:30:00", horario_fin: "23:10:00", headway_min: 11}
-      domingo: {horario_inicio: "04:30:00", horario_fin: "23:10:00", headway_min: 20}
+      dia_normal:
+        raw: "04:30-23:00 DÍA 11"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 11}
+      sabado:
+        raw: "04:30-23:00 DÍA 11"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 11}
+      domingo:
+        raw: "04:30-23:00 DÍA 20"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 20}
 
-  - id_ruta: "90315"
+  - id_ruta: 90315
     codigo: "227i-C"
-    nombre: "Caseta"
+    source_ref: "Res. 202550079848/2025 ruta 227-3i LA CASETA"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "1LCEnCTiu-vWJhO-iTriAoRELyTzUdbMd"
-    longitud_km_gaceta: 4.80
+    route_desc: "Res. 202550079848/2025, ruta 227-3i La Caseta: reestructuración 2025 (código antiguo 227i-C). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:10:00", horario_fin: "23:06:00", headway_min: 7}
-      sabado: {horario_inicio: "04:10:00", horario_fin: "23:06:00", headway_min: 7}
-      domingo: {horario_inicio: "04:10:00", horario_fin: "23:06:00", headway_min: 13}
+      dia_normal:
+        raw: "04:10-23:25 PP/PVE/PVM 5/10/8"
+        windows:
+          - {horario_inicio: "04:10:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 10}
+      sabado:
+        raw: "04:10-23:28 PP/PVE/PVM 6/12/10"
+        windows:
+          - {horario_inicio: "04:10:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:28:00", headway_min: 12}
+      domingo:
+        raw: "04:39-22:30 PP/PVE/PVM 8/16/13"
+        windows:
+          - {horario_inicio: "04:39:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
 
-  - id_ruta: "90316"
+  - id_ruta: 90316
     codigo: "228i"
-    nombre: "Conquistadores"
+    source_ref: "Res. 202550079848/2025 ruta 228-i CONQUISTADORES"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_79848_2025.htm"
     mid_reference: "1qUElV-pXqac4Lhnt60q1BcykjZ_QmdFa"
-    longitud_km_gaceta: 3.81
+    route_desc: "Res. 202550079848/2025, ruta 228-i Conquistadores: reestructuración 2025 (código antiguo 228i). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      dia_normal: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
-      sabado: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 7}
-      domingo: {horario_inicio: "04:15:00", horario_fin: "23:08:00", headway_min: 13}
+      dia_normal:
+        raw: "04:15-23:25 PP/PVE/PVM 5/10/8"
+        windows:
+          - {horario_inicio: "04:15:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 10}
+      sabado:
+        raw: "04:16-23:28 PP/PVE/PVM 6/12/10"
+        windows:
+          - {horario_inicio: "04:16:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:28:00", headway_min: 12}
+      domingo:
+        raw: "04:39-22:30 PP/PVE/PVM 8/16/13"
+        windows:
+          - {horario_inicio: "04:39:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
 
-  - id_ruta: "90377"
+  - id_ruta: 90377
     codigo: "229i"
-    nombre: "Barrio Nuevo"
+    source_ref: "Res. 202650039611/2026 ruta 229-i Barrio Nuevo / Barrio Estación"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/R_SMMED_39611_2026.htm"
     mid_reference: "1n6Zo-CZoMuN4-rpjFiGHQYqv0VP9OfE"
-    frequency_source: "ASSUMED - borrowed from 226i (Salado), not confirmed for this route"
-    route_desc: "Horario real lunes-sabado (metrosan.co + anuncio en Facebook, Noticias de la Comuna 13). Horario domingo/festivo AJUSTADO al horario oficial de Metro Línea B (5:00am-10:00pm), ya que el operador sincroniza despachos con el primer/ultimo tren, no un horario fijo propio. Frecuencia NO confirmada para esta ruta - valor ASUMIDO, igual al de la ruta 226i (Salado)."
-    longitud_km_gaceta: null  # no Ficha Técnica exists for this route - see note below
+    route_desc: "Res. 202650039611/2026, ruta 229-i Barrio Nuevo: servicio conjunto Tax Maya, Conducciones América y Metrosán. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
     schedule:
-      # Horario for dia_normal/sabado is REAL for this route (confirmed
-      # via metrosan.co and the Facebook announcement, both giving
-      # 04:07 start / 23:15 last departure from Estación San Javier) -
-      # matches Metro Línea B's own Mon-Sat schedule being one single
-      # window (4:30am-11pm), not split by weekday/Saturday, confirmed
-      # directly from metrodemedellin.gov.co/en/travel-with-us/schedule.
-      # Domingo is DIFFERENT: the Facebook post states this route syncs
-      # weekend/holiday dispatches to the Metro's own first/last train,
-      # and Línea B's own real Sunday/holiday hours (5:00am-10:00pm) are
-      # genuinely different from its Mon-Sat hours - so domingo's
-      # horario below uses Línea B's real Sunday window, not a copy of
-      # dia_normal's hours. This is itself an approximation (229i's
-      # actual first/last DISPATCH likely differs slightly from the
-      # train's own arrival time, to allow travel time to/from the
-      # station), not a fully confirmed number - closer to real than
-      # assuming the wrong day-type's hours, but not station-specific
-      # confirmed for this route's own doors. Only headway_min is
-      # borrowed from 226i, per the project owner's explicit request.
-      dia_normal: {horario_inicio: "04:07:00", horario_fin: "23:15:00", headway_min: 7}
-      sabado: {horario_inicio: "04:07:00", horario_fin: "23:15:00", headway_min: 7}
-      domingo: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 13}
+      dia_normal:
+        raw: "4:07-23:25 PP/PVE/PVM 6/10/8"
+        windows:
+          - {horario_inicio: "04:07:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 10}
+      sabado:
+        raw: "4:10-23:25 PP/PVE/PVM 7/12/10"
+        windows:
+          - {horario_inicio: "04:10:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:25:00", headway_min: 12}
+      domingo:
+        raw: "4:39-22:30 PP/PVE/PVM 10/20/15"
+        windows:
+          - {horario_inicio: "04:39:00", horario_fin: "20:30:00", headway_min: 15}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 20}
 
-# PREVIOUSLY spatial-only, now built with a borrowed/assumed frequency
-# per the project owner's explicit request - see the "229i" entry
-# above. Kept here as a record of why: no Ficha Técnica page found
-#   - id_ruta 90377, "229i" "Barrio Nuevo" (mid_reference:
-#     "1n6Zo-CZoMuN4-rpjFiGHQYqv0VP9OfE") - no Ficha Técnica page found
-#     anywhere in the 336-page Gaceta (only 2 mentions found at all, both
-#     in what looks like an unrelated summary/index table, not a route
-#     page). Its id_ruta (90377) is notably higher than the other 10
-#     Metrosán routes (90307-90316), consistent with this route having
-#     been added to the network after the 2015 resolution - real,
-#     current, and published on metrosan.co today, just outside what
-#     this particular document covers. CONFIRMED via a real community
-#     Facebook post (Noticias de la Comuna 13) announcing it as "una
-#     nueva ruta integrada al metro" - independent evidence this route
-#     is genuinely newer than 2015, not a gap in this project's search.
