@@ -1,0 +1,49 @@
+# Coopetransa - route mapping
+# Build: python scripts/build_gtfs_arcgis.py data/coopetransa_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (3 routes). The stop layer also
+# spells this operator with a trailing space; the builder strips whitespace.
+#
+# 069 El Jardín (90238): Resolución 202350107467 de 2023 (28 Dec 2023, amends
+# 201750008183; Sistema 6E, convenio TRESCOOP 6E: Coopetransa, Cootransmon,
+# Cootranscol), as reproduced in Coopetransa's 2023 management report (p. 23) and
+# transcribed in data/resolutions/coopetransa_069_2023_operator_report_legal_fiche.csv:
+#   service 03:00-23:00 all day types
+#   weekday + Saturday: DÍA 228 services/day, HMD 24 services/peak hour
+#   Sunday + holiday:   DÍA 137 services/day, HMD 15 services/peak hour
+# The fiche gives COUNTS, not minutes. Interval DERIVED as span / daily count,
+# rounded up: 1200 min / 228 = 5.3 -> 6 min; 1200 / 137 = 8.8 -> 9 min. One
+# all-day window (peak not modelled: no clock times). The original municipal act
+# itself has not been retrieved - source is the operator's reprint.
+#
+# Spatial-only: 90376 "069 Ramal" El Jardín-La Cima (report gives vehicles only,
+# no separate timetable; applying the family count to both would double it) and
+# 90236 "57" Bello Oriente (no source).
+
+operator:
+  empresa: "Coopetransa"
+  agency_id: "coopetransa"
+  agency_name: "Coopetransa"
+  agency_url: "https://coopetransa.com"
+  output: "gtfs-coopetransa"
+
+routes:
+  - id_ruta: 90238
+    codigo: "069"
+    source_ref: "Res. 202350107467/2023 ficha 069 El Jardín (reproducida en el informe de gestión 2023 de Coopetransa, p. 23)"
+    match_confidence: confirmed
+    source_url: "https://coopetransa.com/wp-content/uploads/2024/05/3-Informe-de-gestion-ano-2023.pdf"
+    route_desc: "Res. 202350107467/2023, ruta 069 El Jardín (según informe de gestión 2023 del operador): 03:00-23:00; 228 servicios/día L-S, 137 domingo/festivo. INTERVALO DERIVADO (lapso / servicios, redondeado): 6 min L-S, 9 min domingo; punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "03:00-23:00 DÍA 228 servicios, HMD 24/h"
+        windows:
+          - {horario_inicio: "03:00:00", horario_fin: "23:00:00", headway_min: 6}
+      sabado:
+        raw: "03:00-23:00 DÍA 228 servicios, HMD 24/h"
+        windows:
+          - {horario_inicio: "03:00:00", horario_fin: "23:00:00", headway_min: 6}
+      domingo:
+        raw: "03:00-23:00 DÍA 137 servicios, HMD 15/h"
+        windows:
+          - {horario_inicio: "03:00:00", horario_fin: "23:00:00", headway_min: 9}

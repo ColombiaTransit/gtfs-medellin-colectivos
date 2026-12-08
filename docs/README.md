@@ -38,3 +38,4 @@ it rather than duplicates.
 | [Cootracovi](cootracovi.md) | Regular GTFS | 3 routes, 1 frequency-based, 2 spatial-only |
 | [Conducciones América](conduccionesamerica.md) | Regular GTFS | 16 routes, 0 frequency-based, 16 spatial-only |
 | [Cootrabel](cootrabel.md) | Regular GTFS | 2 routes, 1 frequency-based, 1 spatial-only |
+| [Coopetransa](coopetransa.md) | Regular GTFS | 3 routes, 1 frequency-based (069, interval derived from 2023 act counts), 2 spatial-only |
