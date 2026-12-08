@@ -1,0 +1,16 @@
+# Conducciones América - all 16 ArcGIS routes spatial-only
+# Build: python scripts/build_gtfs_arcgis.py data/conduccionesamerica_route_mapping.yml
+# The register (medellin_252_schedule_consolidated_2026-11-19.csv) marks every 2015
+# Gaceta 4325 (8A) match for this operator - 201, 201i, 202i, 221A, 221i, 222 - as
+# LATER_OPERATING_ACT_REVIEW_REQUIRED, and the other routes only have Moovit data
+# (not used) or nothing. 240 AL1 Floresta Calasanz (Gaceta 4326) is not linked to an
+# ArcGIS route. So: stops + shapes only, until the later acts are checked.
+
+operator:
+  empresa: "Conducciones América"
+  agency_id: "conduccionesamerica"
+  agency_name: "Conducciones América"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-conduccionesamerica"
+
+routes: []

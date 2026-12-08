@@ -1,0 +1,37 @@
+# Cootracovi - sistema 6D
+# Build: python scripts/build_gtfs_arcgis.py data/cootracovi_route_mapping.yml
+# Source: Gaceta 4327 Res. 1019/2015, ficha 085 LA HONDA (printed 04:00-24:00).
+# Spatial-only: 085 L H MINO (register: minorista variant differs from base 085),
+# 085 L C La Cruz (no source).
+# 2015 values as visually verified in data/resolutions/ (only the "DÍA" interval;
+# HMD not used; Domingo service = Sunday value - the source prints some holiday
+# values that differ, not modelled). Historical, current validity unconfirmed.
+
+operator:
+  empresa: "Cootracovi"
+  agency_id: "cootracovi"
+  agency_name: "Cootracovi"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-cootracovi"
+
+routes:
+  - id_ruta: 90232
+    codigo: "085"
+    source_ref: "Gaceta 4327 Res. 1019/2015 p.538 ficha 085"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/4327.pdf"
+    route_desc: "Gaceta 4327 (Res. 1019/2015, sistema 6D), ficha 085 La Honda: código y nombre idénticos. Horario impreso 04:00-24:00. Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal:
+        raw: "04:00-24:00 DÍA 3"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "24:00:00", headway_min: 3}
+      sabado:
+        raw: "04:00-24:00 DÍA 3"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "24:00:00", headway_min: 3}
+      domingo:
+        raw: "04:00-24:00 DÍA 7"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "24:00:00", headway_min: 7}
+
