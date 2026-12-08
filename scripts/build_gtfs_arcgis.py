@@ -10,6 +10,9 @@ agency_id/name/url, output name) and a `routes:` list. Every ArcGIS route
 of the operator is built with real stops + shapes; routes listed in
 `routes:` with a `schedule` also get frequency-based trips
 (frequencies.txt, relative stop_times at an assumed 18 km/h).
+A day type (dia_normal / sabado / domingo) may be omitted (route does not
+run that day) or hold `windows:` - a list of {horario_inicio, horario_fin,
+headway_min} - for several headway periods in one day.
 Optional per-route keys: route_desc (written to routes.txt, use it to
 mark provisional/assumed data) and frequency_source.
 
@@ -186,7 +189,7 @@ def main():
                     suspicious_stops.append((f"{route_id}_{dir_suffix}", s.get("direccion"), round(snap_dist)))
                 nro_str = str(s["nro_parada"]).replace(".", "_")
                 stop_id = f"{route_id}_{dir_suffix}_{nro_str}_{s['objectid']}"
-                ordered_stops.append({"stop_id": stop_id, "name": s.get("direccion") or stop_id,
+                ordered_stops.append({"stop_id": stop_id, "name": (s.get("direccion") or "").strip() or (s.get("nombre") or "").strip() or f"Parada {s.get('nro_parada')}",
                                        "lat": s["latitud"], "lon": s["longitud"], "dist_along": dist_along})
             ordered_stops.sort(key=lambda x: x["dist_along"])
 
@@ -218,7 +221,12 @@ def main():
             running_time_s = total_len_m / (AVERAGE_SPEED_KMH * 1000 / 3600)
 
             for day_key, service_id in DAY_SERVICE_MAP:
-                day_schedule = route_cfg["schedule"][day_key]
+                day_schedule = route_cfg["schedule"].get(day_key)
+                if not day_schedule:
+                    continue  # route does not operate on this day type
+                # Either one window ({horario_inicio, horario_fin, headway_min})
+                # or several: {windows: [{horario_inicio, horario_fin, headway_min}, ...]}
+                windows = day_schedule.get("windows") or [day_schedule]
                 trip_id = f"{route_id}_{dir_suffix}_{service_id}"
                 trip_rows.append({"route_id": route_id, "service_id": service_id,
                                    "trip_id": trip_id, "shape_id": shape_id})
@@ -229,12 +237,13 @@ def main():
                         "trip_id": trip_id, "stop_id": s["stop_id"], "stop_sequence": seq,
                         "arrival_time": t, "departure_time": t,
                     })
-                frequency_rows.append({
-                    "trip_id": trip_id,
-                    "start_time": day_schedule["horario_inicio"],
-                    "end_time": day_schedule["horario_fin"],
-                    "headway_secs": day_schedule["headway_min"] * 60,
-                })
+                for w in windows:
+                    frequency_rows.append({
+                        "trip_id": trip_id,
+                        "start_time": w["horario_inicio"],
+                        "end_time": w["horario_fin"],
+                        "headway_secs": w["headway_min"] * 60,
+                    })
                 n_trips_built += 1
 
         kind = "frequency-based" if route_cfg else "spatial-only, no schedule source"

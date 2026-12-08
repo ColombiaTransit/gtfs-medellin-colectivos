@@ -18,8 +18,7 @@
 #   - Moovit "Rutas Integradas (Cuenca 2B)": exists, but not used (unreliable per project
 #     policy).
 #
-# POLICY: no assumed frequencies unless the project owner asks for them explicitly.
-# All routes are therefore spatial-only (stops + shapes, no trips) until a source is found.
+# (Original Dec 2026 note: no source found in Gaceta 4325 - superseded below.)
 #
 # To add a route with a schedule, add an entry like:
 #   - id_ruta: 90105
@@ -32,4 +31,313 @@
 #       sabado:     {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 10}
 #       domingo:    {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 20}
 
-routes: []
+# UPDATE (Dec 2026): frequencies now come from the 2025 official act
+# Resolución 202550076162 de 2025 (Secretaría de Movilidad, ASTREA;
+# published in Gaceta 5671), as transcribed in the repository register
+#   data/resolutions/2025_official_service_windows_and_headways_by_day.csv
+# and crosswalked in data/resolutions/2025_castilla_34_legacy_arcgis_reverse_review.csv
+# / 2025_legal_to_arcgis_consolidated_register.csv.
+#
+# The act gives per day type a service span and three MAXIMUM intervals:
+# peak (PP), extreme valley (PVE) and midday valley (PVM). Only the PVE clock
+# boundaries are officially defined (before 04:30 and after 20:30). Model used:
+#   span start - 04:30  -> PVE maximum
+#   04:30 - 20:30       -> PVM maximum (peak not modelled: no clock times)
+#   20:30 - span end    -> PVE maximum
+# Maximum intervals = conservative (real service is at least this frequent).
+# Current 2026 validity not exhaustively verified (register: 25 indexed 2026
+# acts screened). The Anillo / Troncal routes (TRONCAL 4-13 have no values;
+# TRONCAL 65/73 have no defensible ArcGIS 1:1 match) stay spatial-only, as do
+# the 254i/254iB, 261i Der/Izq, 261ii, 263ii, 265 and 280 routes without a
+# defensible 2025 match.
+
+operator:
+  empresa: "Transporte Medellín Castilla"
+  agency_id: "castilla"
+  agency_name: "Transportes Medellín Castilla"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-castilla"
+
+routes:
+  - id_ruta: 90080
+    codigo: "254"
+    legal_route_code: "254"
+    legal_route_name: "Picacho"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "Res. 202550076162/2025, ruta 254 Picacho: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "03:40-21:25 PP/PVE/PVM 6/10/8"
+        windows:
+          - {horario_inicio: "03:40:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "21:25:00", headway_min: 10}
+      sabado:
+        raw: "03:40-21:25 PP/PVE/PVM 7/12/10"
+        windows:
+          - {horario_inicio: "03:40:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "21:25:00", headway_min: 12}
+      domingo:
+        raw: "04:10-20:30 PP/PVE/PVM 10/16/13"
+        windows:
+          - {horario_inicio: "04:10:00", horario_fin: "04:30:00", headway_min: 16}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 13}
+
+  - id_ruta: 90111
+    codigo: "263"
+    legal_route_code: "263"
+    legal_route_name: "12 de octubre"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "Res. 202550076162/2025, ruta 263 12 de octubre: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-21:30 PP/PVE/PVM 6/10/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "21:30:00", headway_min: 10}
+      sabado:
+        raw: "04:00-21:30 PP/PVE/PVM 7/12/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "21:30:00", headway_min: 12}
+      domingo:
+        raw: "04:00-20:00 PP/PVE/PVM 12/16/14"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 16}
+          - {horario_inicio: "04:30:00", horario_fin: "20:00:00", headway_min: 14}
+
+  - id_ruta: 90119
+    codigo: "281"
+    legal_route_code: "281"
+    legal_route_name: "Florencia"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "Res. 202550076162/2025, ruta 281 Florencia: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-21:30 PP/PVE/PVM 6/10/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "21:30:00", headway_min: 10}
+      sabado:
+        raw: "04:00-21:30 PP/PVE/PVM 7/12/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "21:30:00", headway_min: 12}
+      domingo:
+        raw: "04:30-20:00 PP/PVE/PVM 10/16/13"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:00:00", headway_min: 13}
+
+  - id_ruta: 90107
+    codigo: "261"
+    legal_route_code: "261-1"
+    legal_route_name: "López calle 94"
+    match_confidence: probable
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROBABLE: Res. 202550076162/2025, ruta 261-1 López calle 94: coincidencia por nombre (Alfonso López Calle 94). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-21:30 PP/PVE/PVM 6/12/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "21:30:00", headway_min: 12}
+      sabado:
+        raw: "04:00-21:30 PP/PVE/PVM 7/14/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 14}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "21:30:00", headway_min: 14}
+      domingo:
+        raw: "04:00-20:00 PP/PVE/PVM 10/19/13"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 19}
+          - {horario_inicio: "04:30:00", horario_fin: "20:00:00", headway_min: 13}
+
+  - id_ruta: 90116
+    codigo: "270i"
+    legal_route_code: "270-i"
+    legal_route_name: "Gratamira Integrada"
+    match_confidence: probable
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROBABLE: Res. 202550076162/2025, ruta 270-i Gratamira Integrada: coincidencia por nombre (Gratamira). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:00 PP/PVE/PVM 12/20/15"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 15}
+          - {horario_inicio: "20:30:00", horario_fin: "23:00:00", headway_min: 20}
+      sabado:
+        raw: "04:00-23:00 PP/PVE/PVM 15/20/15"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 20}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 15}
+          - {horario_inicio: "20:30:00", horario_fin: "23:00:00", headway_min: 20}
+      domingo:
+        raw: "04:30-22:20 PP/PVE/PVM 15/20/20"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 20}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 20}
+
+  - id_ruta: 90122
+    codigo: "283i"
+    legal_route_code: "283-i"
+    legal_route_name: "Estación Acevedo Integrada"
+    match_confidence: probable
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROBABLE: Res. 202550076162/2025, ruta 283-i Estación Acevedo Integrada: coincidencia por nombre (Estación Acevedo). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:00 PP/PVE/PVM 8/15/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:00:00", headway_min: 15}
+      sabado:
+        raw: "04:00-23:00 PP/PVE/PVM 10/18/12"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 18}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 12}
+          - {horario_inicio: "20:30:00", horario_fin: "23:00:00", headway_min: 18}
+      domingo:
+        raw: "04:30-22:20 PP/PVE/PVM 13/15/20"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 20}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 15}
+
+  - id_ruta: 90104
+    codigo: "261A"
+    legal_route_code: "261-2"
+    legal_route_name: "Viejo terminal"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550076162/2025, ruta 261-2 Viejo terminal: código renumerado; coincidencia solo por nombre (Viejo Terminal). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "05:00-20:30 PP/PVE/PVM 15/20/15"
+        windows:
+          - {horario_inicio: "05:00:00", horario_fin: "20:30:00", headway_min: 15}
+      sabado:
+        raw: "05:00-20:30 PP/PVE/PVM 15/20/15"
+        windows:
+          - {horario_inicio: "05:00:00", horario_fin: "20:30:00", headway_min: 15}
+      domingo:
+        raw: "05:40-19:30 PP/PVE/PVM 20/20/20"
+        windows:
+          - {horario_inicio: "05:40:00", horario_fin: "19:30:00", headway_min: 20}
+
+  - id_ruta: 90124
+    codigo: "289"
+    legal_route_code: "289"
+    legal_route_name: "Picacho"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550076162/2025, ruta 289 Picacho: mismo código pero nombre distinto (ArcGIS: Pilarica Calle 96; 2025: Picacho). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-22:00 PP/PVE/PVM 6/10/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 10}
+      sabado:
+        raw: "04:00-22:00 PP/PVE/PVM 7/12/10"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 12}
+      domingo:
+        raw: "04:35-21:00 PP/PVE/PVM 10/16/13"
+        windows:
+          - {horario_inicio: "04:35:00", horario_fin: "20:30:00", headway_min: 13}
+          - {horario_inicio: "20:30:00", horario_fin: "21:00:00", headway_min: 16}
+
+  - id_ruta: 90113
+    codigo: "263i"
+    legal_route_code: "263-1i"
+    legal_route_name: "Estación Tricentenario"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550076162/2025, ruta 263-1i Estación Tricentenario: la ruta legal 263-1i corresponde a dos variantes ArcGIS (263i, 263ii); se aplica solo a 263i. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-22:50 PP/PVE/PVM 5/10/7"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 7}
+          - {horario_inicio: "20:30:00", horario_fin: "22:50:00", headway_min: 10}
+      sabado:
+        raw: "04:00-22:50 PP/PVE/PVM 7/10/16"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 16}
+          - {horario_inicio: "20:30:00", horario_fin: "22:50:00", headway_min: 10}
+      domingo:
+        raw: "04:30-22:20 PP/PVE/PVM 10/14/12"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 12}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 14}
+
+  - id_ruta: 90125
+    codigo: "306A"
+    legal_route_code: "306-2i"
+    legal_route_name: "Circular Noroccidental Antihorario"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550076162/2025, ruta 306-2i Circular Noroccidental Antihorario: se asume Izquierda = sentido antihorario. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "03:30-22:50 PP/PVE/PVM 8/10/15"
+        windows:
+          - {horario_inicio: "03:30:00", horario_fin: "04:30:00", headway_min: 10}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 15}
+          - {horario_inicio: "20:30:00", horario_fin: "22:50:00", headway_min: 10}
+      sabado:
+        raw: "03:30-22:50 PP/PVE/PVM 7/14/10"
+        windows:
+          - {horario_inicio: "03:30:00", horario_fin: "04:30:00", headway_min: 14}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "22:50:00", headway_min: 14}
+      domingo:
+        raw: "03:40-22:30 PP/PVE/PVM 13/15/20"
+        windows:
+          - {horario_inicio: "03:40:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 20}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 15}
+
+  - id_ruta: 90126
+    codigo: "306B"
+    legal_route_code: "306-1i"
+    legal_route_name: "Circular Noroccidental Horario"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    route_desc: "PROVISIONAL: Res. 202550076162/2025, ruta 306-1i Circular Noroccidental Horario: se asume Derecha = sentido horario. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "03:30-23:15 PP/PVE/PVM 10/12/8"
+        windows:
+          - {horario_inicio: "03:30:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "23:15:00", headway_min: 12}
+      sabado:
+        raw: "03:30-23:15 PP/PVE/PVM 7/12/10"
+        windows:
+          - {horario_inicio: "03:30:00", horario_fin: "04:30:00", headway_min: 12}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 10}
+          - {horario_inicio: "20:30:00", horario_fin: "23:15:00", headway_min: 12}
+      domingo:
+        raw: "03:40-22:30 PP/PVE/PVM 16/16/20"
+        windows:
+          - {horario_inicio: "03:40:00", horario_fin: "04:30:00", headway_min: 16}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 20}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
+

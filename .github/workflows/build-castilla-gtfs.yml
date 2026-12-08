@@ -5,8 +5,8 @@ name: Build Transporte Medellín Castilla GTFS
 #     vc_transporte_parada.json - Medellín's official ArcGIS route and
 #     stop data, committed by download-medellin-transporte-layers.yml
 #     (this workflow does NOT re-download it)
-#   - data/castilla_route_mapping.yml - all 34 ArcGIS routes, spatial-only (stops + shapes, no trips): no
-#     frequency source exists for this operator (not in Gaceta 4325)
+#   - data/castilla_route_mapping.yml - 34 ArcGIS routes; 11 with 2025 official maximum intervals
+#     (Res. 202550076162/2025), the rest spatial-only
 # Then validates the result with the MobilityData validator.
 # See docs/castilla.md for sources and decisions. Manual trigger only.
 
@@ -46,7 +46,7 @@ jobs:
           fi
 
       - name: Build GTFS feed
-        run: python scripts/build_gtfs_castilla.py
+        run: python scripts/build_gtfs_arcgis.py data/castilla_route_mapping.yml
 
       - name: Setup Java
         uses: actions/setup-java@v4

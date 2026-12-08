@@ -1,23 +1,78 @@
 # Transporte Medellín Castilla
 
-Builder: `scripts/build_gtfs_castilla.py` · Output: `gtfs-castilla.zip`
+Builder: `scripts/build_gtfs_arcgis.py data/castilla_route_mapping.yml` · Output: `gtfs-castilla.zip`
 
-**34 routes**, every Castilla route in the ArcGIS routes layer. The feed has
-**1,251 stops** and both directions' shapes, but **no trips yet**: we have no
-frequency source for this operator.
+**34 routes**, every Castilla route in the ArcGIS routes layer. **11 routes have
+frequency-based trips** from the 2025 official act; the other 23 are spatial-only.
+The feed has 1,251 stops, 66 trips and 168 frequency windows.
 
 This is the largest operator in the ArcGIS layer. It runs the Castilla, 12 de
 Octubre, Pilarica, Florencia and Santander routes in the northwest (comuna 5/6)
 and the 14 "Anillo" circulars on the Carrera 65 and Carrera 73 corridors.
+
+> **Update December 2026:** the first version of this feed was spatial-only,
+> because Gaceta 4325 does not cover Castilla. The repository's research register
+> has since provided the **2025 official act Resolución 202550076162/2025** (ASTREA,
+> Gaceta 5671), which gives service spans and maximum intervals per route. The
+> feed now uses it, with `scripts/build_gtfs_arcgis.py`. The old
+> `build_gtfs_castilla.py` has been removed.
+
+## 2025 routes with trips
+
+| ArcGIS | 2025 legal route | Weekday: span, max PP/PVE/PVM (min) | Sunday/holiday | Match |
+|---|---|---|---|---|
+| 254 (90080) | 254 Picacho | 03:40-21:25 PP/PVE/PVM 6/10/8 | 04:10-20:30 PP/PVE/PVM 10/16/13 | confirmed |
+| 263 (90111) | 263 12 de octubre | 04:00-21:30 PP/PVE/PVM 6/10/8 | 04:00-20:00 PP/PVE/PVM 12/16/14 | confirmed |
+| 281 (90119) | 281 Florencia | 04:00-21:30 PP/PVE/PVM 6/10/8 | 04:30-20:00 PP/PVE/PVM 10/16/13 | confirmed |
+| 261 (90107) | 261-1 López calle 94 | 04:00-21:30 PP/PVE/PVM 6/12/8 | 04:00-20:00 PP/PVE/PVM 10/19/13 | probable |
+| 270i (90116) | 270-i Gratamira Integrada | 04:00-23:00 PP/PVE/PVM 12/20/15 | 04:30-22:20 PP/PVE/PVM 15/20/20 | probable |
+| 283i (90122) | 283-i Estación Acevedo Integrada | 04:00-23:00 PP/PVE/PVM 8/15/10 | 04:30-22:20 PP/PVE/PVM 13/15/20 | probable |
+| 261A (90104) | 261-2 Viejo terminal | 05:00-20:30 PP/PVE/PVM 15/20/15 | 05:40-19:30 PP/PVE/PVM 20/20/20 | provisional |
+| 289 (90124) | 289 Picacho | 04:00-22:00 PP/PVE/PVM 6/10/8 | 04:35-21:00 PP/PVE/PVM 10/16/13 | provisional |
+| 263i (90113) | 263-1i Estación Tricentenario | 04:00-22:50 PP/PVE/PVM 5/10/7 | 04:30-22:20 PP/PVE/PVM 10/14/12 | provisional |
+| 306A (90125) | 306-2i Circular Noroccidental Antihorario | 03:30-22:50 PP/PVE/PVM 8/10/15 | 03:40-22:30 PP/PVE/PVM 13/15/20 | provisional |
+| 306B (90126) | 306-1i Circular Noroccidental Horario | 03:30-23:15 PP/PVE/PVM 10/12/8 | 03:40-22:30 PP/PVE/PVM 16/16/20 | provisional |
+
+Match levels: **confirmed** means the same code and name. **probable** means a
+name match with a renumbered code. **provisional** means a name-only match, a
+conflicting name (289), an ambiguous variant (263-1i applied to 263i only) or an
+assumed direction (306A Izquierda = antihorario, 306B Derecha = horario). Sources:
+`data/resolutions/2025_official_service_windows_and_headways_by_day.csv` and
+`2025_castilla_34_legacy_arcgis_reverse_review.csv`.
+
+Spatial-only routes: the 14 Anillo routes (TRONCAL 4–13 have no values in the
+act, and TRONCAL 65/73 have no defensible 1:1 ArcGIS match), plus 254i, 254iB
+TV 73/75, 261i Der/Izq, 261ii, 263ii, 265, 280 and 280 Directa, which have no
+defensible 2025 match.
+
+## How the 2025 values are modelled
+
+For each day type the act gives a service span and three **maximum** intervals:
+peak (PP), extreme valley (PVE) and midday valley (PVM). Only the PVE clock
+boundaries are officially defined (before 04:30 and after 20:30; Gaceta 5671). So
+each trip gets these windows in `frequencies.txt`:
+
+| Window | Interval used |
+|---|---|
+| span start – 04:30 | PVE maximum |
+| 04:30 – 20:30 | PVM maximum |
+| 20:30 – span end | PVE maximum |
+
+The peak is **not** modelled because there are no clock times for it, the same
+reason the Gaceta's HMD is not used. Maximum intervals are conservative: real
+service is at least this frequent. Whether these values are still in force in
+2026 has not been exhaustively verified. The register screened 25 indexed 2026
+acts. The builder handles several windows per day through `windows:` in the
+mapping YAML.
 
 ## Data sources
 
 | Source | What it gives us | Where |
 |---|---|---|
 | Medellín ArcGIS transport layers (`VC_Transporte/6` routes, `/5` stops) | Current official per-direction geometry and stops for all 34 `id_ruta`s (90080–90140, 90371) | `scripts/download_medellin_transporte_layers.py`, `raw/medellin_raw/` |
-| — | No frequency source found | `data/castilla_route_mapping.yml` (`routes: []`) |
+| Resolución 202550076162/2025 (ASTREA, Gaceta 5671), via the repository register `data/resolutions/` | Service spans and maximum PP/PVE/PVM intervals per day type | `data/castilla_route_mapping.yml` |
 
-### Frequency sources checked (December 2026)
+### Sources checked before the 2025 act was found (December 2026)
 
 | Source | Result |
 |---|---|
@@ -27,8 +82,7 @@ and the 14 "Anillo" circulars on the Carrera 65 and Carrera 73 corridors.
 | Moovit "Rutas Integradas (Cuenca 2B)" | Exists, but not used: Moovit is not a reliable source under this project's policy. |
 | News (El Colombiano, Telemedellín, Alcaldía) | Fares, a strike and road changes in Castilla. No frequencies. |
 
-Per project policy, frequencies are **not assumed** unless the project owner
-explicitly asks for that. Every route is therefore spatial-only.
+These were superseded by the 2025 act.
 
 ## Decisions and data quirks
 
@@ -50,25 +104,15 @@ explicitly asks for that. Every route is therefore spatial-only.
   lies 288 m from the line. It is kept in the feed and only reported in the log.
 - **Unusually long direction.** `265 Castillita` is 22.7 km Origen-Destino against
   10.1 km Destino-Origen. That is how ArcGIS has it and it has not been verified.
-- **Calendar.** `calendar.txt` is header-only because no trips exist.
-  `DiaHabil`/`Sabado`/`Domingo` are added automatically once a route in the
-  mapping file gets a `schedule`.
+- **Calendar.** Services `DiaHabil`, `Sabado` and `Domingo` (Domingo also covers holidays).
 
 ## Validation
 
-MobilityData gtfs-validator v8.0.1: **0 errors**. The warnings are expected for
-a feed with stops and shapes but no trips: `stop_without_stop_time` (1,251) and
-`unused_shape` (68). The other warnings are cosmetic: `route_short_name_too_long`
-for the Anillo names, `mixed_case_recommended_field` and a missing feed contact.
+gtfs-validator v8.0.1: **0 errors**. The warnings for the spatial-only routes are
+expected: `stop_without_stop_time` and `unused_shape`.
 
 ## Open items
 
-1. **Find frequencies.** The best option is to file a *derecho de petición* with
-   the Secretaría de Movilidad asking for the current dispatch plan (*plan de
-   rodamiento*) of Transportes Medellín Castilla, or to e-mail the operator directly.
-2. Check whether the 2B integrated routes (`254i`, `261i Der/Izq`, `261ii`,
-   `263i`, `263ii`, `270i`, `283i`) appear in a Metro de Medellín route PDF
-   (as with `MAPA-RUTA-C3-001`). Those PDFs show the route but have not
-   included a frequency so far.
-3. When a source is found, add a `schedule` block per route in
-   `data/castilla_route_mapping.yml`. No code change is needed.
+1. Match the Anillo routes in ArcGIS to TRONCAL 4–13 once the act's values for them are found.
+2. Check the direction assumption for 306A/306B and the name conflict for 289 on the ground or in GTPC data.
+3. Verify the 2025 act is still in force in 2026 (the register's screen was not exhaustive).
