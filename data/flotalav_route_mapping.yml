@@ -1,0 +1,26 @@
+# Flota La V - route mapping + Gaceta frequencies (Sistema de Rutas 6A)
+# Build: python scripts/build_gtfs_arcgis.py data/flotalav_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5.
+# Frequencies: Gaceta Oficial N°4327 (2015), Resolución 1047 de 2015 (Flota La V
+# act; the same 6A fichas are repeated in Res. 1046 Coopcerquin, 1048 Flota La
+# Milagrosa, 1049 Copatra and 1151 Cootranscataluña). 6A is operated jointly by
+# SICO UT (Flota La V, Copatra, Flota La Milagrosa, Cootranscataluña, Coopcerquin).
+# Values are taken from the repository's visually verified register
+#   data/resolutions/gaceta_4327_res_1047_visual_verified.csv
+# (hours per day type + DÍA interval; HMD not used, Festivo = Domingo).
+# These are HISTORICAL 2015 official values; current (2026) validity is not
+# confirmed - stated in every route_desc.
+# Fichas the register marks hold_* (097, 110, 113M) are NOT used.
+#
+# No usable ficha: 097 (both variants) is hold_ambiguous in the register (weekday
+# service ends 10:30); 96 / 096 Horario Esp have no ficha. All routes spatial-only.
+
+operator:
+  empresa: "Flota la V"
+  agency_id: "flotalav"
+  agency_name: "Flota La V"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-flotalav"
+
+routes: []
