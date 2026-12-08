@@ -1,0 +1,253 @@
+id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confidence,source_note
+90375,024 Barrial,Playon de los Comuneros_Barrial,(sin empresa),6B,,no,not_built,,
+90282,190,Laureles Parque,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
+90283,191,Laureles Éxito,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
+90284,192,Laureles Nogal # 1,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
+90285,193,Laureles Nogal # 2,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
+90286,193i,Estadio-Bolivariana-Laureles,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
+90287,193ii,Estadio-Laureles Santa Teresita,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
+90172,287,Terminal de Transporte Norte,Autobuses Poblado Laureles,5A,pobladolaureles,no,spatial_only,,
+90003,302,Circular Antihorario 302,Autobuses Poblado Laureles,Circular Izquierda 302,pobladolaureles,no,spatial_only,,
+90217,37 - 39,Hueco,Autocol,6C,autocol,yes,official_2015_hours_assumed,probable,
+90218,37 - 39,Ferrocarril Minorista,Autocol,6C,autocol,yes,official_2015_hours_assumed,provisional,
+90219,37 - 39,Villanueva,Autocol,6C,autocol,no,spatial_only,,
+90011,308,Ruta de la Salud derecha,Coinvetrans,"Circular 304, 305, 308, 308D, 309, 309D",coinvetrans,yes,official_2025_2026,probable,Res. 202550076150/2025 ruta 308-1 Ruta de la Salud Horario
+90012,308D,Ruta de la Salud derecha directa,Coinvetrans,"Circular 304, 305, 308, 308D, 309, 309D",coinvetrans,yes,official_2025_2026,provisional,Res. 202550076150/2025 ruta 308-2 Ruta de la Salud Horario Directa
+90013,309,Ruta de la Salud izquierda,Coinvetrans,"Circular 304, 305, 308, 308D, 309, 309D",coinvetrans,yes,official_2025_2026,probable,Res. 202550076150/2025 ruta 309-1 Ruta de la Salud Antihorario
+90014,309D,Ruta de la Salud izquierda directa,Coinvetrans,"Circular 304, 305, 308, 308D, 309, 309D",coinvetrans,yes,official_2025_2026,provisional,Res. 202550076150/2025 ruta 309-2 Ruta de la Salud Antihorario Directa
+90002,286,Circular 286,Combuses,Circular 286,combuses,no,spatial_only,,
+90004,313,Terminal del Norte-Terminal del Sur,Combuses,Circular 313,combuses,yes,official_2025_2026,confirmed,Res. 202550076168/2025 (Gaceta 5667) ruta 313
+90291,200,Barrio Cristóbal-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90292,201,Éxito Corazón,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90293,201,Éxito Corazón,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90294,201B,Corazón-Plaza Minorista,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90296,201i,Los Tanques-El Volcán-El Corazón-San Javier,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90297,202,Santa Mónica-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90298,202i,El Morro-Travesías-Corazón-Santa Lucía,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90299,203 Belencito,Belencito-Corazón-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90300,203 Corazón,Corazón-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90301,220,San Javier-Eduardo Santos-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90302,221A,San Javier Derecho-La Caseta-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90303,221B,San Javier Derecho-Cuatro Esquinas-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90304,221i,Villa Laura-San Javier,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90305,222,San Javier Niza - Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90306,223,San Javier La Loma-Minorista,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90317,240,Floresta Estadio-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90318,242,La Divisa,Coonatra,8A,coonatra,no,spatial_only,,
+90319,242,La Quiebra,Coonatra,8A,coonatra,no,spatial_only,,
+90320,243,La Divisa,Coonatra,8A,coonatra,no,spatial_only,,
+90321,243,La Quiebra,Coonatra,8A,coonatra,no,spatial_only,,
+90322,243i,Floresta,Coonatra,8A,coonatra,yes,official_2015,confirmed,Gaceta 4325 243-i
+90323,243iD,Floresta Directa,Coonatra,8A,coonatra,yes,official_2015,provisional,Gaceta 4325 243-iD (length gap)
+90005,300,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
+90367,300 DIR-80,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
+90006,301,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
+90369,301 DIR-80,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
+90001,303,Circular Horario 303,Coonatra,Circular Derecha 303,coonatra,no,spatial_only,,
+90007,310,Directa Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,yes,operator_or_public,confirmed,Calasanz PDF departures + KML stops
+90363,310R,Rosales,Coonatra,Circular 310Rosales,coonatra,yes,operator_or_public,probable,Calasanz PDF departures
+90008,311,Directa Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,yes,operator_or_public,confirmed,Calasanz PDF departures + KML stops
+90324,311i,Santa Lucia,Coonatra,8A,coonatra,yes,operator_or_public,probable,Calasanz PDF departures
+90325,311ii,Santa Lucia Directa,Coonatra,8A,coonatra,no,spatial_only,,
+90361,311iiR,Rosales,Coonatra,8A,coonatra,yes,operator_or_public,provisional,Calasanz PDF + Gaceta 311-ii (weak match)
+90181,099 Horario Esp,Cerros de Quintalinda,Coopcerquin,6A,coopcerquin,no,spatial_only,,
+90180,99,Cerros de Quintalinda,Coopcerquin,6A,coopcerquin,yes,official_2015,confirmed,
+90238,069,El Jardín,Coopetransa,6E,coopetransa,yes,official_counts_derived,confirmed,"Res. 202350107467/2023 ficha 069 El Jardín (reproducida en el informe de gestión 2023 de Coopetransa, p. 23)"
+90376,069 Ramal,El Jardin-La Cima,Coopetransa,6E,coopetransa,no,spatial_only,,
+90236,57,Bello Oriente,Coopetransa,6E,coopetransa,no,spatial_only,,
+90141,170,Belén Las Playas,Cootrabel,3A,cootrabel,no,spatial_only,,
+90374,172-178 FUSION,Belen la Gloria,Cootrabel,3A,cootrabel,yes,operator_or_public,provisional,"Alcaldía de Medellín, boletín 2025-11-13: ruta 178 Nuevo Amanecer-Centro (piloto)"
+90232,085,La Honda,Cootracovi,6D,cootracovi,yes,official_2015,confirmed,Gaceta 4327 Res. 1019/2015 p.538 ficha 085
+90335,085 L C,La Cruz,Cootracovi,6D,cootracovi,no,spatial_only,,
+90337,085 L H MINO,La Honda Minorista,Cootracovi,6D,cootracovi,no,spatial_only,,
+90057,246,Blanquizal,Cootransblan,2A,cootransblan,yes,official_2015,provisional,Gaceta 4326 Res. 1166/2015 p.320 ficha 246 AL2
+90061,246C,Blanquizal Calazanía,Cootransblan,2A,cootransblan,no,spatial_only,,
+90059,246D,Blanquizal Calazanía directa,Cootransblan,2A,cootransblan,yes,official_2015,provisional,Gaceta 4348 Res. 2981/2015 ficha 246 DIRECTA
+90063,246i,Blanquizal integrada,Cootransblan,2A,cootransblan,yes,official_2015,confirmed,Gaceta 4326 Res. 1166/2015 p.371 ficha 246i
+90064,246ii,Blanquizal integrada,Cootransblan,2A,cootransblan,yes,official_2015,provisional,Gaceta 4326 Res. 1166/2015 p.373 ficha 246ii
+90183,102,Ávila-Iglesia Cataluña,Cootranscataluña,6A,cootranscataluna,yes,official_2015,confirmed,
+90187,102A,Pablo Escobar-Cataluña,Cootranscataluña,6A,cootranscataluna,yes,official_2015,confirmed,
+90184,102D,Ávila-Iglesia Cataluña,Cootranscataluña,6A,cootranscataluna,no,spatial_only,,
+90235,56,La Esperanza,Cootranscol,6E,,no,not_built,,
+90237,60,Santo Domingo,Cootranscol,6E,,no,not_built,,
+90274,103,Sierra,Cootransi,6H,,no,not_built,,
+90275,103,Sierra Minorista,Cootransi,6H,,no,not_built,,
+90276,103,Mirlas,Cootransi,6H,,no,not_built,,
+90277,103,Mirlas Minorista,Cootransi,6H,,no,not_built,,
+90247,105,Golondrinas,Cootransmallat,6F,cootransmallat,yes,assumed,,
+90249,105,Golondrinas - Minorista,Cootransmallat,6F,cootransmallat,yes,assumed,,
+90250,105,Golondrinas horario especial,Cootransmallat,6F,cootransmallat,yes,assumed,,
+90251,105,Golondrinas horario nocturno,Cootransmallat,6F,cootransmallat,yes,assumed,,
+90252,105,El Faro,Cootransmallat,6F,cootransmallat,yes,assumed,,
+90254,106,Tres Esquinas,Cootransmallat,6F,cootransmallat,yes,assumed,,
+90255,106,Tres Esquinas - Minorista,Cootransmallat,6F,cootransmallat,yes,assumed,,
+90256,106,Tres Esquinas - Minorista horario especial,Cootransmallat,6F,,no,not_built,,
+90240,087 Horario Esp,Pinar Torres horario esp,Cootranspinal,6F,,no,not_built,,
+90239,87,Pinar Torres,Cootranspinal,6F,,no,not_built,,
+90241,88,Pinar Torres,Cootranspinal,6F,,no,not_built,,
+90278,107,Perlas,Cootransvi,6H,,no,not_built,,
+90279,107,San Antonio-Minorista,Cootransvi,6H,,no,not_built,,
+90280,107,Ratón Pelao,Cootransvi,6H,,no,not_built,,
+90281,107,San Antonio,Cootransvi,6H,,no,not_built,,
+90357,107,Perlas Minorista,Cootransvi,6H,,no,not_built,,
+90359,107,Raton Pelao Minorista,Cootransvi,6H,,no,not_built,,
+90195,112,Las Palmas,Copatra,6A,copatra,yes,official_2015,confirmed,
+90242,90,Pinal,Copatra,6F,copatra,no,spatial_only,,
+90243,91,Alcázares de Sucre,Copatra,6F,copatra,no,spatial_only,,
+90244,91,Llanadas,Copatra,6F,copatra,no,spatial_only,,
+90266,93,Caicedo La Toma,Copatra,6H,copatra,no,spatial_only,,
+90267,93,Caicedo,Copatra,6H,copatra,no,spatial_only,,
+90268,93,Caicedo La Toma Minorista,Copatra,6H,copatra,no,spatial_only,,
+90269,94,Santa Lucía,Copatra,6H,copatra,no,spatial_only,,
+90270,95,Perlas,Copatra,6H,copatra,no,spatial_only,,
+90271,95,Perlas Minorista,Copatra,6H,copatra,no,spatial_only,,
+90272,95,Villatina,Copatra,6H,copatra,no,spatial_only,,
+90273,95,Villatina Minorista,Copatra,6H,copatra,no,spatial_only,,
+90212,031 P-C,Popular Centro,Expreso Campo Valdés,6C,campovaldes,yes,official_2015_hours_assumed,confirmed,
+90214,031 P-F,Popular Ferrocarril,Expreso Campo Valdés,6C,campovaldes,yes,official_2015_hours_assumed,confirmed,
+90215,031 P-SD,Popular Centro San Diego,Expreso Campo Valdés,6C,campovaldes,no,spatial_only,,
+90220,51-52 CV-C,Campo Valdés Centro,Expreso Campo Valdés,6C,campovaldes,yes,official_2015_hours_assumed,provisional,
+90222,51-52 CV-F,Campo Valdés Ferrocarril,Expreso Campo Valdés,6C,campovaldes,yes,official_2015_hours_assumed,provisional,
+90223,51-52 CV-O,Campo Valdés Oriental,Expreso Campo Valdés,6C,campovaldes,yes,official_2015_hours_assumed,confirmed,
+90224,51-52 CV-SD,Campo Valdés San Diego,Expreso Campo Valdés,6C,campovaldes,no,spatial_only,,
+90226,080 V-33,Villa Hermosa - La Mansión-Directa La 33,Flota Nueva Villa,6D,flotanuevavilla,no,spatial_only,,
+90227,080 V-M,Villa Hermosa - La Mansión,Flota Nueva Villa,6D,flotanuevavilla,no,spatial_only,,
+90228,080 V-O,Villa Hermosa - La Mansión-Directa Oriental,Flota Nueva Villa,6D,flotanuevavilla,no,spatial_only,,
+90230,082 V-LA,Villa Hermosa - Los Ángeles,Flota Nueva Villa,6D,flotanuevavilla,yes,official_2015,provisional,Gaceta 4327 Res. 1019/2015 p.536 ficha 082
+90370,082 V-LA PILOTO,Villa Hermosa-Los Angeles-Hospital la Piloto,Flota Nueva Villa,6D,flotanuevavilla,no,spatial_only,,
+90231,082 V-LAD,Villa Hermosa - Los Ángeles - Directa,Flota Nueva Villa,6D,flotanuevavilla,no,spatial_only,,
+90229,81,Villa Hermosa - Derecho,Flota Nueva Villa,6D,flotanuevavilla,yes,official_2015,confirmed,Gaceta 4327 Res. 1019/2015 p.534 ficha 081
+90188,110,La Milagrosa,Flota la Milagrosa,6A,milagrosa,no,spatial_only,,
+90191,111,El Salvador derecho,Flota la Milagrosa,6A,milagrosa,yes,official_2015,provisional,
+90193,111,El Salvador,Flota la Milagrosa,6A,milagrosa,yes,official_2015,confirmed,
+90343,111,El Salvador Barrio Nacional,Flota la Milagrosa,6A,milagrosa,yes,official_2015,provisional,
+90199,113,Ávila - Cataluña,Flota la Milagrosa,6A,milagrosa,yes,official_2015,provisional,
+90197,113B,Ávila,Flota la Milagrosa,6A,milagrosa,yes,official_2015,confirmed,
+90198,113M,Pablo E.,Flota la Milagrosa,6A,milagrosa,no,spatial_only,,
+90174,096 Horario Esp,Buenos Aires,Flota la V,6A,flotalav,no,spatial_only,,
+90173,96,Buenos Aires,Flota la V,6A,flotalav,no,spatial_only,,
+90175,97,Cauces-Quintalinda,Flota la V,6A,flotalav,no,spatial_only,,
+90176,97,Cauces-Quintalinda,Flota la V,6A,flotalav,no,spatial_only,,
+90179,97,Quintalinda-El Vergel,Flota la V,6A,flotalav,no,spatial_only,,
+90009,304,Comercial Hotelera derecha,Invetrans,"Circular 304, 305, 308, 308D, 309, 309D",invetrans,yes,official_2025_2026,confirmed,Res. 202550076150/2025 ruta 304 Ruta Comercial Hotelera Horario
+90010,305,Comercial Hotelera izquierda,Invetrans,"Circular 304, 305, 308, 308D, 309, 309D",invetrans,yes,official_2025_2026,confirmed,Res. 202550076150/2025 ruta 305 Ruta Comercial Hotelera Izquierda
+90307,225i-1,20 de Julio,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 225-i 20 DE JULIO
+90308,225i-2,Colinas,Metrosan,8A,metrosan,yes,official_2015,confirmed,Gaceta 4325 Res. 1154/2015 p.198 ficha 225-i2 COLINA
+90309,226i,Salado,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 226-1i EL SALADO
+90310,226i-D,Depósito,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 226-2i EL DEPÓSITO
+90311,227i-1,Quintas,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 227-4i QUINTAS
+90312,227i-A,Peñitas,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 227-1i LAS PEÑITAS
+90313,227i-B,Gabriela,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 227-2i LA GABRIELA
+90315,227i-C,Caseta,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 227-3i LA CASETA
+90314,227iB-2,Socorro,Metrosan,8A,metrosan,yes,official_2015,confirmed,Gaceta 4325 Res. 1154/2015 p.210 ficha 227-iB2 SOCORRO
+90316,228i,Conquistadores,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202550079848/2025 ruta 228-i CONQUISTADORES
+90377,229i,Barrio Nuevo,Metrosan,8A,metrosan,yes,official_2025_2026,confirmed,Res. 202650039611/2026 ruta 229-i Barrio Nuevo / Barrio Estación
+90071,250AH,La Huerta,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,250-4
+90073,250AP,Pajarito,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,250-5
+90065,250AiP,Pajarito integrada,Palenque Robledal,2A,palenque,no,spatial_only,,
+90066,250Aii,Tulipanes La Huerta integrada,Palenque Robledal,2A,palenque,no,spatial_only,,
+90072,250M,Moravia,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,250-4i
+90067,250R,Robledales,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,250-3
+90070,250VF,Robledo Villa Flora,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,250-1
+90365,250VF_C,Villa Flora-Curazao,Palenque Robledal,2A,palenque,no,spatial_only,,
+90069,250iR,Robledal integrada,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,250-2i
+90068,250iVF,Villa Flora integrada,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,250-1i
+90074,251,Margaritas,Palenque Robledal,2A,palenque,yes,official_2025_2026,probable,251
+90075,252,Kennedy,Palenque Robledal,2A,palenque,yes,official_2025_2026,probable,252
+90076,253D,Aures derecha,Palenque Robledal,2A,palenque,no,spatial_only,,
+90077,253I,Aures izquierda,Palenque Robledal,2A,palenque,no,spatial_only,,
+90078,253iA,Robledo Aures integrada,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,253-i
+90079,253iAR,Robledo Aures integrada Ramal,Palenque Robledal,2A,palenque,no,spatial_only,,
+90097,260BR,Brisas,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,260-2
+90095,260C,Córdoba,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,260-1
+90094,260CL,Clínica,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,260-2
+90098,260T,Torres,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,260-1
+90096,260i,Seminario integrada,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,260-i
+90099,267,Éxito,Palenque Robledal,2A,palenque,yes,official_2025_2026,probable,267
+90083,255,San Cristóbal - Doña María,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90353,255 V3 HOR ESP,Boqueron Centro Horario Especial,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90081,255A,Nuevo Occidente-Las Flores,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90092,255A,Nuevo Occidente El Tirol,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90093,255A,Las Flores-Moravia-Centro,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90082,255D,San Cristóbal -Conexión vial,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90086,255P,Palmitas-Centro,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90102,255V,Vereda La Suiza-La Frisola-La Guayabala-La Volcana,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90103,255V,Vereda La Aldea,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90087,255V1,Vereda El Llano - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90088,255V1D,Vereda El Llano - Centro,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90089,255V2,Vereda Yolombó - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90090,255V3,Derecha Vereda Boquerón - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90091,255V3,Izquierda Vereda Boquerón - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90347,255V4,Las Playas,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90349,255V5,La Cuchilla,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90084,255i,Metrocable Aurora-Cárcel,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90351,255i,El Llano,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90373,255i Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90085,255iD,Metrocable La Aurora,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90372,255iD Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90015,315,Circular 315,Santra,Circular 315 Y 316,,no,not_built,,
+90016,316,Circular 316,Santra,Circular 315 Y 316,,no,not_built,,
+90288,195,Simón Bolívar-Unicentro-Centro,Tax Maya,8A,taxmaya,yes,operator_or_public,,2026 schedule-board photo
+90289,195i,Simón Bolívar-Unicentro-estación Santa Lucía,Tax Maya,8A,taxmaya,yes,operator_or_public,,2026 schedule-board photo
+90290,195ii,Laureles Campestre-estación Santa Lucía - estación Floresta,Tax Maya,8A,taxmaya,yes,official_2015,,
+90327,C23,San Cristóbal-San Javier-La Loma-Centro,Tax Maya,8A,,no,not_built,,
+90326,C23_Alterna,San Cristóbal-La Asomadera-Centro,Tax Maya,8A,,no,not_built,,
+90329,C23i,La Asomadera-estación San Javier,Tax Maya,8A,taxmaya,yes,official_2015,,
+90330,C23i,El Patio-estación San Javier,Tax Maya,8A,taxmaya,yes,official_2015,,
+90331,C23i,La Palma-estación San Javier,Tax Maya,8A,taxmaya,yes,official_2015,,
+90332,C23i,Las Playas-estación San Javier,Tax Maya,8A,taxmaya,yes,official_2015,,
+90333,C23i,Pedregal Bajo-estación San Javier,Tax Maya,8A,taxmaya,yes,official_2015,,
+90355,C23i DERECHA,San Cristóbal-estación San Javier,Tax Maya,8A,taxmaya,yes,official_2015,,
+90328,C23i IZQUIERA,San Cristóbal-estación San Javier,Tax Maya,8A,taxmaya,yes,official_2015,,
+90334,C23ii,San Cristóbal-Calle Negra-estación Aurora,Tax Maya,8A,taxmaya,yes,official_2015,,
+90257,98 Directa 1,Santa Elena-Mazo-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90258,98 Directa 2,Santa Elena-Barro Blanco-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90259,98 Directa 3,Santa Elena-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90260,98 Directa 4,Santa Elena-Perico-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90261,98 Directa 5,Santa Elena-El Plan-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90262,98 Directa 6,Santa Elena-Piedras Blancas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90263,98 Directa 7,Santa Elena-Barro Blanco-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90264,98 Directa 8,Santa Elena-El Cerro-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,assumed,provisional,hourly on request
+90265,98 Directa 9,Santa Elena-Piedras Blancas-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
+90202,6,La Francia,Transconor,6B,transconor,yes,official_2015,confirmed,
+90209,041D,Aranjuez anillo derecha,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,provisional,
+90210,041I,Aranjuez anillo izquierda,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,provisional,
+90203,22,Santa Cruz - Terminal,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
+90205,23,Popular N° 1,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
+90206,24,Playón de los Comuneros,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
+90207,24,Playón de los Comuneros - Oriental,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,provisional,
+90211,42,Aranjuez intermedia,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
+90080,254,Picacho,Transporte Medellín Castilla,2A,castilla,yes,official_2025_2026,confirmed,254
+90105,254i,Pilarica integrada,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90106,254iB_TV 73,Pilarica,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90371,254iB_TV 75,Pilarica,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90107,261,Alfonso López Calle 94,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,probable,261-1
+90104,261A,Alfonso López - Viejo Terminal,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,261-2
+90108,261i Der,Derecha Castilla - Estación Universidad,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90109,261i Izq,Izquierda Castilla - Estación Universidad,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90110,261ii,Estación Tricentenario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90111,263,12 de Octubre - Calle 90,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,confirmed,263
+90113,263i,12 de Octubre - Estación Tricentenario,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,263-1i
+90114,263ii,12 de Octubre - Estación Tricentenario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90115,265,Castillita,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90116,270i,Gratamira-Estación Acevedo,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,probable,270-i
+90117,280,Santander - Carrera 73,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90118,280 Directa,Santander - Carrera 73,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90119,281,Florencia,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,confirmed,281
+90122,283i,Florencia-estación Acevedo,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,probable,283-i
+90124,289,Pilarica Calle 96,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,289
+90125,306A,Izquierda - Circular Noroccidental,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,306-2i
+90126,306B,Derecha - Circular Noroccidental,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,306-1i
+90128,Anillo 1 Carrera 65,Carabobo - Av. de Greiff,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90135,Anillo 1 Carrera 73,Carabobo - Av. Greiff,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90136,Anillo 2 Carrera 73,El Hueco - Parque Berrío,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90129,Anillo 3AH Carrera 65,Alpujarra - Oriental sentido antihorario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90130,Anillo 3H Carrera 65,Alpujarra - Oriental sentido horario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90131,Anillo 3H Carrera 65 Horario Esp,Alpujarra - Oriental sentido horario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90137,Anillo 3ah Carrera 73,Alpujarra - Oriental sentido antihorario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90138,Anillo 3h Carrera 73,Alpujarra - Oriental sentido horario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90132,Anillo F1 Carrera 65,Av. Greiff - Puente Horacio Toro,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90139,Anillo F1 Carrera 73,Av. Greiff - Puente Horacio Toro,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90133,Anillo F2 Carrera 65,Av. Regional - San Diego,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90134,Anillo F3 Carrera 65,Parque Los Periodistas,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90140,Anillo F3 Carrera 73,Parque Los Periodistas,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,

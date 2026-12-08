@@ -23,7 +23,9 @@ has trailing-space variants for some operators).
 import csv
 import json
 import sys
+import shutil
 import zipfile
+from datetime import date
 from math import cos, radians, sqrt
 from pathlib import Path
 
@@ -39,6 +41,12 @@ MAPPING_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 EMPRESA_NAME = None  # set from the mapping file in main()
 SUSPICIOUS_SNAP_DIST_M = 150
 CRS_TRANSFORMER = Transformer.from_crs("EPSG:9377", "EPSG:4326", always_xy=True)
+
+FEED_CONTACT_URL = "https://github.com/ColombiaTransit/gtfs-medellin-colectivos/issues"
+# One colour per operator (white text, all >= 4.5:1 contrast); override with
+# operator.route_color in the mapping YAML.
+PALETTE = ["1F5FAD", "A2362E", "2E7D32", "6A3D9A", "B35900", "00695C", "8E244D",
+           "37474F", "5D4037", "1565C0", "AD1457", "33691E", "4527A0", "BF360C"]
 
 DAY_SERVICE_MAP = [("dia_normal", "DiaHabil"), ("sabado", "Sabado"), ("domingo", "Domingo")]
 
@@ -149,6 +157,8 @@ def main():
 
     route_rows, stop_rows, trip_rows, shape_rows, frequency_rows, stop_time_rows = [], [], [], [], [], []
     suspicious_stops = []
+    seen_stop_ids = set()
+    route_color = op.get("route_color") or PALETTE[sum(map(ord, agency_id)) % len(PALETTE)]
 
     for id_ruta, info in sorted(rutas_by_id.items()):
         route_id = f"{agency_id}_{id_ruta}"
@@ -158,6 +168,7 @@ def main():
             "route_short_name": info["codigo"],
             "route_long_name": info["nombre"], "route_type": 3,
             "route_desc": route_cfg.get("route_desc", "") if route_cfg else "",
+            "route_color": route_color, "route_text_color": "FFFFFF",
         })
 
         n_trips_built = 0
@@ -189,7 +200,13 @@ def main():
                 if snap_dist > SUSPICIOUS_SNAP_DIST_M:
                     suspicious_stops.append((f"{route_id}_{dir_suffix}", s.get("direccion"), round(snap_dist)))
                 nro_str = str(s["nro_parada"]).replace(".", "_")
-                stop_id = f"{route_id}_{dir_suffix}_{nro_str}_{s['objectid']}"
+                # Physical stop id from ArcGIS (id_paradero is shared by every
+                # route using that stop and has one fixed coordinate) -> stops
+                # are shared across routes/operators. Fallback: per-route id.
+                if s.get("id_paradero") not in (None, "", 0):
+                    stop_id = f"par_{s['id_paradero']}"
+                else:
+                    stop_id = f"{route_id}_{dir_suffix}_{nro_str}_{s['objectid']}"
                 ordered_stops.append({"stop_id": stop_id, "name": (s.get("direccion") or "").strip() or (s.get("nombre") or "").strip() or f"Parada {s.get('nro_parada')}",
                                        "lat": s["latitud"], "lon": s["longitud"], "dist_along": dist_along})
             ordered_stops.sort(key=lambda x: x["dist_along"])
@@ -201,6 +218,9 @@ def main():
                 continue
 
             for s in ordered_stops:
+                if s["stop_id"] in seen_stop_ids:
+                    continue
+                seen_stop_ids.add(s["stop_id"])
                 stop_rows.append({"stop_id": s["stop_id"], "stop_name": s["name"],
                                    "stop_lat": s["lat"], "stop_lon": s["lon"]})
 
@@ -258,11 +278,14 @@ def main():
         for route_id, name, dist in suspicious_stops[:20]:
             print(f"  {route_id}: {name!r} - {dist}m", file=sys.stderr)
 
-    OUT_DIR.mkdir(exist_ok=True)
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)  # no stale files from an earlier run
+    OUT_DIR.mkdir()
     write_csv(OUT_DIR / "agency.txt", ["agency_id", "agency_name", "agency_url",
               "agency_timezone", "agency_lang"], agency_rows)
     write_csv(OUT_DIR / "routes.txt", ["route_id", "agency_id", "route_short_name",
-              "route_long_name", "route_desc", "route_type"], route_rows)
+              "route_long_name", "route_desc", "route_type", "route_color",
+              "route_text_color"], route_rows)
     write_csv(OUT_DIR / "stops.txt", ["stop_id", "stop_name", "stop_lat", "stop_lon"], stop_rows)
     write_csv(OUT_DIR / "trips.txt", ["route_id", "service_id", "trip_id", "shape_id"], trip_rows)
     write_csv(OUT_DIR / "stop_times.txt", ["trip_id", "stop_id", "stop_sequence",
@@ -276,9 +299,15 @@ def main():
     write_csv(OUT_DIR / "calendar.txt", ["service_id", "monday", "tuesday", "wednesday",
               "thursday", "friday", "saturday", "sunday", "start_date", "end_date"], calendar_rows)
 
-    with (OUT_DIR / "feed_info.txt").open("w", newline="") as fh:
-        fh.write("feed_publisher_name,feed_publisher_url,feed_lang\n")
-        fh.write("ColombiaTransit,https://github.com/ColombiaTransit,es\n")
+    write_csv(OUT_DIR / "feed_info.txt", ["feed_publisher_name", "feed_publisher_url",
+              "feed_lang", "feed_start_date", "feed_end_date", "feed_version",
+              "feed_contact_url"], [{
+        "feed_publisher_name": "ColombiaTransit",
+        "feed_publisher_url": "https://github.com/ColombiaTransit",
+        "feed_lang": "es", "feed_start_date": "20260101", "feed_end_date": "20271231",
+        "feed_version": date.today().isoformat(),
+        "feed_contact_url": FEED_CONTACT_URL,
+    }])
 
     # Colombian holidays: Sunday service runs, weekday/Saturday services don't.
     n_hol = add_holiday_calendar_dates(OUT_DIR)

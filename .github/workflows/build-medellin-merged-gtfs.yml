@@ -1,0 +1,98 @@
+name: Build merged Medellín colectivos GTFS
+
+# Builds every per-operator feed that can be built from what is committed in
+# the repository, then merges them into ONE feed for trip planners
+# (scripts/merge_gtfs.py): shared physical stops (ArcGIS id_paradero),
+# namespaced service ids, Colombian holidays. Validates the merged feed.
+#
+# Included:
+#   - every data/*_route_mapping.yml with an `operator:` block
+#     (scripts/build_gtfs_arcgis.py)
+#   - older builders that run from committed data: Autobuses Poblado
+#     Laureles, Cootransmallat, Transacoop, Tax Maya, TRSC
+#   - MDO/SAO6 Metro feeders (scripts/build_gtfs.py) when data/operators.yml
+#     is configured - best effort, the merge continues without it
+# Not included: Coonatra (needs the raw/ scrape files, not committed) and the
+# GTFS-Flex feeds (Sotrames, Autobuses El Poblado), which stay separate.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * 1"   # weekly, Monday
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build ArcGIS-based operator feeds
+        run: |
+          for f in data/*_route_mapping.yml; do
+            if grep -q "^operator:" "$f"; then
+              echo "::group::$f"
+              python scripts/build_gtfs_arcgis.py "$f"
+              echo "::endgroup::"
+            fi
+          done
+
+      - name: Build older per-operator feeds
+        run: |
+          for k in pobladolaureles cootransmallat transacoop taxmaya trsc; do
+            echo "::group::$k"
+            python scripts/build_gtfs_$k.py
+            python scripts/gtfs_holidays.py gtfs-$k.zip
+            echo "::endgroup::"
+          done
+
+      - name: Build MDO/SAO6 Metro feeders (best effort)
+        continue-on-error: true
+        run: |
+          if [ -f data/operators.yml ] && ! grep -q "REPLACE_ME" data/operators.yml; then
+            python scripts/fetch_alimentadoras.py
+            python scripts/build_gtfs.py
+          else
+            echo "::warning::data/operators.yml not configured - MDO/SAO6 not included"
+          fi
+
+      - name: Merge feeds
+        run: python scripts/merge_gtfs.py gtfs-medellin-merged.zip $(ls gtfs-*.zip | grep -v gtfs-medellin-merged.zip)
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Validate merged feed
+        run: |
+          curl -sSL -o gtfs-validator-cli.jar \
+            https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar
+          java -Xmx4G -jar gtfs-validator-cli.jar -i gtfs-medellin-merged.zip -o validation-report
+          python - <<'PY'
+          import json, sys
+          r = json.load(open("validation-report/report.json"))
+          for n in r["notices"]:
+              print(f'{n["severity"]:8} {n["code"]}: {n["totalNotices"]}')
+          sys.exit(1 if any(n["severity"] == "ERROR" for n in r["notices"]) else 0)
+          PY
+
+      - name: Upload merged feed + validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtfs-medellin-merged
+          path: |
+            gtfs-medellin-merged.zip
+            validation-report/report.html
+            validation-report/report.json
+          retention-days: 30
