@@ -1,0 +1,94 @@
+# Flota La Milagrosa - route mapping + Gaceta frequencies (Sistema de Rutas 6A)
+# Build: python scripts/build_gtfs_arcgis.py data/milagrosa_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5.
+# Frequencies: Gaceta Oficial N°4327 (2015), Resolución 1047 de 2015 (Flota La V
+# act; the same 6A fichas are repeated in Res. 1046 Coopcerquin, 1048 Flota La
+# Milagrosa, 1049 Copatra and 1151 Cootranscataluña). 6A is operated jointly by
+# SICO UT (Flota La V, Copatra, Flota La Milagrosa, Cootranscataluña, Coopcerquin).
+# Values are taken from the repository's visually verified register
+#   data/resolutions/gaceta_4327_res_1047_visual_verified.csv
+# (hours per day type + DÍA interval; HMD not used, Festivo = Domingo).
+# These are HISTORICAL 2015 official values; current (2026) validity is not
+# confirmed - stated in every route_desc.
+# Fichas the register marks hold_* (097, 110, 113M) are NOT used.
+#
+# 90188 "110" La Milagrosa: spatial-only (register: hold_invalid_zero).
+# 90198 "113M" Pablo E.: spatial-only (register: hold_ambiguous).
+# 111 has three ArcGIS variants; the single 2015 ficha is applied to each
+# (may overstate service). 113 ficha: register notes the page subsection is 113
+# but the ficha title reads 113M Avila -> provisional.
+
+operator:
+  empresa: "Flota la Milagrosa"
+  agency_id: "milagrosa"
+  agency_name: "Flota La Milagrosa"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-milagrosa"
+
+routes:
+  - id_ruta: 90193
+    codigo: "111"
+    gaceta_codigo: "111"
+    gaceta_nombre: "El Salvador"
+    gaceta_printed_page: 408
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/RESOLUCION%201047%20DE%202015.pdf"
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4327 (Res. 1047/2015), ficha 111 El Salvador. Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal: {horario_inicio: "04:15:00", horario_fin: "22:10:00", headway_min: 4}
+      sabado:     {horario_inicio: "04:15:00", horario_fin: "22:10:00", headway_min: 4}
+      domingo:    {horario_inicio: "04:45:00", horario_fin: "21:45:00", headway_min: 8}
+
+  - id_ruta: 90191
+    codigo: "111"
+    gaceta_codigo: "111"
+    gaceta_nombre: "El Salvador"
+    gaceta_printed_page: 408
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/RESOLUCION%201047%20DE%202015.pdf"
+    route_desc: "PROVISIONAL: variante «derecho» de la 111; se aplica la ficha única de la 111 (puede sobrestimar el servicio). Ficha 111 El Salvador, Gaceta Oficial 4327 (Res. 1047/2015). Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal: {horario_inicio: "04:15:00", horario_fin: "22:10:00", headway_min: 4}
+      sabado:     {horario_inicio: "04:15:00", horario_fin: "22:10:00", headway_min: 4}
+      domingo:    {horario_inicio: "04:45:00", horario_fin: "21:45:00", headway_min: 8}
+
+  - id_ruta: 90343
+    codigo: "111"
+    gaceta_codigo: "111"
+    gaceta_nombre: "El Salvador"
+    gaceta_printed_page: 408
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/RESOLUCION%201047%20DE%202015.pdf"
+    route_desc: "PROVISIONAL: variante «Barrio Nacional» de la 111; se aplica la ficha única de la 111 (puede sobrestimar el servicio). Ficha 111 El Salvador, Gaceta Oficial 4327 (Res. 1047/2015). Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal: {horario_inicio: "04:15:00", horario_fin: "22:10:00", headway_min: 4}
+      sabado:     {horario_inicio: "04:15:00", horario_fin: "22:10:00", headway_min: 4}
+      domingo:    {horario_inicio: "04:45:00", horario_fin: "21:45:00", headway_min: 8}
+
+  - id_ruta: 90197
+    codigo: "113B"
+    gaceta_codigo: "113B"
+    gaceta_nombre: "Ávila"
+    gaceta_printed_page: 420
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/RESOLUCION%201047%20DE%202015.pdf"
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4327 (Res. 1047/2015), ficha 113B Ávila. Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal: {horario_inicio: "04:30:00", horario_fin: "22:10:00", headway_min: 9}
+      sabado:     {horario_inicio: "04:30:00", horario_fin: "22:10:00", headway_min: 11}
+      domingo:    {horario_inicio: "05:00:00", horario_fin: "21:40:00", headway_min: 14}
+
+  - id_ruta: 90199
+    codigo: "113"
+    gaceta_codigo: "113"
+    gaceta_nombre: "Ávila"
+    gaceta_printed_page: 416
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/RESOLUCION%201047%20DE%202015.pdf"
+    route_desc: "PROVISIONAL: título de la ficha ambiguo (113 / 113M Ávila) en la fuente. Ficha 113 Ávila, Gaceta Oficial 4327 (Res. 1047/2015). Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal: {horario_inicio: "04:00:00", horario_fin: "22:30:00", headway_min: 6}
+      sabado:     {horario_inicio: "04:00:00", horario_fin: "22:30:00", headway_min: 6}
+      domingo:    {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 11}
+

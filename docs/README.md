@@ -24,3 +24,8 @@ it rather than duplicates.
 | [Transconor](transconor.md) | Regular GTFS | 1 route, frequency-based from Gaceta with real hours |
 | [Autobuses Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 routes, 6 frequency-based from Gaceta (2 provisional), 2 spatial-only |
 | [Cootransmallat](cootransmallat.md) | Regular GTFS | 2 routes / 7 trip patterns; real hours, **assumed 15-min headway** |
+| [Coopcerquin](coopcerquin.md) | Regular GTFS | 2 routes, 1 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
+| [Cootranscataluña](cootranscataluna.md) | Regular GTFS | 3 routes, 2 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
+| [Copatra](copatra.md) | Regular GTFS | 12 routes, 1 frequency-based (112, 6A), 11 spatial-only (6F/6H: Moovit only) |
+| [Flota la Milagrosa](milagrosa.md) | Regular GTFS | 7 routes, 5 frequency-based (2 provisional variants + 1 ambiguous title), 2 spatial-only (register holds) |
+| [Flota la V](flotalav.md) | Regular GTFS | 5 routes, **spatial-only** (097 on hold, 096 no ficha) |

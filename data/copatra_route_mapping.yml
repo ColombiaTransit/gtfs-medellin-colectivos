@@ -1,0 +1,39 @@
+# Copatra - route mapping + Gaceta frequencies (Sistema de Rutas 6A)
+# Build: python scripts/build_gtfs_arcgis.py data/copatra_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5.
+# Frequencies: Gaceta Oficial N°4327 (2015), Resolución 1047 de 2015 (Flota La V
+# act; the same 6A fichas are repeated in Res. 1046 Coopcerquin, 1048 Flota La
+# Milagrosa, 1049 Copatra and 1151 Cootranscataluña). 6A is operated jointly by
+# SICO UT (Flota La V, Copatra, Flota La Milagrosa, Cootranscataluña, Coopcerquin).
+# Values are taken from the repository's visually verified register
+#   data/resolutions/gaceta_4327_res_1047_visual_verified.csv
+# (hours per day type + DÍA interval; HMD not used, Festivo = Domingo).
+# These are HISTORICAL 2015 official values; current (2026) validity is not
+# confirmed - stated in every route_desc.
+# Fichas the register marks hold_* (097, 110, 113M) are NOT used.
+#
+# Only 112 Las Palmas is in Sistema 6A. Routes 90/91 (6F) and 93/94/95 (6H) have
+# no official source (only Moovit, not used per project policy): spatial-only.
+
+operator:
+  empresa: "Copatra"
+  agency_id: "copatra"
+  agency_name: "Copatra"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-copatra"
+
+routes:
+  - id_ruta: 90195
+    codigo: "112"
+    gaceta_codigo: "112"
+    gaceta_nombre: "Las Palmas"
+    gaceta_printed_page: 414
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/RESOLUCION%201047%20DE%202015.pdf"
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4327 (Res. 1047/2015), ficha 112 Las Palmas. Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal: {horario_inicio: "05:30:00", horario_fin: "21:00:00", headway_min: 10}
+      sabado:     {horario_inicio: "05:30:00", horario_fin: "21:00:00", headway_min: 10}
+      domingo:    {horario_inicio: "09:00:00", horario_fin: "19:30:00", headway_min: 19}
+
