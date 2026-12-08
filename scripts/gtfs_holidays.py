@@ -122,5 +122,8 @@ if __name__ == "__main__":
         print(__doc__, file=sys.stderr)
         sys.exit(2)
     for p in sys.argv[1:]:
+        if not Path(p).exists():
+            print(f"{p}: not found - skipped", file=sys.stderr)
+            continue
         n = add_to_zip(p)
         print(f"{p}: {n} holiday calendar_dates row(s) added")
