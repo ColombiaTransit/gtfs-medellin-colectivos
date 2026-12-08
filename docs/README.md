@@ -17,3 +17,8 @@ it rather than duplicates.
 | [Tax Maya](taxmaya.md) | Regular GTFS | 11 routes, all frequency-based |
 | [Metrosán](metrosan.md) | Regular GTFS | 11 routes, all frequency-based (1 with a marked partial assumption) |
 | [Transacoop](transacoop.md) | Regular GTFS | 9 routes, 8 frequency-based (provisional number-order match), 1 spatial-only |
+| [Transporte Medellín Castilla](castilla.md) | Regular GTFS | 34 routes, 1,251 stops, **spatial-only** (no frequency source; not in Gaceta 4325) |
+| [Expreso Campo Valdés](campovaldes.md) | Regular GTFS | 7 routes, 5 frequency-based from Gaceta (2 provisional), 2 spatial-only; hours assumed 03:00–22:00 (marked) |
+| [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, all frequency-based from Gaceta with real hours (3 provisional variants) |
+| [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
+| [Transconor](transconor.md) | Regular GTFS | 1 route, frequency-based from Gaceta with real hours |

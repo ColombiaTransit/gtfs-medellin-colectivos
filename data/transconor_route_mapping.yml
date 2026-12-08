@@ -1,0 +1,36 @@
+# Transconor - route mapping + Gaceta frequencies
+# Build: python scripts/build_gtfs_arcgis.py data/transconor_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (1 route: 90202 "6" La Francia,
+# sistema 6B).
+#
+# Frequencies: Gaceta Oficial N°4325, Resolución 1162 de 2015 (4 Sept 2015) -
+# permits of COOPERATIVA MULTIACTIVA DE TRANSPORTE COLECTIVO NORORIENTAL -
+# TRANSCONOR - ficha técnica 006 LA FRANCIA, PDF page 126 (Sistema 6B UT:
+# Aranjuez Santa Cruz - Combuses - Transconor). The 6B fichas give real
+# per-day-type hours, so nothing is assumed.
+#
+# Transconor is also a member of the 6C convenio (ATCEX C6), but ArcGIS assigns
+# no 6C route to Transconor, so no 6C ficha is used here.
+# Only the "DÍA" interval is used. Festivo = Domingo.
+
+operator:
+  empresa: "Transconor"
+  agency_id: "transconor"
+  agency_name: "Transconor"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-transconor"
+
+routes:
+  - id_ruta: 90202
+    codigo: "6"
+    gaceta_codigo: "006"
+    gaceta_nombre: "LA FRANCIA"
+    gaceta_page: 126
+    length_km: {gaceta: 16.9, arcgis_od_do: 20.5}
+    match_confidence: confirmed
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1162/2015), ficha 006 LA FRANCIA."
+    schedule:
+      dia_normal: {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 4}
+      sabado:     {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 4}
+      domingo:    {horario_inicio: "04:30:00", horario_fin: "19:40:00", headway_min: 7}
