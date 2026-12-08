@@ -22,3 +22,5 @@ it rather than duplicates.
 | [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, all frequency-based from Gaceta with real hours (3 provisional variants) |
 | [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
 | [Transconor](transconor.md) | Regular GTFS | 1 route, frequency-based from Gaceta with real hours |
+| [Autobuses Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 routes, 6 frequency-based from Gaceta (2 provisional), 2 spatial-only |
+| [Cootransmallat](cootransmallat.md) | Regular GTFS | 2 routes / 7 trip patterns; real hours, **assumed 15-min headway** |
