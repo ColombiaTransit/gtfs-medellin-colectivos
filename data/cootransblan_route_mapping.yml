@@ -1,0 +1,97 @@
+# Cootransblan - 246 family (sistema 2A)
+# Build: python scripts/build_gtfs_arcgis.py data/cootransblan_route_mapping.yml
+# Sources: Gaceta 4326 Res. 1166/2015 (2A fichas, register gacetas_4326_4327_visual_verified_2a_6d.csv)
+# and Gaceta 4348 Res. 2981/2015 for 246 DIRECTA (register medellin_p4_246_directa_2015_official_daytypes).
+# 90061 246C Blanquizal Calazanía: no source - spatial-only.
+# 2015 values as visually verified in data/resolutions/ (only the "DÍA" interval;
+# HMD not used; Domingo service = Sunday value - the source prints some holiday
+# values that differ, not modelled). Historical, current validity unconfirmed.
+
+operator:
+  empresa: "Cootransblan"
+  agency_id: "cootransblan"
+  agency_name: "Cootransblan"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-cootransblan"
+
+routes:
+  - id_ruta: 90063
+    codigo: "246i"
+    source_ref: "Gaceta 4326 Res. 1166/2015 p.371 ficha 246i"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204326/RESOLUCION%201166%20DE%202015.pdf"
+    route_desc: "Gaceta 4326 (Res. 1166/2015), ficha 246i: código y nombre idénticos (BLANQUIZAL). Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal:
+        raw: "04:30-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 8}
+      sabado:
+        raw: "04:30-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 8}
+      domingo:
+        raw: "04:30-23:00 DÍA 17"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 17}
+
+  - id_ruta: 90064
+    codigo: "246ii"
+    source_ref: "Gaceta 4326 Res. 1166/2015 p.373 ficha 246ii"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204326/RESOLUCION%201166%20DE%202015.pdf"
+    route_desc: "PROVISIONAL: Gaceta 4326 (Res. 1166/2015), ficha 246ii: mismo código, nombre distinto (2015: OLAYA). Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal:
+        raw: "04:30-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 8}
+      sabado:
+        raw: "04:30-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 8}
+      domingo:
+        raw: "04:30-23:00 DÍA 17"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 17}
+
+  - id_ruta: 90057
+    codigo: "246"
+    source_ref: "Gaceta 4326 Res. 1166/2015 p.320 ficha 246 AL2"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204326/RESOLUCION%201166%20DE%202015.pdf"
+    route_desc: "PROVISIONAL: Gaceta 4326 (Res. 1166/2015), ficha 246 AL2: familia de código; la ficha 246 AL2 (alimentadora) puede ser otro servicio. Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal:
+        raw: "04:30-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 8}
+      sabado:
+        raw: "04:30-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 8}
+      domingo:
+        raw: "04:30-23:00 DÍA 16"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 16}
+
+  - id_ruta: 90059
+    codigo: "246D"
+    source_ref: "Gaceta 4348 Res. 2981/2015 ficha 246 DIRECTA"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204348/RESOLUCION%202981%20DE%202015.pdf"
+    route_desc: "PROVISIONAL: Gaceta 4348 (Res. 2981/2015), ficha 246 DIRECTA; correspondencia con 246D no verificada geométricamente; Res. 175/2017 no revisada. Valores de 2015."
+    schedule:
+      dia_normal:
+        raw: "04:30-23:00 DÍA 16"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 16}
+      sabado:
+        raw: "04:30-23:00 DÍA 16"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 16}
+      domingo:
+        raw: "04:30-23:00 DÍA 31"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 31}
+

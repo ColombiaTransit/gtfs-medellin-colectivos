@@ -1,0 +1,59 @@
+# Flota Nueva Villa - sistema 6D
+# Build: python scripts/build_gtfs_arcgis.py data/flotanuevavilla_route_mapping.yml
+# Source: Gaceta 4327 Res. 1019/2015 (6D, Flota Nueva Villa / Cootracovi), register
+# gacetas_4326_4327_visual_verified_2a_6d.csv.
+# Spatial-only: 080 V-M, 080 V-33, 080 V-O (register: HISTORICAL_PRINT_ANOMALY_REVIEW);
+# 082 V-LAD (register: directa variant, do not reuse base frequency);
+# 082 V-LA PILOTO (parked by the project owner).
+# 2015 values as visually verified in data/resolutions/ (only the "DÍA" interval;
+# HMD not used; Domingo service = Sunday value - the source prints some holiday
+# values that differ, not modelled). Historical, current validity unconfirmed.
+
+operator:
+  empresa: "Flota Nueva Villa"
+  agency_id: "flotanuevavilla"
+  agency_name: "Flota Nueva Villa"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-flotanuevavilla"
+
+routes:
+  - id_ruta: 90229
+    codigo: "81"
+    source_ref: "Gaceta 4327 Res. 1019/2015 p.534 ficha 081"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/4327.pdf"
+    route_desc: "Gaceta 4327 (Res. 1019/2015, sistema 6D), ficha 081: código y nombre idénticos. Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal:
+        raw: "04:00-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 8}
+      sabado:
+        raw: "04:00-23:00 DÍA 8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 8}
+      domingo:
+        raw: "04:00-23:00 DÍA 15"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 15}
+
+  - id_ruta: 90230
+    codigo: "082 V-LA"
+    source_ref: "Gaceta 4327 Res. 1019/2015 p.536 ficha 082"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/irj/go/km/docs/pccdesign/SubportaldelCiudadano_2/PlandeDesarrollo_0_15/Publicaciones/Shared%20Content/GACETA%20OFICIAL/2015/Gaceta%204327/4327.pdf"
+    route_desc: "PROVISIONAL: Gaceta 4327 (Res. 1019/2015, sistema 6D), ficha 082: coincidencia por nombre (Los Ángeles); variante actual no verificada. Valores de 2015; vigencia actual no confirmada."
+    schedule:
+      dia_normal:
+        raw: "05:00-21:00 DÍA 8"
+        windows:
+          - {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 8}
+      sabado:
+        raw: "05:00-21:00 DÍA 8"
+        windows:
+          - {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 8}
+      domingo:
+        raw: "05:00-21:00 DÍA 16"
+        windows:
+          - {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 16}
+

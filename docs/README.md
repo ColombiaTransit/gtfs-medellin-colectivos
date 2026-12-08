@@ -30,3 +30,11 @@ it rather than duplicates.
 | [Flota la Milagrosa](milagrosa.md) | Regular GTFS | 7 routes, 5 frequency-based (2 provisional variants + 1 ambiguous title), 2 spatial-only (register holds) |
 | [Flota la V](flotalav.md) | Regular GTFS | 5 routes, **spatial-only** (097 on hold, 096 no ficha) |
 | [Palenque Robledal](palenque.md) | Regular GTFS | 22 routes, 16 frequency-based from 2025 act (Res. 202550088689; matches probable/provisional), 6 spatial-only |
+| [Invetrans](invetrans.md) | Regular GTFS | 2 routes, 2 frequency-based, 0 spatial-only |
+| [Coinvetrans](coinvetrans.md) | Regular GTFS | 4 routes, 4 frequency-based, 0 spatial-only |
+| [Combuses](combuses.md) | Regular GTFS | 2 routes, 1 frequency-based, 1 spatial-only |
+| [Cootransblan](cootransblan.md) | Regular GTFS | 5 routes, 4 frequency-based, 1 spatial-only |
+| [Flota Nueva Villa](flotanuevavilla.md) | Regular GTFS | 7 routes, 2 frequency-based, 5 spatial-only |
+| [Cootracovi](cootracovi.md) | Regular GTFS | 3 routes, 1 frequency-based, 2 spatial-only |
+| [Conducciones América](conduccionesamerica.md) | Regular GTFS | 16 routes, 0 frequency-based, 16 spatial-only |
+| [Cootrabel](cootrabel.md) | Regular GTFS | 2 routes, 1 frequency-based, 1 spatial-only |

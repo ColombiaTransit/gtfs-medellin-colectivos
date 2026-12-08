@@ -1,0 +1,46 @@
+# Combuses - Circular 286 and Circular 313
+# Build: python scripts/build_gtfs_arcgis.py data/combuses_route_mapping.yml
+# 313: Resolución 202550076168/2025 (Gaceta 5667, pp. 55-57, original PDF visually
+# verified in the register): ONE joint service with a single coordinated dispatch by
+# Combuses, Coometropol, Coinvetrans and Autobuses El Poblado Laureles. ArcGIS assigns
+# 90004 to Combuses, so it is built here ONCE (not in the other operators' feeds).
+# 286 (90002): no source - spatial-only.
+# Period model for 2025 acts (same as castilla/palenque): span start - 04:30 and
+# 20:30 - span end at the extreme-valley (PVE) maximum, 04:30 - 20:30 at the
+# midday-valley (PVM) maximum; peak not modelled (no clock times). A service
+# that only has a peak value (e.g. 16:00-19:00 directas) uses that peak value.
+# Current 2026 validity not exhaustively verified.
+
+operator:
+  empresa: "Combuses"
+  agency_id: "combuses"
+  agency_name: "Combuses (Circular 313 conjunta)"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-combuses"
+
+routes:
+  - id_ruta: 90004
+    codigo: "313"
+    source_ref: "Res. 202550076168/2025 (Gaceta 5667) ruta 313"
+    match_confidence: confirmed
+    source_url: "https://www.medellin.gov.co/statements/innovaciondigital/gacetas/historico-mercurio/descargar/202000087050"
+    route_desc: "Res. 202550076168/2025, Circular 313 Terminal del Norte-Terminal del Sur: servicio conjunto de Combuses, Coometropol, Coinvetrans y Autobuses El Poblado Laureles (despacho único). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:00-22:00 PP/PVE/PVM 7/15/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 15}
+      sabado:
+        raw: "04:00-22:00 PP/PVE/PVM 7/15/8"
+        windows:
+          - {horario_inicio: "04:00:00", horario_fin: "04:30:00", headway_min: 15}
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 8}
+          - {horario_inicio: "20:30:00", horario_fin: "22:00:00", headway_min: 15}
+      domingo:
+        raw: "04:45-21:00 PP/PVE/PVM 12/15/12"
+        windows:
+          - {horario_inicio: "04:45:00", horario_fin: "20:30:00", headway_min: 12}
+          - {horario_inicio: "20:30:00", horario_fin: "21:00:00", headway_min: 15}
+

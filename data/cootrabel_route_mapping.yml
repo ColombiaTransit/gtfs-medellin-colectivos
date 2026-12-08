@@ -1,0 +1,36 @@
+# Cootrabel
+# Build: python scripts/build_gtfs_arcgis.py data/cootrabel_route_mapping.yml
+# 90374 172-178 FUSION: municipal press release (13 Nov 2025) for pilot route 178
+# Nuevo Amanecer-Centro, every 20 min 04:20-21:20 Mon-Sun (register
+# cootrabel_178_nuevo_amanecer_2025_pilot_evidence.csv). Not an operating
+# resolution; same-route identity not proven -> provisional.
+# 90141 170 Belén Las Playas: no source - spatial-only.
+
+operator:
+  empresa: "Cootrabel"
+  agency_id: "cootrabel"
+  agency_name: "Cootrabel"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-cootrabel"
+
+routes:
+  - id_ruta: 90374
+    codigo: "172-178 FUSION"
+    source_ref: "Alcaldía de Medellín, boletín 2025-11-13: ruta 178 Nuevo Amanecer-Centro (piloto)"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/es/?p=475937"
+    route_desc: "PROVISIONAL: frecuencia de la ruta piloto 178 Nuevo Amanecer-Centro anunciada por la Alcaldía (13/11/2025: cada 20 min, 04:20-21:20, lunes a domingo). Correspondencia con 172-178 FUSION no comprobada; permanencia del permiso no verificada."
+    schedule:
+      dia_normal:
+        raw: "04:20-21:20 cada 20 min (lunes a domingo)"
+        windows:
+          - {horario_inicio: "04:20:00", horario_fin: "21:20:00", headway_min: 20}
+      sabado:
+        raw: "04:20-21:20 cada 20 min (lunes a domingo)"
+        windows:
+          - {horario_inicio: "04:20:00", horario_fin: "21:20:00", headway_min: 20}
+      domingo:
+        raw: "04:20-21:20 cada 20 min (lunes a domingo)"
+        windows:
+          - {horario_inicio: "04:20:00", horario_fin: "21:20:00", headway_min: 20}
+
