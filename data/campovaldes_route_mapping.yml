@@ -1,0 +1,105 @@
+# Expreso Campo Valdés - route mapping + Gaceta frequencies
+# Build: python scripts/build_gtfs_arcgis.py data/campovaldes_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (7 routes, sistema 6C).
+# Frequencies: Gaceta Oficial N°4325, Resolución 1043 de 2015 (3 Sept 2015) - the
+# resolution specific to EXPRESO CAMPO VALDES S.A. - Fichas Técnicas 6C1-6C9,
+# PDF pages 27-43. Sistema de Rutas 6C is run jointly by the convenio
+# "ATCEX C6": COOPTRANSNOR - AUTOCOL - EXPRESO CAMPO VALDEZ - TRANSCONOR.
+#
+# Gaceta length is the full loop (both directions); compared with ArcGIS
+# Origen-Destino + Destino-Origen length.
+#
+# HOURS: every 6C ficha states "HORARIO DE SERVICIO: DE 3:00:00 A 2:00:00".
+# That does not fit the ficha's own trip counts (60-62 trips/day at an
+# 18-min headway = ~18-19 h of service), and the 6B fichas in the same
+# Gaceta give realistic hours (e.g. 022: 03:25-21:04). Per the project
+# owner's decision (Dec 2026) the feed uses an ASSUMED 03:00-22:00 for all
+# day types, marked in route_desc ("HORARIO ASUMIDO").
+#
+# Only the "DÍA" dispatch interval is used (not HMD = peak), as for every
+# other operator: no clock times are given for the peak windows.
+# Festivo is not modelled separately (equals Domingo in every 6C ficha).
+#
+# match_confidence:
+#   confirmed   - name matches and lengths agree within ~1.5 km
+#   provisional - name matches but ArcGIS route is ~8 km shorter than the
+#                 2015 ficha (route has probably been shortened since 2015)
+
+operator:
+  empresa: "Expreso Campo Valdés"
+  agency_id: "campovaldes"
+  agency_name: "Expreso Campo Valdés"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-campovaldes"
+
+routes:
+  - id_ruta: 90212
+    codigo: "031 P-C"
+    gaceta_codigo: "6C2"
+    gaceta_nombre: "POPULAR-CENTRO"
+    gaceta_page: 29
+    length_km: {gaceta: 22.359, arcgis_od_do: 21.2}
+    match_confidence: confirmed
+    route_desc: "Frecuencia: Gaceta Oficial 4325 (Res. 1043/2015), ficha 6C2. HORARIO ASUMIDO 03:00-22:00 (la ficha dice 3:00-2:00, incoherente con sus 60-62 viajes/día)."
+    schedule:
+      dia_normal: {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 18}
+      sabado:     {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 18}
+      domingo:    {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 33}
+
+  - id_ruta: 90214
+    codigo: "031 P-F"
+    gaceta_codigo: "6C3"
+    gaceta_nombre: "POPULAR-FERROCARRIL"
+    gaceta_page: 31
+    length_km: {gaceta: 21.278, arcgis_od_do: 20.2}
+    match_confidence: confirmed
+    route_desc: "Frecuencia: Gaceta Oficial 4325 (Res. 1043/2015), ficha 6C3. HORARIO ASUMIDO 03:00-22:00 (la ficha dice 3:00-2:00, incoherente con sus 60-62 viajes/día)."
+    schedule:
+      dia_normal: {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 18}
+      sabado:     {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 18}
+      domingo:    {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 33}
+
+  - id_ruta: 90223
+    codigo: "51-52 CV-O"
+    gaceta_codigo: "6C7"
+    gaceta_nombre: "CAMPO VALDEZ-ORIENTAL"
+    gaceta_page: 39
+    length_km: {gaceta: 14.057, arcgis_od_do: 14.0}
+    match_confidence: confirmed
+    route_desc: "Frecuencia: Gaceta Oficial 4325 (Res. 1043/2015), ficha 6C7. HORARIO ASUMIDO 03:00-22:00 (la ficha dice 3:00-2:00, incoherente con sus 60-62 viajes/día)."
+    schedule:
+      dia_normal: {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 18}
+      sabado:     {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 17}
+      domingo:    {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 32}
+
+  - id_ruta: 90220
+    codigo: "51-52 CV-C"
+    gaceta_codigo: "6C8"
+    gaceta_nombre: "CAMPO VALDEZ-CENTRO"
+    gaceta_page: 41
+    length_km: {gaceta: 22.268, arcgis_od_do: 14.2}
+    match_confidence: provisional
+    route_desc: "PROVISIONAL: frecuencia de la ficha 6C8 (Gaceta 4325, 2015), pero el recorrido actual en ArcGIS es ~8 km más corto. HORARIO ASUMIDO 03:00-22:00 (la ficha dice 3:00-2:00, incoherente con sus 60-62 viajes/día)."
+    schedule:
+      dia_normal: {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 18}
+      sabado:     {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 17}
+      domingo:    {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 32}
+
+  - id_ruta: 90222
+    codigo: "51-52 CV-F"
+    gaceta_codigo: "6C9"
+    gaceta_nombre: "CAMPO VALDEZ-FERROCARRIL"
+    gaceta_page: 43
+    length_km: {gaceta: 21.187, arcgis_od_do: 13.1}
+    match_confidence: provisional
+    route_desc: "PROVISIONAL: frecuencia de la ficha 6C9 (Gaceta 4325, 2015), pero el recorrido actual en ArcGIS es ~8 km más corto. HORARIO ASUMIDO 03:00-22:00 (la ficha dice 3:00-2:00, incoherente con sus 60-62 viajes/día)."
+    schedule:
+      dia_normal: {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 18}
+      sabado:     {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 17}
+      domingo:    {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 32}
+
+  # Spatial-only (no Gaceta ficha): 90215 "031 P-SD" Popular Centro San Diego,
+  # 90224 "51-52 CV-SD" Campo Valdés San Diego. San Diego variants do not exist
+  # in the 2015 6C system. Ficha 6C1 POPULAR-ORIENTAL (14.1 km) is NOT used for
+  # P-SD (23.6 km in ArcGIS, different terminus).

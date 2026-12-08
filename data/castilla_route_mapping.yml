@@ -1,0 +1,35 @@
+# Transporte Medellín Castilla - route mapping / schedule sources
+#
+# Geometry + stops: Medellín ArcGIS VC_Transporte layers 6 (routes) and 5 (stops),
+# 34 routes (id_ruta 90080-90140, 90371), sistema 2A (254) and 2B (rest).
+#
+# DATA QUIRK: in the stop layer (VC_Transporte/5) this operator appears under TWO
+# spellings: "Transporte Medellín Castilla" (458 stops, the 14 Anillo routes) and
+# "Transporte Medellín Castilla " with a trailing space (793 stops, the 20 numbered
+# routes). The builder strips whitespace before matching. Same quirk exists for
+# Coopetransa and Transporte Aranjuez Santa Cruz - not for any operator built so far.
+#
+# FREQUENCY SOURCES CHECKED (Dec 2026) - none usable:
+#   - Gaceta Oficial N°4325 (Res. 1042/2015): covers only the Norte, Aranjuez-Combuses-
+#     Transconor and 8A San Juan systems. Castilla (system 2B) is NOT in it.
+#   - Metro de Medellín integrated-system pages: list 254i at Hospital station, but only
+#     station first/last times, not per-route headways.
+#   - Operator website: none found (directory lists transcastilla@masmedellin.com).
+#   - Moovit "Rutas Integradas (Cuenca 2B)": exists, but not used (unreliable per project
+#     policy).
+#
+# POLICY: no assumed frequencies unless the project owner asks for them explicitly.
+# All routes are therefore spatial-only (stops + shapes, no trips) until a source is found.
+#
+# To add a route with a schedule, add an entry like:
+#   - id_ruta: 90105
+#     codigo: "254i"
+#     source: "..."
+#     route_desc: "..."            # optional, shown in routes.txt
+#     frequency_source: "..."      # set ONLY when values are assumed
+#     schedule:
+#       dia_normal: {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 10}
+#       sabado:     {horario_inicio: "04:30:00", horario_fin: "23:00:00", headway_min: 10}
+#       domingo:    {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 20}
+
+routes: []

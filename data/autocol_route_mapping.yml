@@ -1,0 +1,62 @@
+# Autocol - route mapping + Gaceta frequencies
+# Build: python scripts/build_gtfs_arcgis.py data/autocol_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (3 routes, all codigo "37 - 39",
+# sistema 6C). All three start at the same terminal (~Calle 118, Rompoy/La Torre).
+#
+# Frequencies: Gaceta Oficial N°4325, Sistema de Rutas 6C (convenio ATCEX C6:
+# COOPTRANSNOR - AUTOCOL - EXPRESO CAMPO VALDEZ - TRANSCONOR), fichas 6C4-6C6
+# "ROMPOY - ..." (origin Cra 42B x Cl 120). Pages 33-37 (Res. 1043/2015; the
+# same fichas appear under Res. 1042/2015 pp. 11-15). There is no Autocol-
+# specific resolution in this Gaceta.
+#
+# HOURS: 6C fichas say "3:00:00 a 2:00:00", which is inconsistent with their
+# own trip counts. Project-owner decision (Dec 2026): ASSUMED 03:00-22:00 for
+# all day types, marked in route_desc - same as data/campovaldes_route_mapping.yml.
+# Only the "DÍA" interval is used. Festivo = Domingo.
+#
+# ArcGIS names differ from the Gaceta, so matching uses name + length (Gaceta
+# length = full loop, vs ArcGIS OD + DO):
+#   90217 Hueco               19.4 km  -> 6C5 ROMPOY-CENTRO      19.47 km  probable
+#                                         (El Hueco is in the Centro; length matches)
+#   90218 Ferrocarril Minorista 22.7 km -> 6C6 ROMPOY-FERROCARRIL 18.39 km  provisional
+#   90219 Villanueva          19.3 km  -> no match (6C4 ROMPOY-ORIENTAL is 11.25 km)
+#                                         spatial-only
+
+operator:
+  empresa: "Autocol"
+  agency_id: "autocol"
+  agency_name: "Autocol"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-autocol"
+
+routes:
+  - id_ruta: 90217
+    codigo: "37 - 39"
+    nombre: "Hueco"
+    gaceta_codigo: "6C5"
+    gaceta_nombre: "ROMPOY-CENTRO"
+    gaceta_page: 35
+    length_km: {gaceta: 19.472, arcgis_od_do: 19.4}
+    match_confidence: probable
+    route_desc: "Frecuencia: Gaceta Oficial 4325, ficha 6C5 ROMPOY-CENTRO (coincidencia por nombre y longitud). HORARIO ASUMIDO 03:00-22:00 (la ficha dice 3:00-2:00, incoherente con sus 121 viajes/día)."
+    schedule:
+      dia_normal: {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 9}
+      sabado:     {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 9}
+      domingo:    {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 17}
+
+  - id_ruta: 90218
+    codigo: "37 - 39"
+    nombre: "Ferrocarril Minorista"
+    gaceta_codigo: "6C6"
+    gaceta_nombre: "ROMPOY-FERROCARRIL"
+    gaceta_page: 37
+    length_km: {gaceta: 18.391, arcgis_od_do: 22.7}
+    match_confidence: provisional
+    route_desc: "PROVISIONAL: frecuencia de la ficha 6C6 ROMPOY-FERROCARRIL (Gaceta 4325, 2015); el recorrido actual en ArcGIS es ~4 km más largo. HORARIO ASUMIDO 03:00-22:00 (la ficha dice 3:00-2:00)."
+    schedule:
+      dia_normal: {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 9}
+      sabado:     {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 9}
+      domingo:    {horario_inicio: "03:00:00", horario_fin: "22:00:00", headway_min: 17}
+
+  # 90219 "37 - 39" Villanueva: spatial-only (no matching 6C ficha).

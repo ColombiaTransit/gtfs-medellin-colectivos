@@ -1,0 +1,125 @@
+# Transporte Aranjuez Santa Cruz - route mapping + Gaceta frequencies
+# Build: python scripts/build_gtfs_arcgis.py data/aranjuez_route_mapping.yml
+#
+# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (7 routes, sistema 6B).
+# NOTE: in the stop layer this operator appears both as "Transporte Aranjuez
+# Santa Cruz" and with a trailing space; the builder strips whitespace.
+#
+# Frequencies: Gaceta Oficial N°4325, Resolución 1160 de 2015 (4 Sept 2015) -
+# permits of TRANSPORTES ARANJUEZ SANTA CRUZ S.A. - Fichas Técnicas on PDF pages
+# 58-70. Sistema de Rutas 6B is run by the union temporal "SISTEMA 6B UT":
+# TRANSPORTE ARANJUEZ SANTA CRUZ - COMBUSES - TRANSCONOR. The same fichas are
+# repeated under Res. 1161 (Combuses, pp. 78-90) and Res. 1162 (Transconor,
+# pp. 124-136).
+#
+# Unlike Sistema 6C, the 6B fichas give real per-day-type service hours
+# (weekday / Saturday / Sunday+festivo), so no hours are assumed here.
+# Only the "DÍA" dispatch interval is used (not HMD = peak). Festivo = Domingo.
+#
+# Gaceta length is the full loop; compared with ArcGIS OD + DO.
+# match_confidence:
+#   confirmed   - same code and name; length within ~20%
+#   provisional - ArcGIS has split / varied the 2015 route; the ficha is
+#                 applied to each variant (may overstate service)
+#
+# Not used: fichas 002 SANTA RITA - ZAMORA and 006 LA FRANCIA (006 is
+# Transconor in ArcGIS; 002 has no ArcGIS route under this operator).
+
+operator:
+  empresa: "Transporte Aranjuez Santa Cruz"
+  agency_id: "aranjuez"
+  agency_name: "Transportes Aranjuez Santa Cruz"
+  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
+  output: "gtfs-aranjuez"
+
+routes:
+  - id_ruta: 90203
+    codigo: "22"
+    gaceta_codigo: "022"
+    gaceta_nombre: "SANTA CRUZ - TERMINAL"
+    gaceta_page: 62
+    length_km: {gaceta: 22.3, arcgis_od_do: 19.6}
+    match_confidence: confirmed
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 022."
+    schedule:
+      dia_normal: {horario_inicio: "03:25:00", horario_fin: "21:04:00", headway_min: 5}
+      sabado:     {horario_inicio: "03:25:00", horario_fin: "21:04:00", headway_min: 5}
+      domingo:    {horario_inicio: "04:20:00", horario_fin: "20:30:00", headway_min: 9}
+
+  - id_ruta: 90205
+    codigo: "23"
+    gaceta_codigo: "023"
+    gaceta_nombre: "POPULAR No. 1"
+    gaceta_page: 64
+    length_km: {gaceta: 18.5, arcgis_od_do: 21.9}
+    match_confidence: confirmed
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 023."
+    schedule:
+      dia_normal: {horario_inicio: "04:20:00", horario_fin: "22:00:00", headway_min: 4}
+      sabado:     {horario_inicio: "04:20:00", horario_fin: "22:00:00", headway_min: 4}
+      domingo:    {horario_inicio: "05:26:00", horario_fin: "20:30:00", headway_min: 8}
+
+  - id_ruta: 90206
+    codigo: "24"
+    gaceta_codigo: "024"
+    gaceta_nombre: "PLAYÓN DE LOS COMUNEROS"
+    gaceta_page: 66
+    length_km: {gaceta: 19.3, arcgis_od_do: 23.5}
+    match_confidence: confirmed
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 024."
+    schedule:
+      dia_normal: {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
+      sabado:     {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
+      domingo:    {horario_inicio: "05:00:00", horario_fin: "20:04:00", headway_min: 8}
+
+  - id_ruta: 90207
+    codigo: "24"
+    gaceta_codigo: "024"
+    gaceta_nombre: "PLAYÓN DE LOS COMUNEROS"
+    gaceta_page: 66
+    length_km: {gaceta: 19.3, arcgis_od_do: 22.7}
+    match_confidence: provisional
+    route_desc: "PROVISIONAL: variante Oriental de la ruta 24; se aplica la ficha 024 (Gaceta 4325, 2015) que no distingue variantes. Puede sobrestimar el servicio."
+    schedule:
+      dia_normal: {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
+      sabado:     {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
+      domingo:    {horario_inicio: "05:00:00", horario_fin: "20:04:00", headway_min: 8}
+
+  - id_ruta: 90209
+    codigo: "041D"
+    gaceta_codigo: "041A"
+    gaceta_nombre: "ARANJUEZ ANILLO"
+    gaceta_page: 68
+    length_km: {gaceta: 16.4, arcgis_od_do: 15.9}
+    match_confidence: provisional
+    route_desc: "PROVISIONAL: anillo derecha; se aplica la ficha 041A ARANJUEZ ANILLO (Gaceta 4325, 2015), que es un solo anillo. Puede sobrestimar el servicio."
+    schedule:
+      dia_normal: {horario_inicio: "03:55:00", horario_fin: "22:04:00", headway_min: 6}
+      sabado:     {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 6}
+      domingo:    {horario_inicio: "04:40:00", horario_fin: "21:40:00", headway_min: 11}
+
+  - id_ruta: 90210
+    codigo: "041I"
+    gaceta_codigo: "041A"
+    gaceta_nombre: "ARANJUEZ ANILLO"
+    gaceta_page: 68
+    length_km: {gaceta: 16.4, arcgis_od_do: 15.3}
+    match_confidence: provisional
+    route_desc: "PROVISIONAL: anillo izquierda; se aplica la ficha 041A ARANJUEZ ANILLO (Gaceta 4325, 2015), que es un solo anillo. Puede sobrestimar el servicio."
+    schedule:
+      dia_normal: {horario_inicio: "03:55:00", horario_fin: "22:04:00", headway_min: 6}
+      sabado:     {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 6}
+      domingo:    {horario_inicio: "04:40:00", horario_fin: "21:40:00", headway_min: 11}
+
+  - id_ruta: 90211
+    codigo: "42"
+    gaceta_codigo: "042"
+    gaceta_nombre: "ARANJUEZ INTERMEDIA"
+    gaceta_page: 70
+    length_km: {gaceta: 19.9, arcgis_od_do: 22.6}
+    match_confidence: confirmed
+    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 042."
+    schedule:
+      dia_normal: {horario_inicio: "04:30:00", horario_fin: "21:50:00", headway_min: 6}
+      sabado:     {horario_inicio: "04:30:00", horario_fin: "21:50:00", headway_min: 5}
+      domingo:    {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 10}
