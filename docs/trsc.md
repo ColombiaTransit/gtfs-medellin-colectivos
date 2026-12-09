@@ -2,7 +2,7 @@
 
 Builder: `scripts/build_gtfs_trsc.py` · Output: `gtfs-trsc.zip`
 
-**21 routes, 978 stops, 554 trips**, zero validator errors, built entirely
+**17 routes, 818 stops, 316 trips** (4 ArcGIS routes eliminated by Res 202550079865/2025 are excluded), zero validator errors, built entirely
 from Medellín's official ArcGIS transport layers plus transcribed schedule
 photos — no usable KML/My Maps source exists for this operator.
 
@@ -47,13 +47,73 @@ routes carry that caveat, rather than embedding it silently in the GTFS
 files themselves.
 
 Notable individual resolutions:
-- `90086` "Palmitas-Centro" — not on the website at all, resolved via
-  ArcGIS + an orphan "255 PALMITAS" schedule photo.
+- `90086` "Palmitas-Centro" — not on the website at all; its
+  "255 PALMITAS" photo is no longer used (255P was replaced in 2025).
 - `90372`/`90373` "Metrocable La Aurora Estación Estadio" — also not on
   the website, resolved via ArcGIS + an "A.E. AURORA ESTADIO" photo
   column.
 - `90092`/`90093` — both share one real Google My Maps ("Ruta 255 A
   Moravia"), confirmed by visual map comparison, not text matching alone.
+
+## Res 202550079865/2025 (Gaceta 5671, 26 Sept 2025)
+
+The Secretaría de Movilidad restructured **all** TRSC services ex officio:
+new routes, hours per day type, maximum dispatch intervals instead of
+fixed frequencies, 87-103 vehicles, and new codes (GTPC 23701-23728,
+user codes 255-1 ... 255-9, 255-1i ... 255-6i, 255-1v ... 255-8v,
+256-1 ... 256-10, 256-1v). Article 10 repeals Res 173/2017 and later
+acts; the text also states that Res 1165/2015 (system 2A) and 1167/2015
+(TRSC) had already been repealed by Res 173/2017, so 2015 fichas are no
+fallback for TRSC.
+
+- **Eliminated** (considerando 2): 255V4 Las Playas (`90347`), 255V3
+  Izquierda Boquerón (`90091`), 255V3 Horario Especial-Centro (`90353`),
+  255i El Llano (`90351`). Excluded from the feed.
+- **Palmitas**: 255P and the old veredales are replaced by 256-1 ... 256-8
+  (fixed departures in Art. 3). 256-9, 256-10 and 256-1v were authorised
+  as a 6-month pilot (parágrafo transitorio); considerando 1.6 calls the
+  whole Palmitas redesign a pilot. What applies after the pilot is not in
+  this act.
+- **Geometry**: routes follow the "planos anexos" and the district GIS.
+  The ArcGIS layer (fecha_actualizacion 2025-08-14) predates the act and
+  still uses the old codes, so the link is by name, terminus and length.
+
+Crosswalk with GTPC, legal code, ArcGIS `id_ruta`, operator photo, match
+confidence and photo-vs-2025 QA:
+`data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv`.
+
+### What the feed uses now
+
+| ArcGIS | Legal code | Match | Trips |
+|---|---|---|---|
+| 90083 255 Doña María | 255-1 | probable | legal max intervals: Mon-Fri 08:00-19:40 every 12, Sat 16, no Sunday |
+| 90092 255A El Tirol | 255-5 | strong (34.6 km = 34.6 km) | Mon-Fri 05:00-19:40 every 60, Sat 25, no Sunday |
+| 90372 255iD Estadio | 255-6i | strong | 04:20-19:45 every 25 (Sun 30) |
+| 90087 255V1 El Llano | 255-1v | strong | 05:45-19:20 every 25 (Sun 30) |
+| 90088 255V1D El Llano-Centro | 255-5v | strong | photo `255_LLANO`, Mon-Sat only: 10 departures from 04:20 = legal 10 services from 04:20 |
+| 90093 255A Moravia | 255-7 or 255-8 | weak | photo `255_A_MORAVIA` unchanged (consistent with the 2025 maxima) |
+| 90082 255D | 255-9 | medium | photo `255_D_DIRECTO` unchanged, **flagged**: peak gaps 9-12 min exceed the legal 6, and its first 26 departures equal `255_ROBLEMAR` |
+
+Frequencies are the legal *maximum* intervals (PVE before 04:30 and after
+20:30, PVM in between; peak not modelled), not observed headways.
+Legal veredal counts without times (255-6v, 255-7v, 255-8v, 255-2v-4v)
+get no trips. 255-1i has a legal PVM of 0, so no daytime interval: no
+trips.
+
+### Photo QA against the act
+
+- `255_COMBINADO` (19:12-22:00, max gap 20) matches **255-3** Combinado
+  (19:00-23:00, PVE 20), not the Palmitas veredas it was attached to.
+- `HUECO_PAJARITO` (03:45-19:00) matches **255-4** Nuevo Occidente /
+  Pajarito exactly, not `90085` (likely 255-2i, 08:00-15:00).
+- `255_ROBLEMAR` (03:45-08:00) matches **255-2** San Cristóbal / Roblemar
+  (03:30-08:45).
+- `255_LLANO` moved from 90087/90351 to 90088 (see table).
+- `255_PALMITAS` and `PARTIDAS` match none of the 256 departure lists:
+  pre-2025.
+
+255-2, 255-3 and 255-4 have photos but no ArcGIS record of their own, so
+they are not in the feed.
 
 ## Trips are only built where a schedule was actually transcribed
 
@@ -73,9 +133,11 @@ time list each, not one per direction — applied to both directions
 equally, a simplification not independently confirmed per direction.
 
 ## Known gaps / next steps
+- New legal routes without ArcGIS geometry: 255-2, 255-3, 255-4, 255-8,
+  255-3i, 255-4i, 255-2v-4v, most 256-x. Needs the planos anexos or a
+  newer ArcGIS export.
+- Weak/medium links (90081, 90082, 90085, 90093, 90373, Palmitas) need
+  map comparison against the planos anexos.
 - Untranscribed photos (`COLORED_GRID_CARCEL`, `AE_AURORA_ESTADIO`,
-  `VEH_GRID`) could still be transcribed later if worth the effort.
-- `HUECO_PAJARITO` vs `PARQUE_METRO_PAJARITO` column ambiguity for
-  `90085` unresolved.
-- No confirmed schedule for several routes at all: `90081`, `90083`,
-  `90088`–`90091`, `90347`, `90349`, `90353`, and more.
+  `VEH_GRID`, REGINA column) could be checked visually.
+- Status of the Palmitas routes after the 6-month pilot is unknown.
