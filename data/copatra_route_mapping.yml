@@ -57,7 +57,8 @@ routes:
   match_confidence: probable
   source_ref: Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 1001/2015 (sistema 6F, Copatra)
   route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 y Res. 1001/2015 (sistema 6F, Copatra), ficha técnica 90 Pinal Ladera (15,7 km): horario por tipo de día e intervalo de despacho DÍA. ArcGIS ''90 Pinal'' ↔ ficha 90 Pinal Ladera
-    (antes 090-091 Pinal); longitud ArcGIS ~14,6 km. Ficha de 2015; vigencia actual no confirmada (no se consultaron actos posteriores del sistema 6F). Punta (HMD) no modelada.'
+    (antes 090-091 Pinal); longitud ArcGIS ~14,6 km. Ficha de 2015; el sistema 6F (convenio SITRANSCO) fue modificado después (Res. 201750005329/2017, 201850052586/2018, 202150041167/2021, 202350089536 y 202350086596/2023, según el
+    informe de gestión de la Secretaría de Movilidad; textos no consultados): valores 2015 probablemente desactualizados. Punta (HMD) no modelada.'
   schedule:
     dia_normal:
       horario_inicio: 03:45:00
@@ -77,8 +78,9 @@ routes:
   legal_route_name: Llanadas
   match_confidence: confirmed
   source_ref: Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 1001/2015 (sistema 6F, Copatra)
-  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 y Res. 1001/2015 (sistema 6F, Copatra), ficha técnica 91 Llanadas (10 km): horario por tipo de día e intervalo de despacho DÍA. Código y nombre idénticos. Ficha de 2015; vigencia
-    actual no confirmada (no se consultaron actos posteriores del sistema 6F). Punta (HMD) no modelada.'
+  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 y Res. 1001/2015 (sistema 6F, Copatra), ficha técnica 91 Llanadas (10 km): horario por tipo de día e intervalo de despacho DÍA. Código y nombre idénticos. Ficha de 2015; el sistema
+    6F (convenio SITRANSCO) fue modificado después (Res. 201750005329/2017, 201850052586/2018, 202150041167/2021, 202350089536 y 202350086596/2023, según el informe de gestión de la Secretaría de Movilidad; textos no consultados): valores
+    2015 probablemente desactualizados. Punta (HMD) no modelada.'
   schedule:
     dia_normal:
       horario_inicio: 03:35:00
@@ -99,7 +101,8 @@ routes:
   match_confidence: confirmed
   source_ref: Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1006/2015 (sistema 6H, Copatra)
   route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1003/2015 y Res. 1006/2015 (sistema 6H, Copatra), ficha técnica 093 Caicedo La Toma (11 km): horario por tipo de día e intervalo de despacho DÍA. Código y nombre idénticos; variantes 93
-    Caicedo y 93 Caicedo La Toma Minorista sin ficha propia (solo geometría). Ficha de 2015; no se conoce acto posterior del sistema 6H, pero la vigencia actual no está confirmada. Punta (HMD) no modelada.'
+    Caicedo y 93 Caicedo La Toma Minorista sin ficha propia (solo geometría). Ficha de 2015; el sistema 6H tuvo actos posteriores para Cootransi y Cootransvi (2017-2023, no consultados); no se identificó acto posterior para las rutas
+    de Copatra: vigencia actual no confirmada. Punta (HMD) no modelada.'
   schedule:
     dia_normal:
       horario_inicio: 03:45:00
@@ -120,8 +123,8 @@ routes:
   match_confidence: provisional
   source_ref: Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1006/2015 (sistema 6H, Copatra)
   route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1003/2015 y Res. 1006/2015 (sistema 6H, Copatra), ficha técnica 095 Villatina - Perlas (13,9 km): horario por tipo de día e intervalo de despacho DÍA. La ficha 095 Villatina - Perlas es
-    una sola ruta; ArcGIS tiene 4 variantes (Perlas, Villatina y sus Minorista). Se aplica solo a ''95 Villatina'' (origen en Villatina); las demás quedan solo con geometría. Ficha de 2015; no se conoce acto posterior del sistema 6H,
-    pero la vigencia actual no está confirmada. Punta (HMD) no modelada. PROVISIONAL.'
+    una sola ruta; ArcGIS tiene 4 variantes (Perlas, Villatina y sus Minorista). Se aplica solo a ''95 Villatina'' (origen en Villatina); las demás quedan solo con geometría. Ficha de 2015; el sistema 6H tuvo actos posteriores para
+    Cootransi y Cootransvi (2017-2023, no consultados); no se identificó acto posterior para las rutas de Copatra: vigencia actual no confirmada. Punta (HMD) no modelada. PROVISIONAL.'
   schedule:
     dia_normal:
       horario_inicio: 03:58:00

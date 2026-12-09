@@ -32,7 +32,10 @@ and Cootransmallat) and **Sistema 6H** (convenio Transporte Centro Oriental with
 Cootransi and Cootransvi). **Gaceta Oficial 4323** (25 September 2015) holds
 their fichas: Res. 896 + 1001/2015 (6F) and Res. 1003 + 1006/2015 (6H). Same
 model as above: DÍA interval, HMD not modelled, Festivo = Sunday; historical
-2015 values whose current validity is not confirmed.
+2015 values. For **6F** (90, 91) later acts exist (2017, 2018, 2021, 2023; see
+[cootranspinal.md](cootranspinal.md)), so the values are probably out of date.
+For **6H** (93, 95) later acts exist for Cootransi and Cootransvi (2017–2023), but
+none was identified for Copatra's routes: current validity not confirmed.
 
 | ArcGIS | Ficha | Weekday | Saturday | Sunday/holiday | DÍA interval wk/Sat/Sun (min) | Match |
 |---|---|---|---|---|---|---|

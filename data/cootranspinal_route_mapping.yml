@@ -3,7 +3,9 @@
 #
 # Source: Gaceta Oficial 4323 (25 Sep 2015), Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal): fichas técnicas with
 # hours per day type and DÍA dispatch interval (HMD peak not modelled;
-# Festivo = Sunday). vigencia actual no confirmada (no se consultaron actos posteriores del sistema 6F).
+# Festivo = Sunday).
+# Later 6F acts exist (2017, 2018, 2021, 2023; see route_desc) but have not been
+# retrieved: the 2015 values are probably out of date.
 # Geometry + stops: ArcGIS VC_Transporte (2025-08-14). ArcGIS splits routes into
 # destination variants (Minorista etc.); a ficha is applied to ONE variant only
 # (applying it to every variant would multiply the legal frequency); the other
@@ -23,7 +25,8 @@ routes:
   match_confidence: confirmed
   source_ref: Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal)
   route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal), ficha técnica 87 Pinar Torres (9,4 km): horario por tipo de día e intervalo de despacho DÍA. Código y nombre idénticos. Ficha de 2015;
-    vigencia actual no confirmada (no se consultaron actos posteriores del sistema 6F). Punta (HMD) no modelada.'
+    el sistema 6F (convenio SITRANSCO) fue modificado después (Res. 201750005329/2017, 201850052586/2018, 202150041167/2021, 202350089536 y 202350086596/2023, según el informe de gestión de la Secretaría de Movilidad; textos no consultados):
+    valores 2015 probablemente desactualizados. Punta (HMD) no modelada.'
   schedule:
     dia_normal:
       horario_inicio: 04:00:00
@@ -44,7 +47,8 @@ routes:
   match_confidence: confirmed
   source_ref: Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal)
   route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal), ficha técnica 88 Pinar Torres (10,3 km): horario por tipo de día e intervalo de despacho DÍA. Código y nombre idénticos. Ficha de 2015;
-    vigencia actual no confirmada (no se consultaron actos posteriores del sistema 6F). Punta (HMD) no modelada.'
+    el sistema 6F (convenio SITRANSCO) fue modificado después (Res. 201750005329/2017, 201850052586/2018, 202150041167/2021, 202350089536 y 202350086596/2023, según el informe de gestión de la Secretaría de Movilidad; textos no consultados):
+    valores 2015 probablemente desactualizados. Punta (HMD) no modelada.'
   schedule:
     dia_normal:
       horario_inicio: 03:50:00
