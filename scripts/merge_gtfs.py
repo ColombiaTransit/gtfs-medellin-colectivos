@@ -102,11 +102,12 @@ def main():
             return new
 
         # stops first (dedupe by physical stop)
-        n_par = 0
+        n_par = n_pre = 0
         for r in feed.get("stops", []):
             sid = r["stop_id"]
             if sid.startswith("par_"):
                 new = sid
+                n_pre += 1
             else:
                 try:
                     k = (round(float(r["stop_lat"]), 6), round(float(r["stop_lon"]), 6))
@@ -166,7 +167,9 @@ def main():
                 add_cols(f, row); merged[f].append(row)
 
         report.append(f"  {key}: {len(feed.get('routes', []))} routes, {len(feed.get('trips', []))} trips, "
-                      f"{len(feed.get('stops', []))} stops ({n_par} matched to ArcGIS paradero by coordinates)"
+                      f"{len(feed.get('stops', []))} stops ({n_pre} already ArcGIS paradero ids, "
+                      f"{n_par} matched by coordinates, "
+                      f"{len(feed.get('stops', [])) - n_pre - n_par} not linked)"
                       + (f"; skipped files: {', '.join(skipped)}" if skipped else ""))
 
     # holidays for any feed that had none
