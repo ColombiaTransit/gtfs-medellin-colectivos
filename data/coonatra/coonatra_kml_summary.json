@@ -1,0 +1,719 @@
+{
+  "CONTÁCTENOS / 242 Divisa": {
+    "num_placemarks": 6,
+    "num_point_placemarks": 5,
+    "point_placemarks": [
+      {
+        "name": "Plaza La Alpujarra",
+        "coordinates": "-75.5760813,6.2460376,0"
+      },
+      {
+        "name": "Politecnico Mayor",
+        "coordinates": "-75.5613367,6.247641,0"
+      },
+      {
+        "name": "Parque De San Antonio",
+        "coordinates": "-75.5684302,6.2453233,0"
+      },
+      {
+        "name": "Universidad Remington en Medellín",
+        "coordinates": "-75.568866,6.250268,0"
+      },
+      {
+        "name": "CENSA",
+        "coordinates": "-75.5635004,6.2483021,0"
+      }
+    ],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "242 DIVISA",
+        "num_points": 324
+      }
+    ],
+    "mid": "1-t5uOH1puSkawHRo90Yf7PPV1accr74d",
+    "kml_file": "CONTÁCTENOS__242_Divisa.kml"
+  },
+  "CONTÁCTENOS / 242 Quiebra": {
+    "num_placemarks": 18,
+    "num_point_placemarks": 17,
+    "point_placemarks": [
+      {
+        "name": "Estacion Metro Cable",
+        "coordinates": "-75.6140232,6.2658358,0"
+      },
+      {
+        "name": "Metro Estacion Santa Lucia",
+        "coordinates": "-75.603767,6.258152,0"
+      },
+      {
+        "name": "Parque La Floresta",
+        "coordinates": "-75.6015783,6.2561026,0"
+      },
+      {
+        "name": "Iglesia La America",
+        "coordinates": "-75.6043217,6.2509501,0"
+      },
+      {
+        "name": "Glorieta San Juan",
+        "coordinates": "-75.6026554,6.2505277,0"
+      },
+      {
+        "name": "Notaria Primera",
+        "coordinates": "-75.5910525,6.2494776,0"
+      },
+      {
+        "name": "Centro Administrativo Alpujarra",
+        "coordinates": "-75.5730332,6.245418,0"
+      },
+      {
+        "name": "Metro Estación Cisneros",
+        "coordinates": "-75.5748571,6.2489588,0"
+      },
+      {
+        "name": "El Palo",
+        "coordinates": "-75.5658751,6.2456183,0"
+      },
+      {
+        "name": "CENSA",
+        "coordinates": "-75.5638635,6.2483539,0"
+      },
+      {
+        "name": "Clinica Soma",
+        "coordinates": "-75.5645916,6.2491003,0"
+      },
+      {
+        "name": "Blendex Centro De Idiomas",
+        "coordinates": "-75.5660665,6.2478068,0"
+      },
+      {
+        "name": "Parque Berrio",
+        "coordinates": "-75.568315,6.249644,0"
+      },
+      {
+        "name": "Universidad Remington",
+        "coordinates": "-75.5692276,6.2500772,0"
+      },
+      {
+        "name": "Universidad Autonoma Latinoamerica",
+        "coordinates": "-75.572854,6.2507065,0"
+      },
+      {
+        "name": "Parque Las Luces",
+        "coordinates": "-75.5736615,6.2467663,0"
+      },
+      {
+        "name": "Home Center - San Juan",
+        "coordinates": "-75.5839383,6.2486788,0"
+      }
+    ],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "242 QUIEBRA",
+        "num_points": 303
+      }
+    ],
+    "mid": "1ud-h_u3e00up119nhPb6O-akG1WyBPwy",
+    "kml_file": "CONTÁCTENOS__242_Quiebra.kml"
+  },
+  "CONTÁCTENOS / 243 Divisa": {
+    "num_placemarks": 21,
+    "num_point_placemarks": 21,
+    "point_placemarks": [
+      {
+        "name": "Inicio De Ruta",
+        "coordinates": "-75.6131436,6.269711,0"
+      },
+      {
+        "name": "Parque El Triángulo",
+        "coordinates": "-75.6090846,6.2621501,0"
+      },
+      {
+        "name": "Comisaría de familia",
+        "coordinates": "-75.6067729,6.2593589,0"
+      },
+      {
+        "name": "Glorieta Avenida 80 - Avenida Colombia",
+        "coordinates": "-75.596787,6.2634794,0"
+      },
+      {
+        "name": "Notaria 28",
+        "coordinates": "-75.5973543,6.2618384,0"
+      },
+      {
+        "name": "Punto 3",
+        "coordinates": "-75.5977842,6.2586838,0"
+      },
+      {
+        "name": "Iglesia La América",
+        "coordinates": "-75.6045892,6.2509783,0"
+      },
+      {
+        "name": "Homecenter - San Juan",
+        "coordinates": "-75.5838657,6.2493944,0"
+      },
+      {
+        "name": "Makro",
+        "coordinates": "-75.5860497,6.2494812,0"
+      },
+      {
+        "name": "Jumbo de la 65",
+        "coordinates": "-75.5850989,6.2515729,0"
+      },
+      {
+        "name": "Plaza La Alpujarra",
+        "coordinates": "-75.5759766,6.2459192,0"
+      },
+      {
+        "name": "Centro Administrativo La Alpujarra",
+        "coordinates": "-75.5734251,6.2450765,0"
+      },
+      {
+        "name": "Parque San Antonio",
+        "coordinates": "-75.5681838,6.2457364,0"
+      },
+      {
+        "name": "Parque de Berrío",
+        "coordinates": "-75.5681333,6.2500271,0"
+      },
+      {
+        "name": "Metro Estacion San Antonio",
+        "coordinates": "-75.5699424,6.2472105,0"
+      },
+      {
+        "name": "Plaza Botero",
+        "coordinates": "-75.5684474,6.2520361,0"
+      },
+      {
+        "name": "Parque Bolivar",
+        "coordinates": "-75.5645992,6.2529003,0"
+      },
+      {
+        "name": "Punto 6",
+        "coordinates": "-75.5625953,6.254489,0"
+      },
+      {
+        "name": "Plaza Cisneros",
+        "coordinates": "-75.5722971,6.24602,0"
+      },
+      {
+        "name": "Plaza de Mercado La América",
+        "coordinates": "-75.5988787,6.2514376,0"
+      },
+      {
+        "name": "Final De Ruta",
+        "coordinates": "-75.6143653,6.2694691,0"
+      }
+    ],
+    "num_line_placemarks": 0,
+    "line_placemarks": [],
+    "mid": "1UXuSyfjka7M2EKjnfag7Uz6uf5SeNZrG",
+    "kml_file": "CONTÁCTENOS__243_Divisa.kml"
+  },
+  "CONTÁCTENOS / 243 Quiebra": {
+    "num_placemarks": 23,
+    "num_point_placemarks": 22,
+    "point_placemarks": [
+      {
+        "name": "Estacion Metro Cable",
+        "coordinates": "-75.6139684,6.2655208,0"
+      },
+      {
+        "name": "Centro De Salud Santa Rosa De Lima",
+        "coordinates": "-75.6040373,6.2628944,0"
+      },
+      {
+        "name": "Glorieta Avenida 80 - Avenida Colombia",
+        "coordinates": "-75.596986,6.263522,0"
+      },
+      {
+        "name": "Notaria 28",
+        "coordinates": "-75.5973543,6.2618384,0"
+      },
+      {
+        "name": "Metro Estación Floresta",
+        "coordinates": "-75.5978765,6.2586958,0"
+      },
+      {
+        "name": "Iglesia La América",
+        "coordinates": "-75.6045892,6.2509783,0"
+      },
+      {
+        "name": "Glorieta San Juan",
+        "coordinates": "-75.602525,6.250497,0"
+      },
+      {
+        "name": "Avenida San Juan - Carrea 70",
+        "coordinates": "-75.5888195,6.2493529,0"
+      },
+      {
+        "name": "NOTARIA PRIMERA",
+        "coordinates": "-75.5910347,6.2493778,0"
+      },
+      {
+        "name": "Homecenter - San Juan",
+        "coordinates": "-75.5840803,6.2485305,0"
+      },
+      {
+        "name": "Jumbo de la 65",
+        "coordinates": "-75.5840904,6.2503997,0"
+      },
+      {
+        "name": "Glorieta San Juan - Avenida Ferrocarril",
+        "coordinates": "-75.5760678,6.2463426,0"
+      },
+      {
+        "name": "Centro Administrativo Alpujarra",
+        "coordinates": "-75.5734601,6.2453179,0"
+      },
+      {
+        "name": "Tranvia Estacion San Jose",
+        "coordinates": "-75.5654143,6.2473675,0"
+      },
+      {
+        "name": "Parque San Antonio",
+        "coordinates": "-75.5679526,6.244875,0"
+      },
+      {
+        "name": "Avenida Oriental",
+        "coordinates": "-75.5635032,6.2554542,0"
+      },
+      {
+        "name": "Parque Bolivar",
+        "coordinates": "-75.5645992,6.2529003,0"
+      },
+      {
+        "name": "Clinica Soma",
+        "coordinates": "-75.5649217,6.2488477,0"
+      },
+      {
+        "name": "Plaza Botero",
+        "coordinates": "-75.5679271,6.2519401,0"
+      },
+      {
+        "name": "Edificio Coltejer",
+        "coordinates": "-75.56612,6.249884,0"
+      },
+      {
+        "name": "Parque De Berrio ",
+        "coordinates": "-75.5677381,6.2498982,0"
+      },
+      {
+        "name": "Metro Estacion San Antonio",
+        "coordinates": "-75.5698104,6.2471542,0"
+      }
+    ],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "243 QUIEBRA",
+        "num_points": 317
+      }
+    ],
+    "mid": "1LVygHdbsj6TwD6swcfDQZvYj1OyM1me5",
+    "kml_file": "CONTÁCTENOS__243_Quiebra.kml"
+  },
+  "Calasanz-Boston / 310": {
+    "num_placemarks": 36,
+    "num_point_placemarks": 35,
+    "point_placemarks": [
+      {
+        "name": "El Olaya - Inicio De Ruta",
+        "coordinates": "-75.6088425,6.2722536,0"
+      },
+      {
+        "name": "Calasania",
+        "coordinates": "-75.6017069,6.2700499,0"
+      },
+      {
+        "name": "El Rosal",
+        "coordinates": "-75.6083474,6.2695873,0"
+      },
+      {
+        "name": "Glorieta Avenida 80 - Avenida Colombia",
+        "coordinates": "-75.5967512,6.2635617,0"
+      },
+      {
+        "name": "Séptima División y Cuarta Brigada del Ejército Nacional",
+        "coordinates": "-75.5921441,6.2620491,0"
+      },
+      {
+        "name": "Centro Comercial El Diamante",
+        "coordinates": "-75.5898416,6.2609701,0"
+      },
+      {
+        "name": "Unidad Deportiva Estadio Atanasio Girardot",
+        "coordinates": "-75.589615,6.2592529,0"
+      },
+      {
+        "name": "Universidad Catolita Luisamigo",
+        "coordinates": "-75.5841932,6.2593169,0"
+      },
+      {
+        "name": "Carlos E Restrepo",
+        "coordinates": "-75.5797529,6.2558431,0"
+      },
+      {
+        "name": "Metro Estacion Cisneros",
+        "coordinates": "-75.5748836,6.2489985,0"
+      },
+      {
+        "name": "Universidad Autónoma Latinoamericana",
+        "coordinates": "-75.5727074,6.2511172,0"
+      },
+      {
+        "name": "Plaza La Alpujarra",
+        "coordinates": "-75.5759766,6.2459192,0"
+      },
+      {
+        "name": "Metro Estacion Alpujarra",
+        "coordinates": "-75.5714886,6.243029,0"
+      },
+      {
+        "name": "Torres de Bomboná",
+        "coordinates": "-75.5635708,6.2446486,0"
+      },
+      {
+        "name": "Registraduría Nacional Del Estado Civil",
+        "coordinates": "-75.56315,6.2448,0"
+      },
+      {
+        "name": "CESDE.",
+        "coordinates": "-75.5624413,6.2449985,0"
+      },
+      {
+        "name": "Clínica Sagrado Corazón",
+        "coordinates": "-75.55744,6.24274,0"
+      },
+      {
+        "name": "Teatro Pablo Tobón Uribe",
+        "coordinates": "-75.559275,6.2475208,0"
+      },
+      {
+        "name": "Parque de Boston",
+        "coordinates": "-75.5576895,6.2480494,0"
+      },
+      {
+        "name": "Museo Casa de la Memoria",
+        "coordinates": "-75.5566562,6.2459273,0"
+      },
+      {
+        "name": "ITM Fraternidad",
+        "coordinates": "-75.551052,6.2453253,0"
+      },
+      {
+        "name": "Parque del Obrero",
+        "coordinates": "-75.5566025,6.2512196,0"
+      },
+      {
+        "name": "Parque Biblioteca León de Greiff - La Ladera",
+        "coordinates": "-75.5542101,6.2506827,0"
+      },
+      {
+        "name": "Fundación Universitaria María Cano",
+        "coordinates": "-75.5599442,6.251067,0"
+      },
+      {
+        "name": "UNAD - CEAD MEDELLÍN",
+        "coordinates": "-75.5619285,6.2514218,0"
+      },
+      {
+        "name": "Profamilia La Candelaria Ent Cl54",
+        "coordinates": "-75.56186,6.25021,0"
+      },
+      {
+        "name": "Clínica Soma",
+        "coordinates": "-75.56455,6.24867,0"
+      },
+      {
+        "name": "Notaria 4",
+        "coordinates": "-75.5645317,6.2474921,0"
+      },
+      {
+        "name": "Metro Estación San Antonio",
+        "coordinates": "-75.5699268,6.2473134,0"
+      },
+      {
+        "name": "Notaria 23",
+        "coordinates": "-75.5710891,6.2449531,0"
+      },
+      {
+        "name": "Secretaría De Educación De Medellín",
+        "coordinates": "-75.5713347,6.2458948,0"
+      },
+      {
+        "name": "Homecenter - San Juan",
+        "coordinates": "-75.5838657,6.2493944,0"
+      },
+      {
+        "name": "Makro",
+        "coordinates": "-75.5860497,6.2494812,0"
+      },
+      {
+        "name": "Jumbo de la 65",
+        "coordinates": "-75.5841548,6.2515729,0"
+      },
+      {
+        "name": "Metro Estacion Suramericana",
+        "coordinates": "-75.5827109,6.2530504,0"
+      }
+    ],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "310",
+        "num_points": 445
+      }
+    ],
+    "mid": "1S3dYQs1nDRH6L_fI4_HclhXg-kWOpzhW",
+    "kml_file": "Calasanz-Boston__310.kml"
+  },
+  "Calasanz-Boston / 311": {
+    "num_placemarks": 45,
+    "num_point_placemarks": 44,
+    "point_placemarks": [
+      {
+        "name": "El Olaya - Inicio De Ruta",
+        "coordinates": "-75.6087126,6.2721857,0"
+      },
+      {
+        "name": "Calasania",
+        "coordinates": "-75.602408,6.2716292,0"
+      },
+      {
+        "name": "Ferrini",
+        "coordinates": "-75.5991245,6.2655568,0"
+      },
+      {
+        "name": "Centro De Salud Santa Rosa De Lima",
+        "coordinates": "-75.60427,6.26279,0"
+      },
+      {
+        "name": "Avenida 80 - Avenida Colombia",
+        "coordinates": "-75.5966833,6.2635277,0"
+      },
+      {
+        "name": "Séptima División y Cuarta Brigada del Ejército Nacional",
+        "coordinates": "-75.5921441,6.2620491,0"
+      },
+      {
+        "name": "Unidad Deportiva Estadio Atanasio Girardot",
+        "coordinates": "-75.5891644,6.2598288,0"
+      },
+      {
+        "name": "Carrera 70 Con Avenida Colombia",
+        "coordinates": "-75.5861469,6.2585385,0"
+      },
+      {
+        "name": "Carlos E Restrepo",
+        "coordinates": "-75.5789161,6.2554592,0"
+      },
+      {
+        "name": "Centro Comercial Los Sauces",
+        "coordinates": "-75.5812744,6.2558228,0"
+      },
+      {
+        "name": "Avenida Colombia - Carrera 65",
+        "coordinates": "-75.5811106,6.2561304,0"
+      },
+      {
+        "name": "Metro Estación Cisneros",
+        "coordinates": "-75.5752253,6.2489563,0"
+      },
+      {
+        "name": "Plaza La Alpujarra",
+        "coordinates": "-75.5759766,6.2459192,0"
+      },
+      {
+        "name": "Centro Administrativo Alpujarra",
+        "coordinates": "-75.5733585,6.245437,0"
+      },
+      {
+        "name": "Clínica Soma",
+        "coordinates": "-75.56455,6.24867,0"
+      },
+      {
+        "name": "Cámara de Comercio de Medellín para Antioquia",
+        "coordinates": "-75.5640708,6.2500038,0"
+      },
+      {
+        "name": "Avenida Oriental",
+        "coordinates": "-75.5644815,6.2495065,0"
+      },
+      {
+        "name": "Edificio Colseguros",
+        "coordinates": "-75.5635685,6.2507746,0"
+      },
+      {
+        "name": "UNAD - CEAD MEDELLÍN",
+        "coordinates": "-75.5619285,6.2514218,0"
+      },
+      {
+        "name": "Fundación Universitaria María Cano",
+        "coordinates": "-75.5599978,6.2511524,0"
+      },
+      {
+        "name": "ITM Fraternidad",
+        "coordinates": "-75.551052,6.2453253,0"
+      },
+      {
+        "name": "Museo Casa de la Memoria",
+        "coordinates": "-75.5566133,6.245794,0"
+      },
+      {
+        "name": "Parque Bicentenario",
+        "coordinates": "-75.5568187,6.2466074,0"
+      },
+      {
+        "name": "Tranvía Estación Bicentenario",
+        "coordinates": "-75.5587929,6.243998,0"
+      },
+      {
+        "name": "CESDE.",
+        "coordinates": "-75.5624467,6.2450038,0"
+      },
+      {
+        "name": "Torres de Bomboná",
+        "coordinates": "-75.5635708,6.2446486,0"
+      },
+      {
+        "name": "Registraduría Nacional Del Estado Civil",
+        "coordinates": "-75.56315,6.2448,0"
+      },
+      {
+        "name": "El Palo",
+        "coordinates": "-75.5653103,6.2462937,0"
+      },
+      {
+        "name": "Notaria 4",
+        "coordinates": "-75.5645317,6.2474921,0"
+      },
+      {
+        "name": "CEDES",
+        "coordinates": "-75.564163,6.247962,0"
+      },
+      {
+        "name": "CENSA",
+        "coordinates": "-75.5612646,6.2447632,0"
+      },
+      {
+        "name": "Blendex Centro de Idiomas",
+        "coordinates": "-75.565912,6.247836,0"
+      },
+      {
+        "name": "Parque de Berrío",
+        "coordinates": "-75.5680743,6.2495632,0"
+      },
+      {
+        "name": "Metro Estación Parque Berrio",
+        "coordinates": "-75.5683791,6.249711,0"
+      },
+      {
+        "name": "Universidad Remington en Medellín",
+        "coordinates": "-75.568866,6.250268,0"
+      },
+      {
+        "name": "Universidad Autónoma Latinoamericana",
+        "coordinates": "-75.5727074,6.2511172,0"
+      },
+      {
+        "name": "Notaria 28",
+        "coordinates": "-75.5973543,6.2618384,0"
+      },
+      {
+        "name": "Metro Estación Floresta",
+        "coordinates": "-75.597675,6.2592575,0"
+      },
+      {
+        "name": "Parque John F. Kennedy - Parque del Amor",
+        "coordinates": "-75.5997392,6.259592,0"
+      },
+      {
+        "name": "Colegio Calasanz Medellín",
+        "coordinates": "-75.6003114,6.2602861,0"
+      },
+      {
+        "name": "Museo Etnografico Miguel Angel Builes",
+        "coordinates": "-75.5970579,6.2675228,0"
+      },
+      {
+        "name": "Parque San Antonio",
+        "coordinates": "-75.5679263,6.2452991,0"
+      },
+      {
+        "name": "Punto 1",
+        "coordinates": "-75.599799,6.270318,0"
+      },
+      {
+        "name": "Punto 29",
+        "coordinates": "-75.6087233,6.2726442,0"
+      }
+    ],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "311",
+        "num_points": 481
+      }
+    ],
+    "mid": "1lv3gfJCV1v7guWtrGPtGqS8cxc0haIl2",
+    "kml_file": "Calasanz-Boston__311.kml"
+  },
+  "Calasanz-Boston / 310 Rosal": {
+    "num_placemarks": 1,
+    "num_point_placemarks": 0,
+    "point_placemarks": [],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "RUTA 310 Rosales (113097)",
+        "num_points": 1015
+      }
+    ],
+    "mid": "1-HM7wNGq_qGNMcd3CKpl7HzH7-v2Pk0",
+    "kml_file": "Calasanz-Boston__310_Rosal.kml"
+  },
+  "Calasanz-Boston / Metro 311-i": {
+    "num_placemarks": 1,
+    "num_point_placemarks": 0,
+    "point_placemarks": [],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "311 METRO",
+        "num_points": 242
+      }
+    ],
+    "mid": "1sM_ZTUu0HadaiSG1KtSwAbfMBNgZSWsc",
+    "kml_file": "Calasanz-Boston__Metro_311-i.kml"
+  },
+  "Calasanz-Boston / Metro 311-ii": {
+    "num_placemarks": 1,
+    "num_point_placemarks": 0,
+    "point_placemarks": [],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "RUTA 311ii Rosales (113092)",
+        "num_points": 896
+      }
+    ],
+    "mid": "16VzzhjkGA9-rMFVw7WBJBQ4UJaWDpu4",
+    "kml_file": "Calasanz-Boston__Metro_311-ii.kml"
+  },
+  "Calasanz-Boston / 310 Metro Rosal": {
+    "num_placemarks": 1,
+    "num_point_placemarks": 0,
+    "point_placemarks": [],
+    "num_line_placemarks": 1,
+    "line_placemarks": [
+      {
+        "name": "310 METRO",
+        "num_points": 300
+      }
+    ],
+    "mid": "1xYjb8ht9N6qPlB1tfrFE_rBtqKuU4tR-",
+    "kml_file": "Calasanz-Boston__310_Metro_Rosal.kml"
+  }
+}
