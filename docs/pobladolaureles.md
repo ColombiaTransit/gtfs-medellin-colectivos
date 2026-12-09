@@ -78,7 +78,8 @@ they were read by hand into `data/elpoblado_2015_fichas.yml`.
 
 - Every ficha gives 05:00–22:00. The DÍA dispatch interval is used per day type
   (Festivo = Sunday); the peak (HMD) is not modelled.
-- Stop times follow the site's stop order along the route line at 18 km/h.
+- Stop times follow the site's stop order: straight-line distance between
+  consecutive stops × 1.3, at 18 km/h.
 - **Historical values.** Res. 220/2017 restructured the 130 series (not found
   online), and Res. 202150129293/2021 moved the metropolitan 5A routes to the
   AMVA, whose current act has not been found. The `route_desc` says so.

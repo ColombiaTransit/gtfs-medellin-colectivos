@@ -15,7 +15,7 @@ The site gives no frequencies (24 of 27 routes say "Consulta horarios con la
 empresa"). Where an official 2015 ficha matches the route (Res. 2601/2015,
 data/elpoblado_2015_fichas.yml), a frequency-based loop trip is added per day
 type (05:00-22:00, DÍA interval, services DiaHabil/Sabado/Domingo of the feed);
-stop times follow the site's stop order along the route line at 18 km/h.
+stop times follow the site's stop order (straight-line hops x 1.3) at 18 km/h.
 Other routes are SPATIAL-ONLY: route + stops + shape, no trips. Routes the
 ArcGIS feed already has (Laureles codes) are skipped.
 Stops at the same position (5 decimals, ~1 m) share one stop_id.
@@ -37,6 +37,7 @@ import yaml
 
 FICHAS_PATH = Path("data/elpoblado_2015_fichas.yml")
 SPEED_KMH = 18
+DETOUR = 1.3  # road distance / straight line between consecutive stops
 SERVICES = [("DiaHabil", 0), ("Sabado", 1), ("Domingo", 2)]
 
 
@@ -51,30 +52,15 @@ def dist_m(a, b):
     return math.hypot((lon2 - lon1) * 111320 * k, (lat2 - lat1) * 110540)
 
 
-def along(geom, stops):
-    """Distance along the line for each stop, searching forward (loop order)."""
-    cum = [0.0]
-    for i in range(1, len(geom)):
-        cum.append(cum[-1] + dist_m(geom[i - 1], geom[i]))
-    out, start = [], 0
-    for s in stops:
-        p = (float(s["lon"]), float(s["lat"]))
-        best = (1e18, start)
-        for i in range(start, len(geom)):
-            d = dist_m(geom[i], p)
-            if d < best[0]:
-                best = (d, i)
-            # loops pass the same street twice: stop at the first close match
-            if best[0] < 150 and d > best[0] + 400:
-                break
-        out.append(cum[best[1]])
-        start = best[1]
-    return out, cum[-1]
-
-# codes built from ArcGIS (data/pobladolaureles_route_mapping.yml)
-ARCGIS_CODES = {"190", "191", "192", "193", "193i", "193ii", "287", "302"}
-SUFFIX_WORDS = {"poblado", "laureles", "ruta", "tesoro", "la"}
-
+def along(stops):
+    """Cumulative travel distance per stop, in the site's stop order (which follows
+    the route). Straight-line hops x DETOUR, so times always increase; snapping to
+    the sparse loop geometry was unreliable where a loop uses a street twice."""
+    out, acc = [0.0], 0.0
+    for a, b in zip(stops, stops[1:]):
+        acc += max(dist_m((float(a["lon"]), float(a["lat"])), (float(b["lon"]), float(b["lat"]))) * DETOUR, 30)
+        out.append(acc)
+    return out
 
 def norm_code(code):
     """'Ruta 135' -> 135, '136 A ruta' -> 136A, '134-C' -> 134C, '134i tesoro' -> 134i."""
@@ -184,7 +170,7 @@ def main():
             n_new += 1
         n_trips = 0
         if f and geom and len(route_stop_ids) >= 2:
-            dists, total = along(geom, r["stops"])
+            dists = along(r["stops"])
             secs = [d / (SPEED_KMH / 3.6) for d in dists]
             for service_id, k in SERVICES:
                 trip_id = f"{route_id}_{service_id}"
