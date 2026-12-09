@@ -39,9 +39,9 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90321,243,La Quiebra,Coonatra,8A,coonatra,no,spatial_only,,
 90322,243i,Floresta,Coonatra,8A,coonatra,yes,official_2015,confirmed,Gaceta 4325 243-i
 90323,243iD,Floresta Directa,Coonatra,8A,coonatra,yes,official_2015,provisional,Gaceta 4325 243-iD (length gap)
-90005,300,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
+90005,300,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra-circulares,yes,official_2015,confirmed,Gaceta 4317 (19 ago 2015) Res. 539/2015
 90367,300 DIR-80,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
-90006,301,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
+90006,301,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra-circulares,yes,official_2015,confirmed,Gaceta 4317 (19 ago 2015) Res. 539/2015
 90369,301 DIR-80,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
 90001,303,Circular Horario 303,Coonatra,Circular Derecha 303,circular303,yes,official_2025_2026,confirmed,"Res. 202550051386/2025 (Gaceta 5627, 15 jul 2025)"
 90007,310,Directa Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,yes,operator_or_public,confirmed,Calasanz PDF departures + KML stops
@@ -185,8 +185,8 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90373,255i Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
 90085,255iD,Metrocable La Aurora,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
 90372,255iD Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,strong,Res 202550079865 255-6i (max intervals)
-90015,315,Circular 315,Santra,Circular 315 Y 316,,no,not_built,,
-90016,316,Circular 316,Santra,Circular 315 Y 316,,no,not_built,,
+90015,315,Circular 315,Santra,Circular 315 Y 316,santra,yes,official_2015,confirmed,Gaceta 4317 (19 ago 2015) Res. 666/2015
+90016,316,Circular 316,Santra,Circular 315 Y 316,santra,yes,official_2015,confirmed,Gaceta 4317 (19 ago 2015) Res. 666/2015
 90288,195,Simón Bolívar-Unicentro-Centro,Tax Maya,8A,taxmaya,yes,operator_or_public,,2026 schedule-board photo
 90289,195i,Simón Bolívar-Unicentro-estación Santa Lucía,Tax Maya,8A,taxmaya,yes,operator_or_public,,2026 schedule-board photo
 90290,195ii,Laureles Campestre-estación Santa Lucía - estación Floresta,Tax Maya,8A,taxmaya,yes,official_2015,,
