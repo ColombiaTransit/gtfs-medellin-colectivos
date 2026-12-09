@@ -1,0 +1,85 @@
+# AMVA fare acts for 2026, read on 2026-12-09 from the AMVA normograma
+# (alphasig.metropol.gov.co, built-in browser; the site times out from GitHub runners).
+# Amounts in COP. Only the parts relevant to this repo are transcribed.
+
+acuerdo_1_2026:
+  title: >-
+    Acuerdo Metropolitano 1 de 2026 - tarifas del transporte público colectivo
+    con radio de acción metropolitano, vigencia 2026
+  url: https://alphasig.metropol.gov.co/normograma/compilacion/docs/A_AMVA_0001_2026.htm
+  approved: 2026-01-05   # Junta Metropolitana; in force the day after publication in the Gaceta de Medellín
+  repeals: Acuerdo Metropolitano 17 de 2025
+  # article 1: full fare per relation, both directions; [bus, micro] (null = not given)
+  article_1:
+    Barbosa - Girardota: [4200, null]
+    Barbosa - Copacabana: [4500, null]
+    Barbosa - Bello: [5050, null]
+    Hatillo - Medellín: [5050, null]
+    Platanillo Filoverde - Medellín: [5050, null]
+    Barbosa - Medellín: [5350, null]
+    Girardota - Copacabana: [3950, null]
+    Girardota - Bello: [4050, null]
+    Girardota - Medellín: [4400, null]
+    La Palma - Medellín: [4600, null]
+    Copacabana - Medellín: [3900, 3900]
+    Bello - Medellín: [3900, null]
+    Paris - Medellín: [3800, null]
+    Barrio Nuevo - Medellín: [3800, null]
+    Zamora - Medellín: [3800, null]
+    Zamora - Aranjuez: [2500, null]
+    El Pinar - Medellín: [3800, 3900]
+    El Pinar - Santo Domingo: [2750, 2750]
+    Paris - Picacho: [2650, null]
+    Terminal del Norte - Barrio Nuevo: [null, 3000]
+    Itagüí - Medellín: [3800, null]
+    La Estrella - Medellín: [3800, null]
+    La Estrella - Sabaneta: [3800, 3900]
+    Envigado - Medellín: [3800, 3900]
+    Envigado - Itagüí: [3800, null]
+    Envigado - Sabaneta: [3800, null]
+    Sabaneta - Medellín: [3800, null]
+    Caldas - Medellín: [4000, null]
+  # article 2: cuenca 4 [full, with integration to Metropolitana SOLOBUS]
+  article_2_cuenca_4:
+    San Antonio de Prado (bus - micro): [2400, 3900]
+    San Antonio de Prado (automóvil): [2500, 4900]
+    Metropolitana SOLOBUS: [3800, null]
+    Rutas de Transferencia Itagüí: [2000, 3900]
+
+acuerdo_2_2026:
+  title: >-
+    Acuerdo Metropolitano 2 de 2026 - tarifas del subsistema masivo (SITVA) y de
+    las rutas de transporte público colectivo integradas, vigencia 2026
+  url: https://alphasig.metropol.gov.co/normograma/compilacion/docs/A_AMVA_0002_2026.htm
+  transfer_window_min: 90
+  # article 3: masivo (metro/cable/tranvía/Metroplús/alimentador cuencas 3 y 6), Al portador / Eventual
+  masivo_al_portador: 4400
+  # article 4: integration TPC -> metro/cable. [colectivo portion bus, colectivo portion micro, metro/cable portion]
+  article_4_integrated:
+    Barbosa (cuenca 7): [3660, null, 2230]
+    Girardota (cuenca 7): [2810, 3160, 2230]
+    Copacabana (cuenca 7): [2510, null, 2230]
+    Bello (cuenca 1): [2485, null, 2230]
+    Bello Paris (cuenca 1): [3100, null, 2230]
+    Bello San Félix (cuenca 1): [4550, null, 2230]
+    Medellín: [2485, 2485, 2230]
+    Cuenca 4 (Medellín - Itagüí - Estrella): [2485, 2485, 2230]
+    Medellín (Metrosan): [2220, null, 2230]
+    Cuenca 5 (Envigado - Sabaneta): [2535, 2535, 2230]
+    Envigado EIA (cuenca 5): [3555, 3555, 2230]
+    Envigado EIA + Circular (cuenca 5): [4405, 4405, 2230]
+    Envigado Arenales (cuenca 5): [3235, 3235, 2230]
+    Envigado Catedral (cuenca 5): [3555, 3555, 2230]
+    Caldas (cuenca 9): [2660, 2660, 2230]
+
+# Fares applied in the feeds (GTFS fare_attributes / fare_rules, fares v1).
+# None of these acts names the El Poblado 130 series. The value below is an
+# ASSUMPTION, applied on explicit request (2026-12-09): the routes are metropolitan
+# (AMVA, cuenca 5 convenio) and the nearest relation in article 1 is Envigado - Medellín.
+applied:
+  pobladolaureles_web:
+    fare_id: amva2026_envigado_medellin_bus
+    price: 3800
+    currency: COP
+    source: acuerdo_1_2026 article 1, Envigado - Medellín, bus
+    assumed: true

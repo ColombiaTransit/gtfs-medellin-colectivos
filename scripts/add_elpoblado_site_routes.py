@@ -20,6 +20,11 @@ Other routes are SPATIAL-ONLY: route + stops + shape, no trips. Routes the
 ArcGIS feed already has (Laureles codes) are skipped.
 Stops at the same position (5 decimals, ~1 m) share one stop_id.
 
+Fare: every added route gets the fare in data/fares/amva_2026.yml
+(applied.pobladolaureles_web) as fare_attributes/fare_rules. No AMVA act names
+the 130 series, so that fare is an ASSUMPTION (Envigado - Medellín, Acuerdo
+Metropolitano 1/2026) and route_desc says so.
+
 Usage: python scripts/add_elpoblado_site_routes.py gtfs-pobladolaureles.zip [raw/elpoblado_routes.json]
 The zip is rewritten in place. If the JSON is missing, nothing is changed.
 """
@@ -36,6 +41,7 @@ from pathlib import Path
 import yaml
 
 FICHAS_PATH = Path("data/elpoblado_2015_fichas.yml")
+FARES_PATH = Path("data/fares/amva_2026.yml")
 SPEED_KMH = 18
 DETOUR = 1.3  # road distance / straight line between consecutive stops
 SERVICES = [("DiaHabil", 0), ("Sabado", 1), ("Domingo", 2)]
@@ -120,6 +126,21 @@ def main():
     t_fields, trips = files.get("trips.txt", (["route_id", "service_id", "trip_id", "shape_id"], []))
     st_fields, stop_times = files.get("stop_times.txt", (["trip_id", "stop_id", "stop_sequence", "arrival_time", "departure_time"], []))
     fq_fields, freqs = files.get("frequencies.txt", (["trip_id", "start_time", "end_time", "headway_secs"], []))
+    fare = None
+    if FARES_PATH.exists():
+        fare = (yaml.safe_load(FARES_PATH.read_text(encoding="utf-8")).get("applied") or {}).get("pobladolaureles_web")
+    fare_note = ""
+    if fare:
+        fare_note = (f" Tarifa ASUMIDA: {fare['price']:,} {fare['currency']}".replace(",", ".") +
+                     " (Acuerdo Metropolitano 1/2026, relación Envigado - Medellín, bus); ningún acto del AMVA "
+                     "encontrado nombra la serie 130.")
+    fa_fields, fare_attrs = files.get("fare_attributes.txt", (["fare_id", "price", "currency_type", "payment_method",
+                                                                 "transfers", "agency_id"], []))
+    fr_fields, fare_rules = files.get("fare_rules.txt", (["fare_id", "route_id"], []))
+    if fare and not any(a["fare_id"] == fare["fare_id"] for a in fare_attrs):
+        fare_attrs.append({"fare_id": fare["fare_id"], "price": f"{fare['price']:.2f}",
+                           "currency_type": fare["currency"], "payment_method": "0", "transfers": "0",
+                           "agency_id": agency_id})
     stop_by_pos, added, skipped = {}, [], []
     seen_codes = set()
     for r in site:
@@ -148,6 +169,9 @@ def main():
                 f"{f['interval'][1]}/{f['interval'][2]} min (L-V/sábado/domingo-festivo); punta (HMD) no modelada. "
                 f"Ficha de 2015; reestructurada por la Res. 220/2017 y hoy de competencia del Área Metropolitana: "
                 f"vigencia actual no confirmada." + (" PROVISIONAL: código igual, nombre y longitud distintos." if f["match"] == "provisional" else ""))
+        desc += fare_note
+        if fare:
+            fare_rules.append({"fare_id": fare["fare_id"], "route_id": route_id})
         row = {k: "" for k in r_fields}
         for k in ("route_color", "route_text_color"):
             if k in row and routes:
@@ -200,6 +224,9 @@ def main():
     files["trips.txt"] = (t_fields, trips)
     files["stop_times.txt"] = (st_fields, stop_times)
     files["frequencies.txt"] = (fq_fields, freqs)
+    if fare:
+        files["fare_attributes.txt"] = (fa_fields, fare_attrs)
+        files["fare_rules.txt"] = (fr_fields, fare_rules)
 
     tmp = zpath.with_suffix(".tmp.zip")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -211,7 +238,8 @@ def main():
             zf.writestr(name, buf.getvalue())
     tmp.replace(zpath)
     print(f"Added {len(added)} El Poblado site route(s) to {zpath} "
-          f"({sum(1 for a in added if a[5])} with 2015-ficha trips); "
+          f"({sum(1 for a in added if a[5])} with 2015-ficha trips"
+          f"{'; fare ' + fare['fare_id'] if fare else ''}); "
           f"skipped ArcGIS codes: {', '.join(skipped) or '-'}")
     for code, n_stops, n_new, n_pts, ficha, n_trips in added:
         print(f"  {code}: {n_stops} stops ({n_new} new positions), {n_pts} shape points; ficha {ficha}; {n_trips} trip(s)")

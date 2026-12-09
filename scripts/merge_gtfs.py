@@ -16,7 +16,8 @@ What it does
   agency_id, route_id, trip_id and shape_id are prefixed only if they collide
   with an id already taken by another feed.
 - Files merged: agency, routes, stops, trips, stop_times, shapes, frequencies,
-  calendar, calendar_dates. feed_info is replaced by one row for the merged
+  calendar, calendar_dates, fare_attributes, fare_rules (fare_id prefixed on
+  collision, route and agency ids remapped). feed_info is replaced by one row for the merged
   feed. Any other file is reported and skipped.
 - Holidays are (re)applied with gtfs_holidays, so feeds built without
   calendar_dates still get them; existing rows are never duplicated.
@@ -35,7 +36,7 @@ from gtfs_holidays import holiday_rows
 
 PARADA_PATH = Path("raw/medellin_raw/vc_transporte_parada.json")
 MERGED_FILES = ["agency", "routes", "stops", "trips", "stop_times", "shapes",
-                "frequencies", "calendar", "calendar_dates"]
+                "frequencies", "calendar", "calendar_dates", "fare_attributes", "fare_rules"]
 FEED_CONTACT_URL = "https://github.com/ColombiaTransit/gtfs-medellin-colectivos/issues"
 
 
@@ -76,7 +77,7 @@ def main():
 
     merged = {f: [] for f in MERGED_FILES}
     cols = {f: [] for f in MERGED_FILES}
-    taken = {k: set() for k in ("agency", "route", "trip", "shape", "stop")}
+    taken = {k: set() for k in ("agency", "route", "trip", "shape", "stop", "fare")}
     stop_seen = set()
     report = []
 
@@ -89,7 +90,7 @@ def main():
         key = path.stem.removeprefix("gtfs-")
         feed = read_zip(path)
         skipped = [f for f in feed if f not in MERGED_FILES and f != "feed_info"]
-        maps = {k: {} for k in ("agency", "route", "trip", "shape", "stop", "service")}
+        maps = {k: {} for k in ("agency", "route", "trip", "shape", "stop", "service", "fare")}
 
         def remap(kind, old):
             if old in (None, ""):
@@ -165,6 +166,18 @@ def main():
                 if f == "stop_times":
                     row["stop_id"] = maps["stop"][r["stop_id"]]
                 add_cols(f, row); merged[f].append(row)
+
+        for r in feed.get("fare_attributes", []):
+            new = remap("fare", r["fare_id"]); taken["fare"].add(new)
+            row = dict(r, fare_id=new)
+            if row.get("agency_id"):
+                row["agency_id"] = maps["agency"].get(r["agency_id"], default_agency)
+            add_cols("fare_attributes", row); merged["fare_attributes"].append(row)
+        for r in feed.get("fare_rules", []):
+            row = dict(r, fare_id=maps["fare"].get(r["fare_id"], r["fare_id"]))
+            if row.get("route_id"):
+                row["route_id"] = maps["route"][r["route_id"]]
+            add_cols("fare_rules", row); merged["fare_rules"].append(row)
 
         report.append(f"  {key}: {len(feed.get('routes', []))} routes, {len(feed.get('trips', []))} trips, "
                       f"{len(feed.get('stops', []))} stops ({n_pre} already ArcGIS paradero ids, "
