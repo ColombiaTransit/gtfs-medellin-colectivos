@@ -3,12 +3,41 @@
 Builder: `scripts/build_gtfs.py` (shared with MDO) · Output:
 `gtfs-medellin-colectivos.zip`
 
-**31/31 routes exist with real geometry, but NO real schedule data has
-been found anywhere.** Every `day_types` entry for SAO6 is fake
-placeholder data, explicitly marked `provisional: true` in
-`data/operators.yml` — built only because placeholder numbers were
-requested to test the pipeline against, not because they should be
-trusted as real.
+**31/31 routes with real geometry. Frequencies are the official AMVA
+maximum intervals for feeder services, not a per-route timetable.**
+No per-route schedule is published anywhere: under the SITVA parameters
+the Metro builds its own Programa de Servicios de Operación (PSO) and only
+sends it to the AMVA "para su conocimiento".
+
+## Frequencies: AMVA Res. MO-249/2017
+
+Res. Metropolitana MO-249/2017 (Gaceta Oficial 4432, pp. 42-71) replaces the
+"Condiciones operativas" of Res. 918/2011, 348/2012, 1892/2013, 772/2015 and
+909/2016. Maximum interval for an "Alimentador" (p. 52), minutes:
+
+| Day type | Morning (until 06:00) | Peak 06-08 | Valley 08-16 | Peak 16-20 | Night (from 20:00) |
+|---|---|---|---|---|---|
+| Weekday | 30 | 6 | 10 | 6 | 30 |
+| Saturday | 30 | 6 | 12 | 6 | 30 |
+| Sunday/holiday | 30 | – | 12 (06-20) | – | 30 |
+
+Period clock times come from the same act's indicator notes (p. 70). The
+feed uses these maxima as headways in `frequencies.txt` (explicit
+`windows` per day type in `data/operators.yml`). They are an upper bound,
+not observed service.
+
+**Service span (assumed):** the act sets no first/last departure. The Metro
+states that the feeders run on Metro hours, so Mon-Sat 04:30-23:00 and
+Sun/holiday 05:00-22:00. Exception: C6-010 Mon-Sat 04:00-23:30 (Alcaldía de
+Medellín, Nov 2024). Marked in every `route_desc`.
+
+Older acts: Res. 918/2011 and 348/2012 had min/max bands (feeder max 30 /
+6 / 15 / 30 / 30) and a fleet estimate for cuenca 6 (79 M + 89 MP), but no
+per-route data. 348/2012 Annex 1 lists the 2012 feeder codes (NO-5xx,
+C000x, 0xxi), predating the C6-xxx numbering.
+
+Per-route timetables would need a derecho de petición to Metro de Medellín
+for the PSO.
 
 This operator's full decision history lives in the **root `README.md`**,
 item 8 — this file is a short pointer, not a duplicate.
@@ -33,8 +62,7 @@ item 8 — this file is a short pointer, not a duplicate.
   verified.
 
 ## Known gaps / next steps
-- Getting SAO6's actual schedule needs a different source entirely:
-  browser automation (Playwright/Selenium), checking whether the site
-  calls a JSON API under the hood, direct contact with the operator, or
-  manual transcription of a printed schedule if one exists.
+- Per-route schedules: request the Metro's PSO (derecho de petición);
+  SAO6's website has no timetables.
+- Service span per route is assumed (Metro hours) except C6-010.
 - The `C6-014A`/`C6-015` vs. `C6-015A`/`C6-016A` naming mismatch.

@@ -4,12 +4,8 @@
 # investigation history behind these values).
 #
 # CURRENT STATE: all 46 confirmed routes (15 MDO / cuenca 3, 31 SAO6 /
-# cuenca 6) are listed below with real names, but EVERY day_types is
-# still empty - no schedule/headway data has been found for either
-# operator yet. Running scripts/build_gtfs.py against this file today
-# will build all 46 routes and shapes successfully, but zero trips (the
-# validator will flag "route with no trips" for all of them) until
-# day_types gets filled in for at least one route.
+# cuenca 6) have day_types: MDO from its own route cards (OCR), SAO6 from
+# the AMVA Res. MO-249/2017 feeder maxima (see the SAO6 section below).
 #
 # The ArcGIS layers give us geometry and stops but NOT headways or
 # operating hours. Operator websites give us headways but not
@@ -504,495 +500,548 @@ routes:
           - ["16:30:00", "19:30:00"]
 
   # =====================================================================
-  # SAO6 (cuenca 6) - 31/31 route names confirmed. Schedules below are
-  # FAKE / PLACEHOLDER DATA, not real - deliberately identical, round
-  # numbers (05:00-22:00 weekday, 10/15 min pico/valle) across every
-  # route, so the pipeline has something to build/validate against while
-  # real SAO6 data is searched for. Every entry is marked
-  # `provisional: true`, which build_gtfs.py actively warns about at
-  # build time (stderr + a PROVISIONAL_DATA_WARNING.txt file alongside
-  # the output) and which the release workflow reflects in the GitHub
-  # release title/notes - this can't silently ship as if it were real.
-  # REPLACE these blocks (not just tweak the numbers) as real SAO6 data
-  # is found - remove `provisional: true` once a route's numbers are
-  # real, or the warnings will keep firing for it.
+  # SAO6 (cuenca 6) - 31/31 route names confirmed. No per-route schedule
+  # is published (the Metro's PSO is internal). Intervals below are the
+  # OFFICIAL MAXIMA for feeder services ("Alimentador") of AMVA Res.
+  # Metropolitana MO-249/2017 (Gaceta 4432, p. 52), which replaced the
+  # 2011/2012 tables of Res. 918/2011 and 348/2012:
+  #   weekday  : morning 30 / peak 6 / valley 10 / peak 6 / night 30
+  #   saturday : morning 30 / peak 6 / valley 12 / peak 6 / night 30
+  #   sunday   : morning 30 / valley 12 / night 30
+  # Period clock times from the same act (p. 70): morning until 06:00,
+  # peak 06:00-08:00 and 16:00-20:00, valley 08:00-16:00, night from 20:00.
+  # These are maxima, not observed headways. Service span is ASSUMED to be
+  # the Metro's (Mon-Sat 04:30-23:00, Sun/holiday 05:00-22:00; the Metro
+  # states feeders run on its hours), except C6-010 Mon-Sat 04:00-23:30
+  # (Alcaldía de Medellín, Nov 2024). Marked in route_desc.
   # =====================================================================
   - route_id: "C6-001"
     operator: sao6
     route_short_name: "001"
     route_long_name: "Santa Rita - Estación Acevedo"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-002"
     operator: sao6
     route_short_name: "002"
     route_long_name: "Versalles - Punto Cero - Estación Hospital"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-002A"
     operator: sao6
     route_short_name: "002A"
     route_long_name: "Versalles - Estación Hospital"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-003"
     operator: sao6
     route_short_name: "003"
     route_long_name: "Campo Valdés - Estación Hospital"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-004"
     operator: sao6
     route_short_name: "004"
     route_long_name: "Reservas del Seminario - Estación Exposiciones"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-004A"
     operator: sao6
     route_short_name: "004A"
     route_long_name: "Quinta Linda - Estación Exposiciones"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-005"
     operator: sao6
     route_short_name: "005"
     route_long_name: "Vergel - Estación San Antonio"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-006"
     operator: sao6
     route_short_name: "006"
     route_long_name: "Villa Liliam - Estación Alejandro Echavarría"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-007"
     operator: sao6
     route_short_name: "007"
     route_long_name: "Cataluña - Estación Alpujarra"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-008"
     operator: sao6
     route_short_name: "008"
     route_long_name: "La Libertad - Estación Prado"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-009"
     operator: sao6
     route_short_name: "009"
     route_long_name: "Enciso - Estación Prado"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-010"
     operator: sao6
     route_short_name: "010"
     route_long_name: "Villatina - ITM - Estación Prado"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario L-S 04:00-23:30 según Alcaldía de Medellín (2024); D/F ASUMIDO 05:00-22:00 (horario Metro)."
     day_types:
       laborable:
+        first_departure: "04:00:00"
+        last_departure: "23:30:00"
+        windows:
+          - ["04:00:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:30:00", 30]
+      sabado:
+        first_departure: "04:00:00"
+        last_departure: "23:30:00"
+        windows:
+          - ["04:00:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:30:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-011"
     operator: sao6
     route_short_name: "011"
     route_long_name: "El Playón - Popular 2 - Estación Acevedo"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-012"
     operator: sao6
     route_short_name: "012"
     route_long_name: "La Francia - Aranjuez - Estación Acevedo"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-012A"
     operator: sao6
     route_short_name: "012A"
     route_long_name: "Andalucía - Estación Acevedo"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-013"
     operator: sao6
     route_short_name: "013"
     route_long_name: "Popular 1 - Estación Tricentenario"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-014"
     operator: sao6
     route_short_name: "014"
     route_long_name: "La Ladera - Estación Prado"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   # C6-015A / C6-016A: confirmed to exist in ArcGIS but don't match SAO6's
   # site (which instead lists "C6-014A"/"C6-015" - codes ArcGIS doesn't
   # have). Names below are UNVERIFIED guesses; check ArcGIS's own
@@ -1001,391 +1050,433 @@ routes:
     operator: sao6
     route_short_name: "015A"
     route_long_name: "UNVERIFIED - possibly 'Villa Hermosa - Estación Prado' (SAO6 site calls this C6-014A)"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-016"
     operator: sao6
     route_short_name: "016"
     route_long_name: "Nuevo Horizonte - Estación Hospital"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-016A"
     operator: sao6
     route_short_name: "016A"
     route_long_name: "UNVERIFIED - possibly 'Villa de Guadalupe - Estación Hospital' (SAO6 site calls this C6-015)"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-018"
     operator: sao6
     route_short_name: "018"
     route_long_name: "Santa Cecilia - Estación Tricentenario"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-019"
     operator: sao6
     route_short_name: "019"
     route_long_name: "El Raizal - Estación Universidad"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-019A"
     operator: sao6
     route_short_name: "019A"
     route_long_name: "El Jardín - Estación Gardel"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-020"
     operator: sao6
     route_short_name: "020"
     route_long_name: "San José La Cima - Estación Universidad"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-021"
     operator: sao6
     route_short_name: "021"
     route_long_name: "Granizal - Estación Tricentenario"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-022"
     operator: sao6
     route_short_name: "022"
     route_long_name: "La Cruz - Estación Prado"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-022A"
     operator: sao6
     route_short_name: "022A"
     route_long_name: "Las Partidas - Estación Prado"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-023"
     operator: sao6
     route_short_name: "023"
     route_long_name: "Santa Lucía - Estación Alejandro Echavarría"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-024"
     operator: sao6
     route_short_name: "024"
     route_long_name: "8 de Marzo - Estación Alejandro Echavarría"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-025"
     operator: sao6
     route_short_name: "025"
     route_long_name: "La Espadera - Estación Oriente"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-025B"
     operator: sao6
     route_short_name: "025B"
     route_long_name: "Bosque Verde - Estación Oriente"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
         first_departure: "05:00:00"
         last_departure: "22:00:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows:
-          - ["06:00:00", "08:30:00"]
-          - ["16:30:00", "19:30:00"]
-        provisional: true
-      sabado:
-        first_departure: "05:00:00"
-        last_departure: "21:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
-      domingo_festivo:
-        first_departure: "05:30:00"
-        last_departure: "20:30:00"
-        peak_headway_min: 10
-        offpeak_headway_min: 15
-        peak_windows: []
-        provisional: true
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]

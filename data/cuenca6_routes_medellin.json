@@ -16,36 +16,61 @@
     ]
   },
   "official_framework": {
-    "feeder_interval_ranges_minutes": {
-      "04:00-06:00": {
-        "min": 3,
-        "max": 30
+    "feeder_maximum_interval_minutes": {
+      "weekday": {
+        "morning_until_06:00": 30,
+        "peak_06:00-08:00": 6,
+        "valley_08:00-16:00": 10,
+        "peak_16:00-20:00": 6,
+        "night_from_20:00": 30
       },
-      "peak": {
-        "min": 1.5,
-        "max": 6
-      },
-      "off_peak": {
-        "min": 3,
-        "max": 15
-      },
-      "20:00-23:00": {
-        "min": 4,
-        "max": 30
+      "saturday": {
+        "morning_until_06:00": 30,
+        "peak_06:00-08:00": 6,
+        "valley_08:00-16:00": 12,
+        "peak_16:00-20:00": 6,
+        "night_from_20:00": 30
       },
       "sunday_holiday": {
-        "min": 3,
-        "max": 30
+        "morning_until_06:00": 30,
+        "valley": 12,
+        "night_from_20:00": 30
       }
     },
-    "source": "official_amva_parameters"
+    "source": "official_amva_249_2017",
+    "superseded": {
+      "source": "Res. AMVA D-918/2011 (Gaceta 3876 p.21) and D-348/2012 (Gaceta 3997 p.8)",
+      "feeder_interval_ranges_minutes": {
+        "04:00-06:00": {
+          "min": 3,
+          "max": 30
+        },
+        "peak": {
+          "min": 1.5,
+          "max": 6
+        },
+        "off_peak": {
+          "min": 3,
+          "max": 15
+        },
+        "20:00-23:00": {
+          "min": 4,
+          "max": 30
+        },
+        "sunday_holiday": {
+          "min": 3,
+          "max": 30
+        }
+      }
+    },
+    "note": "System-wide maxima for all cuenca 3 and 6 feeder services; no per-route values are published (the Metro's PSO timetables are not public)."
   },
   "sources": {
     "official_amva_parameters": {
       "classification": "A",
       "authority": "Área Metropolitana del Valle de Aburrá (AMVA)",
       "url": "https://alphasig.metropol.gov.co/normograma/compilacion/docs/r_amva_0348_2012.htm",
-      "note": "Official regulatory/operational framework; feeder interval bands and PSO mechanism."
+      "note": "Official regulatory/operational framework; feeder interval bands and PSO mechanism. NOTE: the interval bands previously attributed here come from Res. D-918/2011 (repeated in D-348/2012) and were replaced by Res. MO-249/2017."
     },
     "official_metro_routes": {
       "classification": "A",
@@ -88,6 +113,12 @@
       "authority": "Ualabee",
       "url": "https://ualabee.com/",
       "note": "Secondary detailed stop/departure timetable; corroborative only."
+    },
+    "official_amva_249_2017": {
+      "classification": "A",
+      "authority": "Área Metropolitana del Valle de Aburrá (AMVA)",
+      "url": "https://alphasig.metropol.gov.co/normograma/compilacion/docs/R_AMVA_0249_2017.htm",
+      "note": "Res. Metropolitana MO-249/2017, Gaceta Oficial 4432 pp. 42-71: current feeder maximum intervals per day type (p.52) and period clock times (p.70). Replaces the CONDICIONES OPERATIVAS of Res. 918/2011, 348/2012, 1892/2013, 772/2015, 909/2016."
     }
   },
   "routes": [
