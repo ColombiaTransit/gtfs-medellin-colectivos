@@ -1,0 +1,30 @@
+name: Index Gaceta historico (transit acts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "Description queries, separated by ';'"
+        default: "transporte público colectivo;rutas;transporte colectivo"
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Index
+        run: |
+          IFS=';' read -ra Q <<< "${{ github.event.inputs.queries }}"
+          python scripts/index_gaceta_historico_transit.py "${Q[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaceta-historico-transit-index
+          path: data/resolutions/gaceta_historico_transit_index.csv
