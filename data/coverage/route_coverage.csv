@@ -52,9 +52,9 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90361,311iiR,Rosales,Coonatra,8A,coonatra,yes,operator_or_public,provisional,Calasanz PDF + Gaceta 311-ii (weak match)
 90181,099 Horario Esp,Cerros de Quintalinda,Coopcerquin,6A,coopcerquin,no,spatial_only,,
 90180,99,Cerros de Quintalinda,Coopcerquin,6A,coopcerquin,yes,official_2015,confirmed,
-90238,069,El Jardín,Coopetransa,6E,coopetransa,yes,official_counts_derived,confirmed,"Res. 202350107467/2023 ficha 069 El Jardín (reproducida en el informe de gestión 2023 de Coopetransa, p. 23)"
+90238,069,El Jardín,Coopetransa,6E,coopetransa,yes,official_counts_derived,confirmed,"Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos): ruta 069 El Jardín, condiciones de la Res. 202350107467/2023 (modifica la Res. 201750008183/2017)"
 90376,069 Ramal,El Jardin-La Cima,Coopetransa,6E,coopetransa,no,spatial_only,,
-90236,57,Bello Oriente,Coopetransa,6E,coopetransa,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 1013/2015 y Res. 1014/2015 (sistema 6E, Coopetransa)"
+90236,57,Bello Oriente,Coopetransa,6E,coopetransa,yes,official_counts_derived,confirmed,"Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos): ruta 57 Bello Oriente, condiciones de la Res. 202350107467/2023 (modifica la Res. 201750008183/2017)"
 90141,170,Belén Las Playas,Cootrabel,3A,cootrabel,no,spatial_only,,
 90374,172-178 FUSION,Belen la Gloria,Cootrabel,3A,cootrabel,yes,operator_or_public,provisional,"Alcaldía de Medellín, boletín 2025-11-13: ruta 178 Nuevo Amanecer-Centro (piloto)"
 90232,085,La Honda,Cootracovi,6D,cootracovi,yes,official_2015,confirmed,Gaceta 4327 Res. 1019/2015 p.538 ficha 085
@@ -68,8 +68,8 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90183,102,Ávila-Iglesia Cataluña,Cootranscataluña,6A,cootranscataluna,yes,official_2015,confirmed,
 90187,102A,Pablo Escobar-Cataluña,Cootranscataluña,6A,cootranscataluna,yes,official_2015,confirmed,
 90184,102D,Ávila-Iglesia Cataluña,Cootranscataluña,6A,cootranscataluna,no,spatial_only,,
-90235,56,La Esperanza,Cootranscol,6E,cootranscol,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol)"
-90237,60,Santo Domingo,Cootranscol,6E,cootranscol,no,spatial_only,,
+90235,56,La Esperanza,Cootranscol,6E,cootranscol,yes,official_counts_derived,confirmed,"Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos): ruta 56 La Esperanza, condiciones de la Res. 202350107467/2023 (modifica la Res. 201750008183/2017)"
+90237,60,Santo Domingo,Cootranscol,6E,cootranscol,yes,official_counts_derived,confirmed,"Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos): ruta 60 Santo Domingo, condiciones de la Res. 202350107467/2023 (modifica la Res. 201750008183/2017)"
 90274,103,Sierra,Cootransi,6H,cootransi,yes,official_2015,probable,"Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1005/2015 (sistema 6H, Cootransi)"
 90275,103,Sierra Minorista,Cootransi,6H,cootransi,no,spatial_only,,
 90276,103,Mirlas,Cootransi,6H,cootransi,no,spatial_only,,

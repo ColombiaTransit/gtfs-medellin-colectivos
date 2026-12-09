@@ -1,13 +1,16 @@
-# Cootranscol - Sistema 6E
+# Cootranscol - route mapping (Sistema 6E, convenio TRESCOOP 6E)
 # Build: python scripts/build_gtfs_arcgis.py data/cootranscol_route_mapping.yml
 #
-# Source: Gaceta Oficial 4323 (25 Sep 2015), Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol): fichas técnicas with
-# hours per day type and DÍA dispatch interval (HMD peak not modelled;
-# Festivo = Sunday). el sistema 6E fue reestructurado después (Res. 201750008183 de 2017 y 202350107467 de 2023): valores 2015 probablemente desactualizados.
-# Geometry + stops: ArcGIS VC_Transporte (2025-08-14). ArcGIS splits routes into
-# destination variants (Minorista etc.); a ficha is applied to ONE variant only
-# (applying it to every variant would multiply the legal frequency); the other
-# variants stay spatial-only.
+# ArcGIS lists 56 La Esperanza (90235) and 60 Santo Domingo (90237) under
+# Cootranscol. Legally both are routes of Coopetransa, since 2026 Coopeurbanos,
+# run jointly within the TRESCOOP 6E convenio (Coopetransa, Cootransmon,
+# Cootranscol). The feed keeps the ArcGIS operator.
+#
+# Source (Dec 2026): Gaceta Oficial 5871, Res. 202650052364/2026, restating the
+# conditions of Res. 202350107467/2023 - see data/coopetransa_route_mapping.yml
+# for the table and the derivation (1200 min / daily count, rounded up).
+# Supersedes the 2015 ficha C6E4 (Gaceta 4323) used for 56 until Dec 2026; 60,
+# merged away in 2015, is authorised again by the 2017/2023 acts.
 
 operator:
   empresa: Cootranscol
@@ -18,23 +21,53 @@ operator:
 routes:
 - id_ruta: '90235'
   codigo: '56'
-  legal_route_code: C6E4
-  legal_route_name: La Esperanza
+  source_ref: 'Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos): ruta 56 La Esperanza, condiciones de la Res. 202350107467/2023 (modifica la Res. 201750008183/2017)'
   match_confidence: confirmed
-  source_ref: Gaceta 4323 (25 sep 2015) Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol)
-  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol), ficha técnica C6E4 La Esperanza (18,3 km): horario por tipo de día e intervalo de despacho DÍA. La Res. 1013/2015 recodifica la ruta
-    056 como C6E4 La Esperanza. La 060 Santo Domingo se fusionó en C6E1/C6E2: sin ficha propia (solo geometría). Ficha de 2015; el sistema 6E fue reestructurado después (Res. 201750008183 de 2017 y 202350107467 de 2023): valores 2015
-    probablemente desactualizados. Punta (HMD) no modelada.'
+  route_desc: 'Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos), que transfiere sin cambios las condiciones de la Res. 202350107467/2023: ruta 56 La Esperanza (17,97 km; ArcGIS ~20,5 km), 03:00-23:00 todos
+    los días; 152 servicios/día L-S, 92 domingo/festivo. INTERVALO DERIVADO (lapso / servicios, redondeado hacia arriba): 8 min L-S, 14 min domingo; punta (HMD 24/h, 15/h) no modelada. La Res. autoriza esta ruta a Coopeurbanos (antes
+    Coopetransa); ArcGIS la asigna a Cootranscol, socia del convenio TRESCOOP 6E.'
   schedule:
     dia_normal:
-      horario_inicio: 03:00:00
-      horario_fin: '23:00:00'
-      headway_min: 4
+      raw: 03:00-23:00 DÍA 152 servicios, HMD 24/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 8
     sabado:
-      horario_inicio: 03:00:00
-      horario_fin: '23:00:00'
-      headway_min: 4
+      raw: 03:00-23:00 DÍA 152 servicios, HMD 24/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 8
     domingo:
-      horario_inicio: 03:00:00
-      horario_fin: '23:00:00'
-      headway_min: 7
+      raw: 03:00-23:00 DÍA 92 servicios, HMD 15/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 14
+- id_ruta: '90237'
+  codigo: '60'
+  source_ref: 'Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos): ruta 60 Santo Domingo, condiciones de la Res. 202350107467/2023 (modifica la Res. 201750008183/2017)'
+  match_confidence: confirmed
+  route_desc: 'Gaceta 5871 (22 jul 2026), Res. 202650052364/2026 (permiso a Coopeurbanos), que transfiere sin cambios las condiciones de la Res. 202350107467/2023: ruta 60 Santo Domingo (14,58 km; ArcGIS ~16,7 km), 03:00-23:00 todos
+    los días; 162 servicios/día L-S, 98 domingo/festivo. INTERVALO DERIVADO (lapso / servicios, redondeado hacia arriba): 8 min L-S, 13 min domingo; punta (HMD 17/h, 11/h) no modelada. La Res. autoriza esta ruta a Coopeurbanos (antes
+    Coopetransa); ArcGIS la asigna a Cootranscol, socia del convenio TRESCOOP 6E.'
+  schedule:
+    dia_normal:
+      raw: 03:00-23:00 DÍA 162 servicios, HMD 17/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 8
+    sabado:
+      raw: 03:00-23:00 DÍA 162 servicios, HMD 17/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 8
+    domingo:
+      raw: 03:00-23:00 DÍA 98 servicios, HMD 11/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 13
