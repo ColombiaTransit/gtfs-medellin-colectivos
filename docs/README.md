@@ -2,7 +2,8 @@
 
 One file per operator this project builds a GTFS(-Flex) feed for — real
 data sources, what's confirmed vs. provisional, and known gaps. The root
-`README.md` still has the original pipeline's full decision log (MDO/SAO6);
+`README.md` gives the repository overview and, below it, the original feeder
+pipeline's full decision log (MDO/SAO6);
 [`mdo.md`](mdo.md) and [`sao6.md`](sao6.md) here are short pointers into
 it rather than duplicates.
 
