@@ -2,7 +2,7 @@
 
 Builder: `scripts/build_gtfs_arcgis.py data/pobladolaureles_route_mapping.yml` · Output: `gtfs-pobladolaureles.zip`
 
-**8 routes**: 7 with official 2026 maximum intervals, 302 Circular spatial-only.
+**8 routes**, all with official maximum intervals: 7 from the 2026 act, 302 Circular from its own 2025 act.
 
 ## Source
 
@@ -37,6 +37,10 @@ routes. Crosswalk: `data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv`.
   record is which is not stated, but both have identical hours and intervals.
 - New route **193-3i Laureles Carrera 76 Integrada** (Mon–Sat, students) has
   no ArcGIS record yet.
-- **302 Circular Izquierda** is not in this act. Res. 202550051387 (11 July
-  2025, Gaceta 5627) restructured it and has not been read yet.
+- **302 Circular Antihorario** (ArcGIS 90003) is not in this act. It has its
+  own act, **Res. 202550051387 of 11 July 2025** (Gaceta 5627): joint
+  operation with Conducciones América and Transportes La Mayoritaria
+  (25–29 / 23–26 / 6–7 vehicles). The route itself is unchanged. Hours and
+  intervals (PP/PVE/PVM): weekday 04:10–21:30 3/7/4, Saturday 04:20–21:00
+  4/8/4, Sunday 05:00–20:30 5/11/5.
 - Capacity: 63–71 urban + 18–22 integrated vehicles.

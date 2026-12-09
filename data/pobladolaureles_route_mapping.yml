@@ -11,8 +11,10 @@
 # (PVE defined in the act as before 04:30 / after 20:30). Peak not modelled.
 # Geometry: ArcGIS (2025-08-14) predates the act; 190, 191 and 193 routes are
 # modified (considerandos 1.1-1.2). New route 193-3i Laureles Carrera 76
-# Integrada (Mon-Sat) has no ArcGIS record. 302 Circular is not in this act
-# (spatial only). Crosswalk: data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv
+# Integrada (Mon-Sat) has no ArcGIS record.
+# 302 Circular Antihorario: Res. 202550051387 of 11 July 2025 (Gaceta 5627),
+# joint operation with Conducciones América and Transportes La Mayoritaria
+# (25-29 / 23-26 / 6-7 vehicles); repeals Res. 201750014724/2017. Route unchanged. Crosswalk: data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv
 #
 operator:
   empresa: Autobuses Poblado Laureles
@@ -249,3 +251,42 @@ routes:
       - horario_inicio: 05:00:00
         horario_fin: '20:00:00'
         headway_min: 26
+- id_ruta: '90003'
+  codigo: '302'
+  legal_route_code: '302'
+  legal_route_name: 302 circular Antihorario
+  match_confidence: confirmed
+  source_ref: Res. 202550051387/2025 (Gaceta 5627, 15 jul 2025)
+  route_desc: 'Res. 202550051387/2025 (Gaceta 5627, 15 jul 2025), ruta 302 circular Antihorario (GTPC 89901, convenio Poblado Laureles, Conducciones América y Transportes La Mayoritaria): código idéntico,
+    recorrido sin cambios. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 04:10-21:30 PP/PVE/PVM 3/7/4
+      windows:
+      - horario_inicio: 04:10:00
+        horario_fin: 04:30:00
+        headway_min: 7
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 4
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 7
+    sabado:
+      raw: 04:20-21:00 PP/PVE/PVM 4/8/4
+      windows:
+      - horario_inicio: 04:20:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 4
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:00:00'
+        headway_min: 8
+    domingo:
+      raw: 05:00-20:30 PP/PVE/PVM 5/11/5
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 5
