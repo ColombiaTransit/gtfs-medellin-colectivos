@@ -1,0 +1,44 @@
+name: Fetch AMVA / cuenca 5 acts (El Poblado 130 series)
+
+# Tries the AMVA normograma (Resolución Metropolitana 3819/2019) and Medellín's
+# ASTREA / historic Gaceta for Res. 202150129293/2021 and 202050028597/2020,
+# which govern the El Poblado routes (130 series) of Autobuses El Poblado
+# Laureles. Logs HTTP status and the relevant text; files go to the artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      extra_urls:
+        description: "Extra URLs to try (space separated)"
+        required: false
+        default: ""
+  push:
+    branches:
+      - research/amva-cuenca5
+    paths:
+      - .github/workflows/fetch-amva-cuenca5-acts.yml
+      - scripts/fetch_amva_cuenca5_acts.py
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pdftotext
+        run: sudo apt-get install -y poppler-utils >/dev/null
+      - name: Fetch candidate acts
+        run: python scripts/fetch_amva_cuenca5_acts.py ${{ github.event.inputs.extra_urls }}
+      - name: Upload fetched files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amva-cuenca5-acts
+          path: amva_out/
+          retention-days: 7
