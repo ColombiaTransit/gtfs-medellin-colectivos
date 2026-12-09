@@ -95,11 +95,18 @@ jobs:
             NOTES="Automated build from ArcGIS alimentadoras geometry + curated operator schedules"
           fi
 
-          gh release delete latest -y --cleanup-tag || true
-          gh release create latest --title "$TITLE" --notes "$NOTES"
+          # The `latest` release is shared with build-medellin-merged-gtfs.yml
+          # (gtfs-medellin-merged.zip): never delete it, only replace this
+          # workflow's own assets. Title and notes are left to the merged build
+          # once the release exists.
+          if ! gh release view latest >/dev/null 2>&1; then
+            gh release create latest --title "$TITLE" --notes "$NOTES"
+          fi
 
           ASSETS="gtfs-medellin-colectivos.zip validation-report/report.html validation-report/report.json"
           if [ -f PROVISIONAL_DATA_WARNING.txt ]; then
             ASSETS="$ASSETS PROVISIONAL_DATA_WARNING.txt"
+          else
+            gh release delete-asset latest PROVISIONAL_DATA_WARNING.txt -y || true
           fi
           gh release upload latest $ASSETS --clobber
