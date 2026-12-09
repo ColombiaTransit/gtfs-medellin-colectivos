@@ -116,8 +116,42 @@ legal schedule and a photo, only the legal schedule is built.
 - `255_PALMITAS` and `PARTIDAS` match none of the 256 departure lists:
   pre-2025.
 
-255-2, 255-3 and 255-4 have photos but no ArcGIS record of their own, so
-they are not in the feed.
+255-2, 255-3 and 255-4 have photos but no ArcGIS record of their own. 255-2
+and 255-3 are now built from the operator's maps (next section); 255-4 is not.
+
+## Legal routes without ArcGIS record: operator maps (9 Dec 2026)
+
+`/rutas/` embeds 25 Google My Maps. Their ids are in `data/trsc_kml_mids.yml`,
+and `scripts/fetch_trsc_kml.py` (workflow `fetch-trsc-kml.yml`, google.com only)
+stores the KML in `data/trsc_kml/`. **The act's route lengths equal the KML line
+lengths** (to 0.1 km), so several legal routes can be matched one to one:
+
+| Legal route | Operator map | KML / legal km | Built (`trsc_kml_<code>`) |
+|---|---|---|---|
+| 255-2 San Cristóbal / Roblemar | Itinerario 255 Doña Maria (Roblemar) | 24.9 / 24.9 | Mon–Fri 03:30–08:45 every 15, Sat every 20, no Sunday |
+| 255-3 Doña María Combinado | Itinerario 255 Doña Maria (Combinado), 2nd line | 30.7 / 30.7 | Mon–Fri 19:00–23:00 every 20 (only PVE given), Sat 25, Sun 04:00–22:30 every 30 |
+| 255-3i Regina / La Aurora | Itinerario 255iD … La Aurora – Regina | 8.3 / 8.34 | 08:00–23:15 every 15/20/25 (only PVM given) |
+| 255-4i Regina / Roblemar / La Aurora | Itinerario 255iD … La Aurora – Roblemar | 9.2 / 9.16 | 04:00–08:30 every 25/25/30 |
+
+The same check confirms 255-2i: the map "Ruta 255iD Metrocable La Aurora –
+Pajarito" is 15.6 km against 15.67 legal (ArcGIS 90085: 19.5 km).
+
+- `scripts/add_trsc_kml_routes.py` adds these routes to `gtfs-trsc.zip`
+  (config `data/trsc_kml_routes.yml`). They are not in
+  `data/coverage/route_coverage.csv`, which lists ArcGIS routes only.
+- **Shape**: the KML line, one trip pattern per route (the maps draw each
+  itinerary as one line, out and back).
+- **Stops**: the maps have no stops. ArcGIS paraderos (any operator) within 15 m
+  of the line are used, ordered along it, at least 60 m apart. Their ids are
+  `par_<id_paradero>`, so the merged feed shares them. Neither the paradero
+  `orientacion` field nor the side of the line tells which side of the street a
+  stop serves, so where the route uses a street in both directions a stop may be
+  on the wrong side.
+- **Times**: 18 km/h along the line. Frequencies are the legal maximum
+  intervals, as for the other TRSC routes.
+- **Not built**: 255-4 Nuevo Occidente / Pajarito (33.4 km): no map has that
+  length. 255-2v/3v/4v: the act gives only service counts, no intervals (255-3v
+  Naranjal would match "Itinerario 255V1 (Llano Naranjal)", 8.1 / 8.08 km).
 
 ### Combined spreadsheet read on 9 Dec 2026
 
@@ -156,15 +190,15 @@ time list each, not one per direction — applied to both directions
 equally, a simplification not independently confirmed per direction.
 
 ## Known gaps / next steps
-- New legal routes without ArcGIS geometry: 255-2, 255-3, 255-4, 255-8,
-  255-3i, 255-4i, 255-2v-4v, most 256-x. Needs the planos anexos or a
+- New legal routes without ArcGIS geometry still missing: 255-4, 255-8,
+  255-2v-4v, most 256-x (255-2, 255-3, 255-3i and 255-4i now come from the
+  operator maps). Needs the planos anexos or a
   newer ArcGIS export.
 - Weak/medium links (90081, 90082, 90085, 90093, 90373, Palmitas) need
   map comparison against the planos anexos.
 - `VEH_GRID` is still untranscribed. The older transcriptions (255_ROBLEMAR,
   HUECO_PAJARITO and others) were never checked against the original images.
-- The `/rutas/` page embeds 25 Google My Maps (KML via
-  `scripts/scrape_trsc.py`). They could supply geometry for the legal routes
-  that have no ArcGIS record (255-2 Roblemar, 255-3 Combinado, 255-4 Pajarito,
-  Regina, 255P via Ebéjico).
+- The operator maps could also be compared with the ArcGIS routes whose legal
+  match is weak or medium (e.g. 255A 90093 → 255-7 26.2 km or 255-8 33.8 km;
+  the map "Ruta 255 A Moravia" is 30.1 km).
 - Status of the Palmitas routes after the 6-month pilot is unknown.

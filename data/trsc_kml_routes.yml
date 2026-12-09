@@ -1,0 +1,49 @@
+# TRSC legal routes of Res 202550079865/2025 (Gaceta 5671) that have NO ArcGIS
+# record, built from the operator's Google My Maps (data/trsc_kml/, ids in
+# data/trsc_kml_mids.yml). Matched by length: the act's route lengths equal the
+# KML line lengths to 0.1 km. Added to gtfs-trsc.zip by
+# scripts/add_trsc_kml_routes.py. Stops: Medellín ArcGIS paraderos
+# (VC_Transporte/5, any operator) within MAX_STOP_DIST_M of the line.
+# Frequencies: legal MAXIMUM intervals (PVE before 04:30 / after 20:30, PVM
+# 04:30-20:30; peak not modelled), as for the ArcGIS-based TRSC routes.
+routes:
+  - legal_code: "255-2"
+    name: "San Cristóbal / Roblemar"
+    kml_title: "Itinerario 255 Doña Maria (Roblemar)"
+    line_index: 0
+    legal_km: 24.9
+    note: "Foto del operador 255_ROBLEMAR (03:45-08:00) coherente con la ventana legal."
+    schedule:
+      dia_normal: [{start: "03:30:00", end: "08:45:00", headway_min: 15}]   # PP 12 / PVE 15 / PVM 15
+      sabado: [{start: "03:30:00", end: "08:45:00", headway_min: 20}]       # PP 16 / PVE 20 / PVM 20
+      # domingo: sin servicio publicado
+  - legal_code: "255-3"
+    name: "San Cristóbal / Doña María Combinado"
+    kml_title: "Itinerario 255 Doña Maria (Combinado)"
+    line_index: 1   # line 0 (24.0 km) is the Doña María Centro base route (255-1, ArcGIS 90083)
+    legal_km: 30.7
+    note: "La fuente da solo el intervalo de valle extremo (L-V 20 min); se aplica a toda la ventana. Foto del operador 255_COMBINADO (19:12-22:00, separación máxima 20 min) coherente."
+    schedule:
+      dia_normal: [{start: "19:00:00", end: "23:00:00", headway_min: 20}]
+      sabado: [{start: "19:00:00", end: "23:00:00", headway_min: 25}]
+      domingo: [{start: "04:00:00", end: "22:30:00", headway_min: 30}]
+  - legal_code: "255-3i"
+    name: "Regina / La Aurora Integrada"
+    kml_title: "Itinerario 255iD Metrocable La Aurora - Regina"
+    line_index: 0
+    legal_km: 8.34
+    note: "La fuente da solo el intervalo de valle medio; se aplica también después de las 20:30."
+    schedule:
+      dia_normal: [{start: "08:00:00", end: "23:15:00", headway_min: 15}]
+      sabado: [{start: "08:00:00", end: "23:15:00", headway_min: 20}]
+      domingo: [{start: "08:00:00", end: "23:15:00", headway_min: 25}]
+  - legal_code: "255-4i"
+    name: "Regina / Roblemar / La Aurora Integrada"
+    kml_title: "Itinerario 255iD Metrocable La Aurora - Roblemar"
+    line_index: 0
+    legal_km: 9.16
+    note: ""
+    schedule:
+      dia_normal: [{start: "04:00:00", end: "08:30:00", headway_min: 25}]   # PP 18 / PVE 25 / PVM 25
+      sabado: [{start: "04:00:00", end: "08:30:00", headway_min: 25}]
+      domingo: [{start: "04:00:00", end: "08:30:00", headway_min: 30}]
