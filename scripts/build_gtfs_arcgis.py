@@ -14,7 +14,8 @@ A day type (dia_normal / sabado / domingo) may be omitted (route does not
 run that day) or hold `windows:` - a list of {horario_inicio, horario_fin,
 headway_min} - for several headway periods in one day.
 Optional per-route keys: route_desc (written to routes.txt, use it to
-mark provisional/assumed data) and frequency_source.
+mark provisional/assumed data) and frequency_source. A listed route
+without `schedule` stays spatial-only but still gets its route_desc.
 
 Operator names are matched after stripping whitespace (the stop layer
 has trailing-space variants for some operators).
@@ -134,6 +135,9 @@ def main():
     ZIP_PATH = Path(f"{out_name}.zip")
     scheduled_routes = {str(r["id_ruta"]): r for r in (mapping.get("routes") or [])
                         if r.get("schedule")}
+    # route_desc also for listed routes without a schedule (spatial-only notes)
+    listed_desc = {str(r["id_ruta"]): r.get("route_desc", "") for r in (mapping.get("routes") or [])
+                   if r.get("id_ruta") is not None}
     rutas_by_id, arcgis_rutas, arcgis_parada = load_arcgis_data()
     if op.get("only_listed_routes"):
         # Joint-operation feeds (e.g. a circular run under a convenio) take
@@ -172,7 +176,7 @@ def main():
             "route_id": route_id, "agency_id": agency_id,
             "route_short_name": info["codigo"],
             "route_long_name": info["nombre"], "route_type": 3,
-            "route_desc": route_cfg.get("route_desc", "") if route_cfg else "",
+            "route_desc": route_cfg.get("route_desc", "") if route_cfg else listed_desc.get(str(id_ruta), ""),
             "route_color": route_color, "route_text_color": "FFFFFF",
         })
 

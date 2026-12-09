@@ -15,4 +15,6 @@ Distrito, and that act is not in the repo. `merge_gtfs.py` carries
 Worth knowing from Acuerdo 1/2026 art. 1: Zamora – Aranjuez (2.500) and
 El Pinar – Santo Domingo (2.750) are metropolitan relations. That may explain why
 routes 002 Santa Rita – Zamora and 055 El Pinal, listed in the 2015-era TPM
-route-system study, are in no ArcGIS layer of Medellín.
+route-system study, are in no ArcGIS layer of Medellín. Likewise 288 París –
+Doce de Octubre is a metropolitan Castilla route (Res. Metropolitana 3173/2025,
+see docs/castilla.md).
