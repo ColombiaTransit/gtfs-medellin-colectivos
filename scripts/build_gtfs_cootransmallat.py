@@ -1,40 +1,21 @@
 #!/usr/bin/env python3
 """
 Build a GTFS feed for Cootransmallat from Medellín's official ArcGIS
-transport layers (raw/medellin_raw/, current) plus real destination
-structure from the operator's own website (cootransmallat.com), per
-data/cootransmallat_route_mapping.yml. See docs/cootransmallat.md for
-the full source breakdown.
+transport layers (raw/medellin_raw/) per data/cootransmallat_route_mapping.yml.
+See docs/cootransmallat.md.
 
-STRUCTURE: unlike every other operator in this project, this builds
-only 2 GTFS routes (105, 106), not one per ArcGIS id_ruta - the
-operator's own website explicitly frames its network as 2 real routes
-with real destination variants (Centro-Maturín / Minorista / Bolivia),
-not independent routes. Each ArcGIS id_ruta becomes a labeled trip
-PATTERN (real stops + shape) within one of the 2 routes - see the
-mapping file's docstring for exactly which id_ruta maps to which
-destination, and the confidence level of each mapping (2 are confirmed
-via a real shared endpoint address across multiple routes, 1 is a
-moderate-confidence inference, and 1 is real-but-unlabeled).
+STRUCTURE: 2 GTFS routes (105, 106), as the operator presents its network;
+each ArcGIS id_ruta is a trip PATTERN (stops + shape) within one of them.
 
-FREQUENCY IS ASSUMED, NOT REAL: no real headway/frequency number
-exists anywhere for this operator (not the website, not any government
-document found so far - this operator's sistema is "6F", not "8A", so
-the Gaceta Oficial N°4325 used for every other operator in this
-project doesn't cover it; a freight/household O-D survey was checked
-and ruled out as irrelevant). Per the project owner's explicit request,
-a flat 15-minute headway (data/cootransmallat_route_mapping.yml's
-assumed_headway_min) is used to build real frequencies.txt-based trips
-anyway, over the REAL known time windows (4:00 AM-11:30 PM overall,
-6:00 PM Minorista->Bolivia switch) - this is clearly marked as assumed
-in the GTFS output itself (routes.txt's route_desc), not just in this
-file, and should be replaced the moment a real source turns up.
+FREQUENCIES: official 2015 fichas, Gaceta Oficial 4323 (Res. 896/2015,
+Sistema 6F; Cootransmallat permits Res. 897/2015). Each pattern may carry a
+`schedule` with day types dia_normal (Mon-Thu, and Fri unless `viernes` is
+given), viernes, sabado, domingo; each a single
+{horario_inicio, horario_fin, headway_min} or {windows: [...]}. DÍA interval
+only (HMD not modelled); Festivo = Sunday via scripts/gtfs_holidays.py.
+Patterns without a schedule get stops and shape but no trips (spatial-only).
 
 Usage: python scripts/build_gtfs_cootransmallat.py
-Requires: raw/medellin_raw/vc_transporte_rutas.json and
-          vc_transporte_parada.json (run
-          scripts/download_medellin_transporte_layers.py first)
-          data/cootransmallat_route_mapping.yml
 Output: gtfs-cootransmallat.zip
 """
 
@@ -130,29 +111,19 @@ def main():
     mapping = yaml.safe_load(MAPPING_PATH.read_text())
     arcgis_rutas, arcgis_parada = load_arcgis_data()
 
-    hours = mapping["hours"]
-    windows = mapping["windows"]
-    assumed_headway_min = mapping["assumed_headway_min"]
-    hours_note = (
-        f"Horario real: todos los dias {hours['inicio'][:5]} - {hours['fin'][:5]}. "
-        f"Cambio de destino Minorista->Bolivia a las {hours['cambio_nocturno'][:5]} "
-        f"(fuente: cootransmallat.com). FRECUENCIA ASUMIDA: cada {assumed_headway_min} "
-        f"minutos - NO es un dato real/confirmado para este operador (sistema 6F, no "
-        f"cubierto por la Gaceta Oficial N4325 usada para otros operadores de este "
-        f"proyecto) - valor de referencia solicitado explicitamente, reemplazar en "
-        f"cuanto exista una fuente real."
-    )
-
     agency_rows = [{
         "agency_id": "cootransmallat", "agency_name": "Cootransmallat",
         "agency_url": "https://www.cootransmallat.com", "agency_timezone": "America/Bogota",
         "agency_lang": "es",
     }]
-    calendar_rows = [{
-        "service_id": "Diario", "monday": 1, "tuesday": 1, "wednesday": 1,
-        "thursday": 1, "friday": 1, "saturday": 1, "sunday": 1,
-        "start_date": "20260101", "end_date": "20271231",
-    }]
+    def cal(sid, days):
+        row = {"service_id": sid, "start_date": "20260101", "end_date": "20271231"}
+        for i, d in enumerate(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]):
+            row[d] = 1 if i in days else 0
+        return row
+    SERVICES = [("LunJue", "dia_normal", (0, 1, 2, 3)), ("Viernes", "viernes", (4,)),
+                ("Sabado", "sabado", (5,)), ("Domingo", "domingo", (6,))]
+    calendar_rows = [cal(sid, days) for sid, _k, days in SERVICES]
 
     route_rows, stop_rows, shape_rows, trip_rows, stop_time_rows, frequency_rows = [], [], [], [], [], []
 
@@ -161,14 +132,14 @@ def main():
         route_rows.append({
             "route_id": route_id, "agency_id": "cootransmallat",
             "route_short_name": route_id, "route_long_name": route_cfg["route_long_name"],
-            "route_desc": hours_note, "route_type": 3,
+            "route_desc": route_cfg["route_desc"], "route_type": 3,
         })
 
         for pattern in route_cfg["trip_patterns"]:
             id_ruta = pattern["id_ruta"]
             destino = pattern["destino"]
             origen = pattern["origen_nombre"]
-            window = windows[pattern["window"]]
+            schedule = pattern.get("schedule") or {}
             pattern_id = f"{route_id}_{id_ruta}_{destino}".replace(" ", "_").replace("-", "")
 
             n_stops_built, n_trips_built = 0, 0
@@ -217,27 +188,30 @@ def main():
                 if len(stop_entries) < 2:
                     continue  # too few real stops for a usable trip
 
-                trip_id = f"{pattern_id}_{dir_suffix}"
-                trip_rows.append({"route_id": route_id, "service_id": "Diario",
-                                   "trip_id": trip_id, "shape_id": shape_id})
-                for seq, (stop_id, fraction) in enumerate(stop_entries):
-                    t = seconds_to_gtfs_time(running_time_s * fraction)
-                    stop_time_rows.append({
-                        "trip_id": trip_id, "stop_id": stop_id, "stop_sequence": seq,
-                        "arrival_time": t, "departure_time": t,
-                    })
-                frequency_rows.append({
-                    "trip_id": trip_id,
-                    "start_time": window["horario_inicio"],
-                    "end_time": window["horario_fin"],
-                    "headway_secs": assumed_headway_min * 60,
-                })
-                n_trips_built += 1
+                for service_id, key, _days in SERVICES:
+                    day = schedule.get(key) or (schedule.get("dia_normal") if key == "viernes" else None)
+                    if not day:
+                        continue
+                    trip_id = f"{pattern_id}_{dir_suffix}_{service_id}"
+                    trip_rows.append({"route_id": route_id, "service_id": service_id,
+                                      "trip_id": trip_id, "shape_id": shape_id})
+                    for seq, (stop_id, fraction) in enumerate(stop_entries):
+                        t = seconds_to_gtfs_time(running_time_s * fraction)
+                        stop_time_rows.append({
+                            "trip_id": trip_id, "stop_id": stop_id, "stop_sequence": seq,
+                            "arrival_time": t, "departure_time": t,
+                        })
+                    for w in day.get("windows") or [day]:
+                        frequency_rows.append({
+                            "trip_id": trip_id, "start_time": w["horario_inicio"],
+                            "end_time": w["horario_fin"], "headway_secs": int(w["headway_min"]) * 60,
+                        })
+                    n_trips_built += 1
 
             confidence = pattern.get("geometry_confidence", "unspecified")
             print(f"  {route_id} -> {destino} (via {origen}, id_ruta={id_ruta}): "
                   f"{n_stops_built} real stop(s), {n_trips_built} frequency-based "
-                  f"trip(s) [ASSUMED {assumed_headway_min}min headway; geometry "
+                  f"trip(s) [{pattern.get('ficha') or 'no ficha: spatial-only'}; geometry "
                   f"confidence: {confidence}]")
 
     OUT_DIR.mkdir(exist_ok=True)
@@ -265,8 +239,7 @@ def main():
             zf.write(f, f.name)
 
     print(f"\nBuilt {ZIP_PATH}: {len(route_rows)} route(s), {len(stop_rows)} stop(s), "
-          f"{len(trip_rows)} trip(s) (ASSUMED {assumed_headway_min}min headway, "
-          f"not a real sourced frequency).")
+          f"{len(trip_rows)} trip(s), {len(frequency_rows)} frequency row(s).")
 
 
 if __name__ == "__main__":

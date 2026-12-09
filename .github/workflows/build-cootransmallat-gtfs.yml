@@ -5,8 +5,8 @@ name: Build Cootransmallat GTFS
 #     vc_transporte_parada.json - Medellín's official ArcGIS route and
 #     stop data, committed by download-medellin-transporte-layers.yml
 #     (this workflow does NOT re-download it)
-#   - data/cootransmallat_route_mapping.yml - 2 routes (105, 106) from 7 ArcGIS trip patterns; hours from the
-#     operator website, headway ASSUMED 15 min (no frequency source exists)
+#   - data/cootransmallat_route_mapping.yml - 2 routes (105, 106) from 8 ArcGIS trip patterns; hours and
+#     DÍA intervals from the 2015 6F fichas (Gaceta 4323, Res. 896/2015); 3 patterns spatial-only
 # Then validates the result with the MobilityData validator.
 # See docs/cootransmallat.md for sources and decisions. Manual trigger only.
 
