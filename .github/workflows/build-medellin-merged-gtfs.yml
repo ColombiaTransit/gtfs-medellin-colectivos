@@ -8,12 +8,14 @@ name: Build merged Medellín colectivos GTFS
 # Included:
 #   - every data/*_route_mapping.yml with an `operator:` block
 #     (scripts/build_gtfs_arcgis.py)
-#   - older builders that run from committed data: Autobuses Poblado
-#     Laureles, Cootransmallat, Transacoop, Tax Maya, TRSC
+#   - older builders that run from committed data: Cootransmallat,
+#     Transacoop, Tax Maya, TRSC
+#   - the El Poblado routes (130 series) of Autobuses El Poblado Laureles,
+#     scraped from the operator website and added spatial-only to its feed
 #   - MDO/SAO6 Metro feeders (scripts/build_gtfs.py) when data/operators.yml
 #     is configured - best effort, the merge continues without it
 # Not included: Coonatra (needs the raw/ scrape files, not committed) and the
-# GTFS-Flex feeds (Sotrames, Autobuses El Poblado), which stay separate.
+# Sotrames GTFS-Flex feed, which stays separate.
 
 on:
   workflow_dispatch:
@@ -44,6 +46,13 @@ jobs:
               echo "::endgroup::"
             fi
           done
+
+      - name: Scrape El Poblado routes from the operator website
+        continue-on-error: true
+        run: python scripts/scrape_elpoblado.py
+
+      - name: Add El Poblado site routes to the Poblado Laureles feed
+        run: python scripts/add_elpoblado_site_routes.py gtfs-pobladolaureles.zip
 
       - name: Build older per-operator feeds
         run: |

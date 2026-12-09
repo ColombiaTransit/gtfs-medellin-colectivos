@@ -44,3 +44,61 @@ routes. Crosswalk: `data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv`.
   intervals (PP/PVE/PVM): weekday 04:10–21:30 3/7/4, Saturday 04:20–21:00
   4/8/4, Sunday 05:00–20:30 5/11/5.
 - Capacity: 63–71 urban + 18–22 integrated vehicles.
+
+## El Poblado routes (130 series), from the operator website
+
+**El Poblado and Poblado Laureles are one company.** autopobla.com.co is the
+site of Autobuses El Poblado Laureles S.A. (NIT 890927437-3). It lists both the
+Laureles routes (190–193ii, 302, also in ArcGIS) and the El Poblado routes, and
+the city's bus-operator directory has only this one company. Gaceta 4325 calls
+Res. 1154/2015 the "Autobuses El Poblado–Laureles" act. The former separate
+GTFS-Flex feed "Autobuses El Poblado" has been removed.
+
+The **El Poblado family is in no ArcGIS layer of the city**. This was checked
+live on 9 December 2026 in VC_Transporte/6 and VM_Movilidad/1; VM_Transporte/4
+and VC_Infraest_Gestion_Transporte/9 return server errors. The operator site is
+therefore the only source:
+
+- `scripts/scrape_elpoblado.py` reads the route list embedded in the homepage:
+  a route line, usually a full loop, and named stops with coordinates.
+- `scripts/add_elpoblado_site_routes.py` adds every route whose code is not
+  already built from ArcGIS to `gtfs-pobladolaureles.zip`.
+- These routes are **spatial-only**: route, stops and shape, no trips. The site
+  says "Consulta horarios con la empresa" and gives no frequencies.
+- Route ids are `pobladolaureles_web_<code>`, and `route_desc` names the source.
+- These routes are not counted in `data/coverage/route_coverage.csv`, which
+  lists ArcGIS routes only.
+
+Routes on the site (9 December 2026), 20 in all:
+
+| Code | Name | Stops |
+|---|---|---|
+| 130 | Poblado | 40 |
+| 130i | Industriales – Aguacatala | 28 |
+| 132i | Aguacatala – Los Gonzales | 18 |
+| 132ia | Aguacatala – Los Balsos | 24 |
+| 133 | Centro – Poblado San Lucas | 61 |
+| 133D | Centro – Palmas | 56 |
+| 133i | Poblado Los Balsos | 31 |
+| 133iia | Aguacatala Los Balsos | 21 |
+| 134 | Y – Chacona | 45 |
+| 134C | Chacona – Y | 42 |
+| 134i | Estación Poblado – Tesoro La Y | 22 |
+| 134ia | Poblado – Chuscalito | 25 |
+| 135 | Poblado – Campestre | 33 |
+| 135i | Estación Aguacatala – Frontera | 26 |
+| 135ii | Poblado – Patiobonito | 11 |
+| 136 | Palmas San Lucas | 55 |
+| 136A | Colinas del Poblado | 24 |
+| 136i | Castropol – Palmas Colegiatura | 35 |
+| 136ia | Industriales – Palmas Túnel | 32 |
+| 136ii | Exposiciones | 35 |
+
+Open points:
+
+- **Frequencies.** Res. 220/2017 restructured the 130 series together with
+  287; that act has not been read. Res. 202650051889/2026 covers 287 and the
+  190s; whether it also covers the 130 series still needs to be checked.
+- **Laureles hours.** For 190–192 the site gives Mon–Sat 05:00–21:00 and
+  Sun/holiday 05:30–20:00. The 2026 act used above gives 05:00–21:30/22:00;
+  the act is kept.

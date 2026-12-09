@@ -1,30 +1,19 @@
 #!/usr/bin/env python3
 """
-Extract Autobuses El Poblado's route data DIRECTLY from their homepage's
-embedded JSON - no OCR, no Google Maps export, no headless browser needed.
+Extract the route data of Autobuses El Poblado Laureles S.A. from its
+homepage (autopobla.com.co). The site is a Next.js app that server-renders
+its route list into the initial HTML (`self.__next_f.push([1, "..."])`); the
+"routes" array holds per route: code, name, description, zone, a free-text
+"schedule", the route line (geometry, [lon, lat] pairs, usually a full loop)
+and a named stop list (name, lat, lon).
 
-Unlike Sotrames/SAO6/MDO, autopobla.com.co is a Next.js app that
-server-renders its route data into the initial HTML response as part of
-React's "Flight"/RSC streaming payload (inside a
-`self.__next_f.push([1, "..."])` script tag). That payload contains a
-"routes" array with, per route: code, name, zone, a free-text "schedule"
-string (operating hours - NO headway/frequency anywhere in the schema),
-precise LineString geometry (real GPS coordinates, not a rough sketch),
-and a "stops" array that EXISTS in the data model but is empty for every
-real route seen so far (one route, 130, had exactly 2 entries named
-"Nombre de la para"/"Parada 2" - obviously leftover placeholder/test
-data, not real stops).
+As of 2026-12-09 the site lists 27 routes: the Laureles family (190-193ii,
+302; also in Medellín's ArcGIS layers) and the El Poblado family (130-136 and
+integrated variants; in NO ArcGIS layer). Only 190, 191 and 192 have schedule
+text; no route has a frequency.
 
-CONFIRMED (matches what the user independently found): real map
-geometry, real operating-hours text, NO frequency/headway data anywhere.
-Same situation as Sotrames - being treated as a flag-down service
-(GTFS-Flex), not modeled with fabricated headways.
-
-COVERAGE: the site's homepage stat claims "35 Rutas Urbanas," but the
-site actually only has 11 real routes - confirmed by the person who
-gave this script the page to build from. A single homepage fetch
-returns all 11; there's no pagination gap to worry about, despite the
-misleading marketing figure.
+The El Poblado routes are added to the Poblado Laureles feed, spatial-only,
+by scripts/add_elpoblado_site_routes.py.
 
 Usage: python scripts/scrape_elpoblado.py
 Output: raw/elpoblado_routes.json - the parsed route list, as found.
@@ -174,9 +163,7 @@ def main():
     r.raise_for_status()
 
     routes = extract_routes(r.text)
-    print(f"Found {len(routes)} route(s) in the embedded payload "
-          f"(confirmed complete - the homepage's '35 Rutas Urbanas' stat "
-          f"is stale marketing copy, not the real route count).")
+    print(f"Found {len(routes)} route(s) in the embedded payload.")
 
     for route in routes:
         route["schedule_parsed"] = parse_schedule(route.get("schedule"))
@@ -196,14 +183,6 @@ def main():
     if no_schedule:
         print(f"\nNOTE: {len(no_schedule)} route(s) have NO schedule text at all "
               f"(null in the source data): {no_schedule}")
-
-    with_stops = [r["code"] for r in routes if r["num_stops"] > 0]
-    if with_stops:
-        print(f"\nNOTE: {len(with_stops)} route(s) have non-empty 'stops' - "
-              f"check raw/elpoblado_routes.json before trusting these, they "
-              f"may be placeholder/test data (confirmed for route 130 in the "
-              f"page this script was built from: 'Nombre de la para'/'Parada 2').")
-
 
 if __name__ == "__main__":
     main()

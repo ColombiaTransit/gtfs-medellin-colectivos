@@ -20,7 +20,7 @@ REPO=os.getenv("GITHUB_REPOSITORY","ColombiaTransit/gtfs-medellin-colectivos")
 TOKEN=os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN","")
 API=f"https://api.github.com/repos/{REPO}"
 WORKFLOWS={
-  "elpoblado":("build-elpoblado-flex.yml","gtfs-flex-elpoblado.zip"),
+  "elpoblado":("build-pobladolaureles-gtfs.yml","gtfs-pobladolaureles.zip"),
   "sotrames":("build-sotrames-flex.yml","gtfs-flex-sotrames.zip"),
   "taxmaya":("build-taxmaya-gtfs.yml","gtfs-taxmaya.zip"),
   "transacoop":("build-transacoop-gtfs.yml","gtfs-transacoop.zip"),
