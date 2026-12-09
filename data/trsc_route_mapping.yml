@@ -93,13 +93,16 @@ routes:
 
   - id_ruta: "90084"
     legal_2025_code: "255-1i"
-    legal_2025_match: strong  # legal PVM is 0 - no daytime interval, no trips
+    legal_2025_match: strong  # legal PVM is 0 - no daytime interval from the act
+    photo_service_days: [dia_normal]
+    photo_desc: "Salidas L-V: columna CÁRCEL de la tabla de horarios del operador (trscsas.com/horarios, imagen del 5 abr 2024), inicio de cada ventana de despacho de 8-15 min; 29 salidas 05:40-20:30. La Res 202550079865/2025 (255-1i) da 05:30-21:00 sin intervalo de valle medio. Sábado y domingo no modelados"
     codigo: "255i"
     nombre: "Metrocable Aurora-Cárcel"
     tipo: "Integrada"
     website_match: "Ruta 255i Metrocable Aurora - Carcel"
     identity_confidence: confirmed
-    schedule_photo: "COLORED_GRID_CARCEL"
+    schedule_photo: "CARCEL_COLUMN"  # 2026-12-09: read from the original
+      # combined spreadsheet; COLORED_GRID_CARCEL is a vehicle-rotation grid, not used
     schedule_confidence: confirmed  # real <figcaption>"Cárcel"</figcaption> on
       # the live /horarios/ page, and this is the only official route whose
       # nombre mentions Cárcel at all - takes precedence over the earlier,
@@ -107,7 +110,13 @@ routes:
 
   - id_ruta: "90085"
     legal_2025_code: "255-2i"
-    legal_2025_match: medium
+    legal_2025_match: medium  # length 19.5 km ArcGIS vs 15.67 km legal; the operator's
+      # PARQUE METRO PAJARITO column (07:56-14:28, data/trsc_schedule_photos.json)
+      # fits the legal 08:00-15:00 window of 255-2i Pajarito / La Aurora Integrada
+    legal_2025_schedule:  # Res 202550079865/2025 (Gaceta 5671); only a midday window, PVM
+      dia_normal: {horario_inicio: "08:00:00", horario_fin: "15:00:00", headway_min: 30}
+      sabado: {horario_inicio: "08:00:00", horario_fin: "15:00:00", headway_min: 25}
+      domingo: {horario_inicio: "08:00:00", horario_fin: "15:00:00", headway_min: 30}
     codigo: "255iD"
     nombre: "Metrocable La Aurora"
     tipo: "Integrada"
@@ -312,13 +321,19 @@ routes:
 
   - id_ruta: "90373"
     legal_2025_code: "255-5i"
-    legal_2025_match: medium
+    legal_2025_match: medium  # 20.1 km legal vs 25.1 km ArcGIS; the operator's
+      # V.E. VIADUCTO ESTADIO column (VE_VIADUCTO_ESTADIO) names the same connection
+    legal_2025_schedule:  # Res 202550079865/2025 (Gaceta 5671); PVM (weekday PP 25/PVE 30/PVM 30)
+      dia_normal: {horario_inicio: "04:15:00", horario_fin: "20:00:00", headway_min: 30}
+      sabado: {horario_inicio: "04:15:00", horario_fin: "20:00:00", headway_min: 25}
+      domingo: {horario_inicio: "04:15:00", horario_fin: "20:00:00", headway_min: 30}
     codigo: "255i Estacion Estadio"
     nombre: "Metrocable La Aurora Estacion Estadio"
     tipo: "Directa Centro"
     website_match: null
     identity_confidence: confirmed
-    schedule_photo: "AE_AURORA_ESTADIO"
+    schedule_photo: "VE_VIADUCTO_ESTADIO"  # 2026-12-09: the spreadsheet has separate
+      # A.E. (Aurora) and V.E. (Viaducto) columns; 255-5i is "San Cristóbal / Viaducto / Estadio"
     schedule_confidence: confirmed  # shares the same nombre and the same
       # schedule column as 90372 - two directional/branch variants of one
       # real connection, not a duplicate entry
