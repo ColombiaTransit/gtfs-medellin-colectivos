@@ -1,0 +1,21 @@
+resolution,legal_route_code,legal_route_name,operator,arcgis_id_ruta,arcgis_codigo,match_confidence,gtfs_use,note
+202650051889,287,Terminal de Transporte Norte,Autobuses Poblado Laureles,90172,287,confirmed,legal_2026_max_intervals,código y nombre idénticos
+202650051889,190,Laureles Parque,Autobuses Poblado Laureles,90282,190,confirmed,legal_2026_max_intervals,código y nombre idénticos; recorrido modificado (considerando 1.1)
+202650051889,191,Laureles Éxito,Autobuses Poblado Laureles,90283,191,confirmed,legal_2026_max_intervals,código y nombre idénticos; recorrido modificado (1.2)
+202650051889,192,Laureles Nogal - Avenida 33,Autobuses Poblado Laureles,90284,192,confirmed,legal_2026_max_intervals,"192 Laureles Nogal #1, recorrido sin cambios (1.3)"
+202650051889,193,Laureles - Carrera 65 - El Hueco,Autobuses Poblado Laureles,90285,193,confirmed,legal_2026_max_intervals,"193 Laureles Nogal #2 → Laureles - Carrera 65 - El Hueco, recorrido modificado (1.2)"
+202650051889,193-1i,Circular Laureles Avenida 33 - Calle 35 Integrada,Autobuses Poblado Laureles,90286,193i,probable,legal_2026_max_intervals,"193i sin cambios de recorrido (1.3) → recodificada 193-1i/193-2i; cuál ArcGIS es cuál no se indica, pero ambas tienen horarios e intervalos idénticos"
+202650051889,193-2i,Circular Laureles Calle 35 - Avenida 33 Integrada,Autobuses Poblado Laureles,90287,193ii,probable,legal_2026_max_intervals,193ii sin cambios de recorrido (1.3); ver 193i
+202650052363,022,Santa Cruz / Terminal,Transporte Aranjuez Santa Cruz,90203,22,confirmed,legal_2026_max_intervals,código y nombre idénticos
+202650052363,023,Popular,Transporte Aranjuez Santa Cruz,90205,23,confirmed,legal_2026_max_intervals,código y nombre idénticos
+202650052363,024-1,Playón / Hueco,Transporte Aranjuez Santa Cruz,90206,24,probable,legal_2026_max_intervals,024 Playón de los Comuneros → 024-1 Playón / Hueco (recodificación)
+202650052363,024-2,Playón / Oriental,Transporte Aranjuez Santa Cruz,90207,24,confirmed,legal_2026_max_intervals,024O Playón - Oriental → 024-2 Playón / Oriental
+202650052363,041-1,Aranjuez Anillo,Transporte Aranjuez Santa Cruz,90209,041D,provisional,legal_2026_max_intervals,anillo derecha; la resolución convierte las dos variantes 041A (horario/antihorario) en 041-1 Aranjuez Anillo y 041-2 Guadalupe / San Antonio sin indicar cuál es cuál; se aplican los valores de 041-1 (041-2 casi idénticos)
+202650052363,041-1,Aranjuez Anillo,Transporte Aranjuez Santa Cruz,90210,041I,provisional,legal_2026_max_intervals,anillo izquierda; ver 041D
+202650052363,042,Aranjuez Intermedia,Transporte Aranjuez Santa Cruz,90211,42,confirmed,legal_2026_max_intervals,código y nombre idénticos
+202650052363,006,La Francia,Transconor,90202,6,confirmed,legal_2026_max_intervals,código y nombre idénticos
+202650051889,193-3i,Laureles Carrera 76 Integrada,Autobuses Poblado Laureles,,,none,none_no_geometry,New route (considerando 1.4); Mon-Sat only
+202650052363,024-3,Playón / Madre Laura,Transporte Aranjuez Santa Cruz,90375,024 Barrial,weak,none,"Candidate ArcGIS 90375 (no operator in layer), 10.2 vs 8.1 km"
+202650052363,024-4,Playón Combinada,Transporte Aranjuez Santa Cruz,,,none,none_no_geometry,Evening service 18:50-22:30 only
+202650052363,041-2,Guadalupe / San Antonio,Transporte Aranjuez Santa Cruz + Combuses,90209/90210,041D/041I,provisional,see 041-1,The two 041A ring variants became 041-1 and 041-2; which ArcGIS is which is not stated
+202650052363,041-1,Aranjuez Anillo,Combuses (joint),,,,documented_only,Combuses co-operates 041-1 and 041-2; not added to the Combuses feed

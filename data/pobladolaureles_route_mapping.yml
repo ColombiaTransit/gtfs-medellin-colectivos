@@ -1,107 +1,251 @@
-# Autobuses Poblado Laureles route mapping: official ArcGIS route
-# identity (Medellín government transport layers, current)
-# cross-referenced against real frequency/technical data from Gaceta
-# Oficial N°4325 (Resolución 1042 de 2015, "FICHA TÉCNICA" pages) - see
-# docs/pobladolaureles.md and the conversation this came from for full
-# detail. Same approach as Coonatra/Tax Maya: ArcGIS trusted for
-# geometry/stops, this Gaceta trusted for frequency, since it is 11
-# years older than the ArcGIS layers.
+# Autobuses El Poblado Laureles - sistemas 5A (287) and 8A (190-193ii)
+# Build: python scripts/build_gtfs_arcgis.py data/pobladolaureles_route_mapping.yml
 #
-# NOTE ON IDENTITY: this operator, "Autobuses Poblado Laureles," is
-# DISTINCT in this project's data from "Autobuses El Poblado" (the
-# operator behind elpoblado.com, already built separately as a
-# GTFS-Flex feed - see docs/elpoblado.md). Whether these are actually
-# the same company under different branding remains an OPEN QUESTION
-# noted in docs/elpoblado.md - this file does not assume either way,
-# and builds this operator as fully separate, per the project owner's
-# explicit direction to build these 3 new operators independently.
+# Source: Res. 202650051889 of 19 June 2026 (Gaceta Oficial 5859, 3 July 2026;
+# republished in Gaceta 5871). Ex-officio restructuring; repeals Res. 220 and
+# 301/2017, 202050028597, 202150064544, 202150129293 and 202550044132. Replaces
+# the 2015 fichas (Gaceta 4325, Res. 1042/2015) used before.
 #
-# 8 total ArcGIS routes for this operator; only 6 are in the 8A system
-# this Gaceta covers (confirmed: every Ficha Técnica page's "NOMBRE
-# SISTEMA" field reads "8A Corredor San Juan - Carrera 92"). The other
-# 2 (route 302, "Circular Izquierda 302" sistema; route 287, sistema
-# "5A") do NOT appear anywhere in this 336-page document (confirmed by
-# text search) - real ArcGIS geometry/stops exist for them, but no
-# schedule source has been found, so they are built spatial-only, same
-# "don't fabricate a schedule" policy used throughout this project.
+# Art. 4 hours per day type, Art. 5 maximum intervals (PP/PVE/PVM). Model:
+#   span start - 04:30 -> PVE, 04:30 - 20:30 -> PVM, 20:30 - end -> PVE
+# (PVE defined in the act as before 04:30 / after 20:30). Peak not modelled.
+# Geometry: ArcGIS (2025-08-14) predates the act; 190, 191 and 193 routes are
+# modified (considerandos 1.1-1.2). New route 193-3i Laureles Carrera 76
+# Integrada (Mon-Sat) has no ArcGIS record. 302 Circular is not in this act
+# (spatial only). Crosswalk: data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv
 #
-# Only the Gaceta's "DÍA" (normal) headway is used, never "HMD" (likely
-# peak-hour) - same reasoning as Coonatra/Tax Maya: no clock-time
-# boundaries are ever stated for when peak hours apply.
-
+operator:
+  empresa: Autobuses Poblado Laureles
+  agency_id: pobladolaureles
+  agency_name: Autobuses El Poblado Laureles
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-pobladolaureles
 routes:
-  - id_ruta: "90282"
-    codigo: "190"
-    nombre: "Laureles Parque"
-    identity_confidence: confirmed
-    longitud_km_gaceta: 17.9
-    schedule:
-      dia_normal: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 6}
-      sabado: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 6}
-      domingo: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 11}
-
-  - id_ruta: "90283"
-    codigo: "191"
-    nombre: "Laureles Éxito"
-    identity_confidence: confirmed
-    longitud_km_gaceta: 19.89
-    schedule:
-      dia_normal: {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 6}
-      sabado: {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 6}
-      domingo: {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 11}
-
-  - id_ruta: "90284"
-    codigo: "192"
-    nombre: "Laureles Nogal # 1"
-    identity_confidence: confirmed
-    longitud_km_gaceta: 15.02
-    schedule:
-      dia_normal: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 5}
-      sabado: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 5}
-      domingo: {horario_inicio: "05:00:00", horario_fin: "22:00:00", headway_min: 10}
-
-  - id_ruta: "90285"
-    codigo: "193"
-    nombre: "Laureles Nogal # 2"
-    identity_confidence: confirmed
-    longitud_km_gaceta: 19.58
-    schedule:
-      dia_normal: {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 8}
-      sabado: {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 8}
-      domingo: {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 15}
-
-  - id_ruta: "90286"
-    codigo: "193i"
-    nombre: "Estadio-Bolivariana-Laureles"
-    identity_confidence: provisional  # codigo (193-i) and operator both
-      # match exactly, but the Gaceta's own route NAME ("Laureles
-      # Bolivariana-Estación Poblado") differs from ArcGIS's nombre -
-      # same overlapping stations (Estadio, Bolivariana, Laureles/
-      # Poblado) referenced in the real route narrative, just a
-      # different naming convention between the two sources
-    longitud_km_gaceta: 5.73
-    schedule:
-      dia_normal: {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 7}
-      sabado: {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 7}
-      domingo: {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 13}
-
-  - id_ruta: "90287"
-    codigo: "193ii"
-    nombre: "Estadio-Laureles Santa Teresita"
-    identity_confidence: provisional  # same situation as 193i above -
-      # codigo/operator match exactly (193-ii), Gaceta's nombre for
-      # THIS route is identical to 193-i's own Gaceta nombre ("Laureles
-      # Bolivariana-Estación Poblado", not distinguished from 193-i in
-      # the Gaceta's own naming at all) while ArcGIS gives each a
-      # distinct nombre - a real naming inconsistency in the Gaceta
-      # itself, not something this project introduced
-    longitud_km_gaceta: 5.73
-    schedule:
-      dia_normal: {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 13}
-      sabado: {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 13}
-      domingo: {horario_inicio: "04:00:00", horario_fin: "23:00:00", headway_min: 24}
-
-# NOT INCLUDED - spatial-only, no schedule source (see module docstring):
-#   - id_ruta 90003, "302" "Circular Antihorario 302" (sistema "Circular
-#     Izquierda 302")
-#   - id_ruta 90172, "287" "Terminal de Transporte Norte" (sistema "5A")
+- id_ruta: '90172'
+  codigo: '287'
+  legal_route_code: '287'
+  legal_route_name: Terminal de Transporte Norte
+  match_confidence: confirmed
+  source_ref: Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A
+  route_desc: 'Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A, ruta 287 Terminal de Transporte Norte: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después
+    20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-21:30 PP/PVE/PVM 10/20/14
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 14
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 20
+    sabado:
+      raw: 05:00-21:30 PP/PVE/PVM 12/20/17
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 17
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 20
+    domingo:
+      raw: 05:00-21:30 PP/PVE/PVM 16/30/22
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 22
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 30
+- id_ruta: '90282'
+  codigo: '190'
+  legal_route_code: '190'
+  legal_route_name: Laureles Parque
+  match_confidence: confirmed
+  source_ref: Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A
+  route_desc: 'Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A, ruta 190 Laureles Parque: código y nombre idénticos; recorrido modificado (considerando 1.1). Intervalos máximos legales
+    (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-22:00 PP/PVE/PVM 6/12/8
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 8
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:00:00'
+        headway_min: 12
+    sabado:
+      raw: 05:00-21:50 PP/PVE/PVM 7/14/10
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 10
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:50:00'
+        headway_min: 14
+    domingo:
+      raw: 05:00-21:30 PP/PVE/PVM 10/19/13
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 13
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 19
+- id_ruta: '90283'
+  codigo: '191'
+  legal_route_code: '191'
+  legal_route_name: Laureles Éxito
+  match_confidence: confirmed
+  source_ref: Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A
+  route_desc: 'Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A, ruta 191 Laureles Éxito: código y nombre idénticos; recorrido modificado (1.2). Intervalos máximos legales (valle extremo
+    antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-21:30 PP/PVE/PVM 10/15/12
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 12
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 15
+    sabado:
+      raw: 05:00-21:30 PP/PVE/PVM 12/18/14
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 14
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 18
+    domingo:
+      raw: 05:00-21:30 PP/PVE/PVM 16/24/19
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 19
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 24
+- id_ruta: '90284'
+  codigo: '192'
+  legal_route_code: '192'
+  legal_route_name: Laureles Nogal - Avenida 33
+  match_confidence: confirmed
+  source_ref: Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A
+  route_desc: 'Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A, ruta 192 Laureles Nogal - Avenida 33: 192 Laureles Nogal #1, recorrido sin cambios (1.3). Intervalos máximos legales (valle
+    extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-22:00 PP/PVE/PVM 5/12/8
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 8
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:00:00'
+        headway_min: 12
+    sabado:
+      raw: 05:00-21:50 PP/PVE/PVM 6/14/10
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 10
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:50:00'
+        headway_min: 14
+    domingo:
+      raw: 05:00-21:30 PP/PVE/PVM 8/19/13
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 13
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 19
+- id_ruta: '90285'
+  codigo: '193'
+  legal_route_code: '193'
+  legal_route_name: Laureles - Carrera 65 - El Hueco
+  match_confidence: confirmed
+  source_ref: Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A
+  route_desc: 'Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A, ruta 193 Laureles - Carrera 65 - El Hueco: 193 Laureles Nogal #2 → Laureles - Carrera 65 - El Hueco, recorrido modificado
+    (1.2). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-21:00 PP/PVE/PVM 10/18/18
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 18
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:00:00'
+        headway_min: 18
+    sabado:
+      raw: 05:00-19:30 PP/PVE/PVM 12/20/20
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '19:30:00'
+        headway_min: 20
+    domingo:
+      raw: 05:00-20:30 PP/PVE/PVM 16/29/29
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 29
+- id_ruta: '90286'
+  codigo: 193i
+  legal_route_code: 193-1i
+  legal_route_name: Circular Laureles Avenida 33 - Calle 35 Integrada
+  match_confidence: probable
+  source_ref: Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A
+  route_desc: 'Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A, ruta 193-1i Circular Laureles Avenida 33 - Calle 35 Integrada: 193i sin cambios de recorrido (1.3) → recodificada 193-1i/193-2i;
+    cuál ArcGIS es cuál no se indica, pero ambas tienen horarios e intervalos idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-20:20 PP/PVE/PVM 10/20/16
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:20:00'
+        headway_min: 16
+    sabado:
+      raw: 05:00-20:20 PP/PVE/PVM 11/20/20
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:20:00'
+        headway_min: 20
+    domingo:
+      raw: 05:00-20:00 PP/PVE/PVM 15/30/26
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:00:00'
+        headway_min: 26
+- id_ruta: '90287'
+  codigo: 193ii
+  legal_route_code: 193-2i
+  legal_route_name: Circular Laureles Calle 35 - Avenida 33 Integrada
+  match_confidence: probable
+  source_ref: Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A
+  route_desc: 'Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A, ruta 193-2i Circular Laureles Calle 35 - Avenida 33 Integrada: 193ii sin cambios de recorrido (1.3); ver 193i. Intervalos
+    máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-20:20 PP/PVE/PVM 10/20/16
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:20:00'
+        headway_min: 16
+    sabado:
+      raw: 05:00-20:20 PP/PVE/PVM 11/20/20
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:20:00'
+        headway_min: 20
+    domingo:
+      raw: 05:00-20:00 PP/PVE/PVM 15/30/26
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:00:00'
+        headway_min: 26

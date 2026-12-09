@@ -1,12 +1,12 @@
 id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confidence,source_note
 90375,024 Barrial,Playon de los Comuneros_Barrial,(sin empresa),6B,,no,not_built,,
-90282,190,Laureles Parque,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
-90283,191,Laureles Éxito,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
-90284,192,Laureles Nogal # 1,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
-90285,193,Laureles Nogal # 2,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
-90286,193i,Estadio-Bolivariana-Laureles,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
-90287,193ii,Estadio-Laureles Santa Teresita,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2015,,
-90172,287,Terminal de Transporte Norte,Autobuses Poblado Laureles,5A,pobladolaureles,no,spatial_only,,
+90282,190,Laureles Parque,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,confirmed,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
+90283,191,Laureles Éxito,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,confirmed,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
+90284,192,Laureles Nogal # 1,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,confirmed,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
+90285,193,Laureles Nogal # 2,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,confirmed,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
+90286,193i,Estadio-Bolivariana-Laureles,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,probable,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
+90287,193ii,Estadio-Laureles Santa Teresita,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,probable,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
+90172,287,Terminal de Transporte Norte,Autobuses Poblado Laureles,5A,pobladolaureles,yes,official_2025_2026,confirmed,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
 90003,302,Circular Antihorario 302,Autobuses Poblado Laureles,Circular Izquierda 302,pobladolaureles,no,spatial_only,,
 90217,37 - 39,Hueco,Autocol,6C,autocol,yes,official_2015_hours_assumed,probable,
 90218,37 - 39,Ferrocarril Minorista,Autocol,6C,autocol,yes,official_2015_hours_assumed,provisional,
@@ -209,14 +209,14 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90263,98 Directa 7,Santa Elena-Barro Blanco-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
 90264,98 Directa 8,Santa Elena-El Cerro-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,assumed,provisional,hourly on request
 90265,98 Directa 9,Santa Elena-Piedras Blancas-Las Brisas-Medellín,Transacoop,6G,transacoop,yes,operator_or_public,provisional,
-90202,6,La Francia,Transconor,6B,transconor,yes,official_2015,confirmed,
-90209,041D,Aranjuez anillo derecha,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,provisional,
-90210,041I,Aranjuez anillo izquierda,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,provisional,
-90203,22,Santa Cruz - Terminal,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
-90205,23,Popular N° 1,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
-90206,24,Playón de los Comuneros,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
-90207,24,Playón de los Comuneros - Oriental,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,provisional,
-90211,42,Aranjuez intermedia,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2015,confirmed,
+90202,6,La Francia,Transconor,6B,transconor,yes,official_2025_2026,confirmed,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
+90209,041D,Aranjuez anillo derecha,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,provisional,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
+90210,041I,Aranjuez anillo izquierda,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,provisional,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
+90203,22,Santa Cruz - Terminal,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,confirmed,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
+90205,23,Popular N° 1,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,confirmed,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
+90206,24,Playón de los Comuneros,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,probable,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
+90207,24,Playón de los Comuneros - Oriental,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,confirmed,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
+90211,42,Aranjuez intermedia,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,confirmed,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
 90080,254,Picacho,Transporte Medellín Castilla,2A,castilla,yes,official_2025_2026,confirmed,254
 90105,254i,Pilarica integrada,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
 90106,254iB_TV 73,Pilarica,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
