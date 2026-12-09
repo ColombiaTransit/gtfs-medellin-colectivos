@@ -12,9 +12,12 @@ handles Metro de Medellín's own feed.
 | One feed per operator, `gtfs-<operator>.zip` (about 30) | `scripts/build_gtfs_arcgis.py data/<operator>_route_mapping.yml`; older builders `build_gtfs_{cootransmallat,transacoop,taxmaya,trsc,coonatra}.py` | Route lines and stops: Medellín ArcGIS `VC_Transporte/5` + `/6` (`raw/medellin_raw/`, refreshed by `download-medellin-transporte-layers.yml`). Frequencies: official acts of the Secretaría de Movilidad (2015 fichas, 2025/2026 resolutions), operator sources where no act exists |
 | Autobuses El Poblado Laureles, 130 series | `scripts/scrape_elpoblado.py` + `scripts/add_elpoblado_site_routes.py` | Operator website (not in ArcGIS) + 2015 fichas of Res. 2601/2015; fare assumed from Acuerdo Metropolitano 1/2026 (`data/fares/`) |
 | Metro feeder routes C3/C6, `gtfs-medellin-colectivos.zip` | `scripts/build_gtfs.py` | Metro ArcGIS layers + `data/operators.yml` (see below) |
-| **Merged feed** `gtfs-medellin-merged.zip` | `scripts/merge_gtfs.py`, workflow `build-medellin-merged-gtfs.yml` (weekly) | All of the above; stops shared by ArcGIS paradero id |
+| **Merged feed** `gtfs-medellin-merged.zip` | `scripts/merge_gtfs.py`, workflow `build-medellin-merged-gtfs.yml` (weekly; publishes release `latest`) | All of the above; stops shared by ArcGIS paradero id |
 | Sotrames (GTFS-Flex, separate) | `scripts/build_gtfs_flex_sotrames.py` | Operator KML + zone schedules |
 
+- **Download the merged feed** (stable URL, updated by every validated build on main):
+  <https://github.com/ColombiaTransit/gtfs-medellin-colectivos/releases/download/latest/gtfs-medellin-merged.zip>
+  (validation report: `gtfs-medellin-merged-validation.html` in the same release).
 - **Per-operator documentation and source status:** [`docs/README.md`](docs/README.md).
 - **Source per route** (official act, 2015 ficha, operator, spatial-only, …):
   `data/coverage/route_coverage.csv`, built by `scripts/build_coverage_report.py`.
