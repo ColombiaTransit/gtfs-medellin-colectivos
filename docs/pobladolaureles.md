@@ -138,12 +138,34 @@ Routes on the site (9 December 2026), 20 in all:
 | 136ia | Industriales – Palmas Túnel | 32 |
 | 136ii | Exposiciones | 35 |
 
+### Fare (assumed)
+
+Every El Poblado site route gets one GTFS fare (`fare_attributes.txt` /
+`fare_rules.txt`, fare id `amva2026_envigado_medellin_bus`): **3.800 COP**.
+
+- Source: **Acuerdo Metropolitano 1 de 2026** (AMVA, approved 5 January 2026),
+  article 1, relation Envigado – Medellín, bus (micro: 3.900). Transcribed in
+  `data/fares/amva_2026.yml`.
+- **ASSUMPTION.** No AMVA act found names the 130 series. The routes are
+  metropolitan (cuenca 5 convenio) and Envigado – Medellín is the nearest
+  relation in the act. `route_desc` says "Tarifa ASUMIDA".
+- Integration with metro/cable is not modelled (GTFS fares v1 cannot). For
+  reference, Acuerdo Metropolitano 2/2026 art. 4 sets the colectivo portion of an
+  integrated trip at 2.535 for cuenca 5 (Envigado – Sabaneta) and 2.485 for
+  Medellín, plus 2.230 for metro/cable, within 90 minutes.
+- The Laureles routes (ArcGIS) get no fare: their urban fare is set by Medellín,
+  not the AMVA, and that act has not been found.
+
 Open points:
 
 - **Current frequencies.** Res. 202650051889/2026 does not cover the 130
   series: it calls them metropolitan routes under the AMVA. The AMVA act
-  (after Resolución Metropolitana 3819/2019, cuenca 5) has not been found; the
-  AMVA normograma (alphasig.metropol.gov.co) was unreachable on 9 Dec 2026.
+  (after Resolución Metropolitana 3819/2019, cuenca 5) has not been found.
+  Checked 9 Dec 2026 in the built-in browser: the AMVA normograma
+  (alphasig.metropol.gov.co) holds almost only 2026 acts and no 3819/2019 (all
+  spellings 404; its search returns nothing), and the Gaceta Metropolitana API
+  (sim.metropol.gov.co/serviciosportal/gaceta) has 45 metropolitan acts from
+  2024–2026, none on routes. GitHub runners still time out on alphasig.
 - **Laureles hours.** For 190–192 the site gives Mon–Sat 05:00–21:00 and
   Sun/holiday 05:30–20:00. The 2026 act used above gives 05:00–21:30/22:00;
   the act is kept.
