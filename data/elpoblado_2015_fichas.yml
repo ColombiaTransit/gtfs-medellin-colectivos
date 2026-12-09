@@ -1,0 +1,53 @@
+# El Poblado routes (130 series) of Autobuses El Poblado Laureles - official 2015 fichas
+#
+# Source: Resolución 2601 de 2015 (30 Nov 2015, Gaceta Oficial 4344), Secretaría
+# de Movilidad de Medellín: new operating conditions for Sistema de Rutas 5A
+# (convenio "Cuenca 5"). Read from the ficha images in ASTREA:
+# https://www.medellin.gov.co/normograma/docs/astrea/docs/R_SMMED_2601_2015.htm
+# (graficas/r_smmed_2601_2015_obj_N.gif; obj number per ficha below).
+#
+# Every ficha gives one service span, 05:00-22:00, used for all day types.
+# Frequencies are DÍA services/day (weekday, Saturday, Sunday; Festivo = Sunday)
+# and the DÍA dispatch interval in minutes; HMD (peak) is not modelled.
+#
+# Later acts: Res. 220/2017 restructured the 130 series (not found online),
+# Res. 202050028597/2020 changed the 135i route only, and Res. 202150129293/2021
+# moved the metropolitan 5A routes to the Área Metropolitana (AMVA) - the
+# current AMVA act has not been found. These 2015 values are therefore
+# historical; whether they still apply is NOT confirmed.
+#
+# site: route code on autopobla.com.co that the ficha is applied to, and
+# match: confirmed (code, name and length agree) / probable (code agrees, name
+# or length differs) / provisional (code agrees, name and length differ).
+fichas:
+  "130":    {obj: 2,  name: "El Poblado",                                  km: 17.95, dia: [68, 68, 34],    interval: [16, 16, 30], site: "130",    match: confirmed}
+  "130A":   {obj: 5,  name: "El Poblado Alterna",                          km: 18.5,  dia: [64, 64, 32],    interval: [17, 17, 32], site: null}
+  "132":    {obj: 8,  name: "Poblado Éxito",                               km: 19.41, dia: [68, 68, 34],    interval: [16, 16, 30], site: null}
+  "132A":   {obj: 11, name: "Poblado Éxito Alterna",                       km: 17.74, dia: [64, 64, 32],    interval: [17, 17, 32], site: null}
+  "133":    {obj: 14, name: "Avenida El Poblado",                          km: 20.1,  dia: [68, 68, 34],    interval: [16, 16, 30], site: "133",    match: confirmed}
+  "133D":   {obj: 16, name: "San Lucas Directa",                           km: 20.55, dia: [64, 64, 32],    interval: [17, 17, 32], site: "133D",   match: probable}
+  "134CH":  {obj: 18, name: "La Chacona",                                  km: 17.59, dia: [106, 106, 53],  interval: [10, 10, 19], site: null}
+  "134Y":   {obj: 20, name: "La Y",                                        km: 21.32, dia: [90, 90, 45],    interval: [12, 12, 23], site: null}
+  "135":    {obj: 22, name: "Poblado Campestre",                           km: 19.45, dia: [104, 104, 52],  interval: [11, 10, 20], site: "135",    match: confirmed}
+  "136":    {obj: 24, name: "Las Palmas",                                  km: 21.89, dia: [140, 140, 70],  interval: [8, 8, 15],   site: "136",    match: confirmed}
+  "136A":   {obj: 26, name: "Sierra Morena",                               km: 13.06, dia: [132, 132, 66],  interval: [8, 8, 15],   site: "136A",   match: probable}
+  "130i":   {obj: 30, name: "Industriales - Poblado - Aguacatala",         km: 12.83, dia: [132, 132, 66],  interval: [8, 8, 15],   site: "130i",   match: confirmed}
+  "132i":   {obj: 32, name: "La Visitación - Oviedo - Universidad EAFIT",  km: 9.174, dia: [79, 79, 40],    interval: [14, 14, 26], site: "132i",   match: provisional}
+  "132iA":  {obj: 35, name: "La Visitación - Oviedo - Univ. EAFIT Alterna", km: 11.08, dia: [79, 79, 40],   interval: [14, 14, 26], site: "132ia",  match: provisional}
+  "132ii":  {obj: 37, name: "Aguacatala - Poblado",                        km: 13.25, dia: [132, 132, 66],  interval: [8, 8, 15],   site: null}
+  "133i":   {obj: 40, name: "San Lucas",                                   km: 12.8,  dia: [132, 132, 66],  interval: [8, 8, 15],   site: "133i",   match: probable}
+  "133ii":  {obj: 42, name: "Campestre - ISA - Loma de los Gonzales",      km: 10.47, dia: [98, 98, 49],    interval: [11, 11, 21], site: null}
+  "133iiA": {obj: 44, name: "San Lucas Alterna",                           km: 11.85, dia: [94, 94, 47],    interval: [12, 11, 22], site: "133iia", match: provisional}
+  "134i":   {obj: 45, name: "La Y",                                        km: 13.14, dia: [68, 68, 34],    interval: [16, 16, 30], site: "134i",   match: confirmed}
+  "134iA":  {obj: 47, name: "Alterna",                                     km: 16.41, dia: [64, 64, 32],    interval: [17, 17, 32], site: "134ia",  match: probable}
+  "135i":   {obj: 49, name: "Los Yarumos",                                 km: 18.2,  dia: [132, 132, 66],  interval: [8, 8, 15],   site: "135i",   match: provisional}
+  "135ii":  {obj: 51, name: "Patio Bonito",                                km: 8.13,  dia: [132, 132, 66],  interval: [8, 8, 15],   site: "135ii",  match: probable}
+  "136i":   {obj: 53, name: "Castropol",                                   km: 12.77, dia: [132, 132, 66],  interval: [8, 8, 15],   site: "136i",   match: probable}
+  "136ii":  {obj: 55, name: "Las Palmas",                                  km: 10.6,  dia: [132, 132, 66],  interval: [8, 8, 15],   site: "136ii",  match: probable}
+# Not applied:
+# - 134 "Y - Chacona" and 134C "Chacona - Y" on the site are two open halves of
+#   one circuit (~18.9 + 17.8 km); which of 134CH La Chacona / 134Y La Y they
+#   are is unclear - spatial-only.
+# - 136ia "Industriales - Palmas Túnel" has no 2015 ficha - spatial-only.
+# - 130A, 132, 132A, 132ii, 133ii and 287 fichas: no matching site route
+#   (287 is built from ArcGIS with the 2026 act).

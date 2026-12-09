@@ -12,8 +12,12 @@ site is the only source: a route line and a named stop list per route,
 scraped by scripts/scrape_elpoblado.py into raw/elpoblado_routes.json.
 
 The site gives no frequencies (24 of 27 routes say "Consulta horarios con la
-empresa"), so these routes are added SPATIAL-ONLY: route + stops + shape, no
-trips. Routes the ArcGIS feed already has (Laureles codes) are skipped.
+empresa"). Where an official 2015 ficha matches the route (Res. 2601/2015,
+data/elpoblado_2015_fichas.yml), a frequency-based loop trip is added per day
+type (05:00-22:00, DÍA interval, services DiaHabil/Sabado/Domingo of the feed);
+stop times follow the site's stop order (straight-line hops x 1.3) at 18 km/h.
+Other routes are SPATIAL-ONLY: route + stops + shape, no trips. Routes the
+ArcGIS feed already has (Laureles codes) are skipped.
 Stops at the same position (5 decimals, ~1 m) share one stop_id.
 
 Usage: python scripts/add_elpoblado_site_routes.py gtfs-pobladolaureles.zip [raw/elpoblado_routes.json]
@@ -23,10 +27,41 @@ The zip is rewritten in place. If the JSON is missing, nothing is changed.
 import csv
 import io
 import json
+import math
 import re
 import sys
 import zipfile
 from pathlib import Path
+
+import yaml
+
+FICHAS_PATH = Path("data/elpoblado_2015_fichas.yml")
+SPEED_KMH = 18
+DETOUR = 1.3  # road distance / straight line between consecutive stops
+SERVICES = [("DiaHabil", 0), ("Sabado", 1), ("Domingo", 2)]
+
+
+def hms(sec):
+    sec = int(round(sec))
+    return f"{sec // 3600:02d}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
+
+
+def dist_m(a, b):
+    (lon1, lat1), (lon2, lat2) = a, b
+    k = math.cos(math.radians((lat1 + lat2) / 2))
+    return math.hypot((lon2 - lon1) * 111320 * k, (lat2 - lat1) * 110540)
+
+
+def along(stops):
+    """Cumulative travel distance per stop, in the site's stop order (which follows
+    the route). Straight-line hops x DETOUR, so times always increase; snapping to
+    the sparse loop geometry was unreliable where a loop uses a street twice."""
+    out, acc = [0.0], 0.0
+    for a, b in zip(stops, stops[1:]):
+        acc += max(dist_m((float(a["lon"]), float(a["lat"])), (float(b["lon"]), float(b["lat"]))) * DETOUR, 30)
+        out.append(acc)
+    return out
+
 
 # codes built from ArcGIS (data/pobladolaureles_route_mapping.yml)
 ARCGIS_CODES = {"190", "191", "192", "193", "193i", "193ii", "287", "302"}
@@ -77,6 +112,14 @@ def main():
     sh_fields, shapes = files.get("shapes.txt", (["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence"], []))
     if not sh_fields:
         sh_fields = ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence"]
+    fichas = {}
+    if FICHAS_PATH.exists():
+        for fcode, f in (yaml.safe_load(FICHAS_PATH.read_text(encoding="utf-8"))["fichas"] or {}).items():
+            if f.get("site"):
+                fichas[f["site"]] = dict(f, code=fcode)
+    t_fields, trips = files.get("trips.txt", (["route_id", "service_id", "trip_id", "shape_id"], []))
+    st_fields, stop_times = files.get("stop_times.txt", (["trip_id", "stop_id", "stop_sequence", "arrival_time", "departure_time"], []))
+    fq_fields, freqs = files.get("frequencies.txt", (["trip_id", "start_time", "end_time", "headway_secs"], []))
     stop_by_pos, added, skipped = {}, [], []
     seen_codes = set()
     for r in site:
@@ -96,6 +139,15 @@ def main():
             desc = r["description"].strip() + ". " + desc
         if r.get("schedule"):
             desc += f" Horario publicado: {r['schedule'].strip()}."
+        f = fichas.get(code)
+        if f:
+            desc = ((r["description"].strip() + ". ") if r.get("description") else "") + (
+                f"Recorrido y paraderos del sitio web del operador (autopobla.com.co); la ruta no está en las capas "
+                f"ArcGIS de Medellín. Frecuencia: Res. 2601/2015 (Gaceta 4344), ficha técnica {f['code']} {f['name']} "
+                f"({str(f['km']).replace('.', ',')} km): 05:00-22:00, intervalo de despacho DÍA {f['interval'][0]}/"
+                f"{f['interval'][1]}/{f['interval'][2]} min (L-V/sábado/domingo-festivo); punta (HMD) no modelada. "
+                f"Ficha de 2015; reestructurada por la Res. 220/2017 y hoy de competencia del Área Metropolitana: "
+                f"vigencia actual no confirmada." + (" PROVISIONAL: código igual, nombre y longitud distintos." if f["match"] == "provisional" else ""))
         row = {k: "" for k in r_fields}
         for k in ("route_color", "route_text_color"):
             if k in row and routes:
@@ -108,9 +160,11 @@ def main():
             shapes.append({"shape_id": f"{route_id}_shape", "shape_pt_lat": f"{lat:.6f}",
                            "shape_pt_lon": f"{lon:.6f}", "shape_pt_sequence": str(seq)})
         n_new = 0
+        route_stop_ids = []
         for s in r.get("stops") or []:
             pos = (round(float(s["lat"]), 5), round(float(s["lon"]), 5))
             if pos in stop_by_pos:
+                route_stop_ids.append(stop_by_pos[pos])
                 continue
             sid = f"{agency_id}_web_{code}_{len(stop_by_pos) + 1}"
             stop_by_pos[pos] = sid
@@ -118,13 +172,34 @@ def main():
             srow.update({"stop_id": sid, "stop_name": (s.get("name") or sid).strip(),
                          "stop_lat": f"{float(s['lat']):.6f}", "stop_lon": f"{float(s['lon']):.6f}"})
             stops.append(srow)
+            route_stop_ids.append(sid)
             n_new += 1
-        added.append((code, len(r.get("stops") or []), n_new, len(geom)))
+        n_trips = 0
+        if f and geom and len(route_stop_ids) >= 2:
+            dists = along(r["stops"])
+            secs = [d / (SPEED_KMH / 3.6) for d in dists]
+            for service_id, k in SERVICES:
+                trip_id = f"{route_id}_{service_id}"
+                trips.append({"route_id": route_id, "service_id": service_id, "trip_id": trip_id,
+                              "shape_id": f"{route_id}_shape"})
+                prev = -1
+                for seq, (sid, sec) in enumerate(zip(route_stop_ids, secs)):
+                    sec = max(sec, prev + 1)  # strictly increasing
+                    prev = sec
+                    stop_times.append({"trip_id": trip_id, "stop_id": sid, "stop_sequence": str(seq),
+                                       "arrival_time": hms(sec), "departure_time": hms(sec)})
+                freqs.append({"trip_id": trip_id, "start_time": "05:00:00", "end_time": "22:00:00",
+                              "headway_secs": str(int(f["interval"][k]) * 60)})
+                n_trips += 1
+        added.append((code, len(r.get("stops") or []), n_new, len(geom), f["code"] + " " + f["match"] if f else "-", n_trips))
 
     files["routes.txt"] = (r_fields, routes)
     files["stops.txt"] = (s_fields, stops)
     if shapes:
         files["shapes.txt"] = (sh_fields, shapes)
+    files["trips.txt"] = (t_fields, trips)
+    files["stop_times.txt"] = (st_fields, stop_times)
+    files["frequencies.txt"] = (fq_fields, freqs)
 
     tmp = zpath.with_suffix(".tmp.zip")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -135,10 +210,11 @@ def main():
             w.writerows(rows)
             zf.writestr(name, buf.getvalue())
     tmp.replace(zpath)
-    print(f"Added {len(added)} El Poblado site route(s) to {zpath} (spatial-only); "
+    print(f"Added {len(added)} El Poblado site route(s) to {zpath} "
+          f"({sum(1 for a in added if a[5])} with 2015-ficha trips); "
           f"skipped ArcGIS codes: {', '.join(skipped) or '-'}")
-    for code, n_stops, n_new, n_pts in added:
-        print(f"  {code}: {n_stops} stops ({n_new} new positions), {n_pts} shape points")
+    for code, n_stops, n_new, n_pts, ficha, n_trips in added:
+        print(f"  {code}: {n_stops} stops ({n_new} new positions), {n_pts} shape points; ficha {ficha}; {n_trips} trip(s)")
 
 
 if __name__ == "__main__":
