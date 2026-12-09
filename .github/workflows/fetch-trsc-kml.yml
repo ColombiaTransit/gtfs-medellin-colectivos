@@ -1,0 +1,28 @@
+name: Fetch TRSC Google My Maps KML
+
+# Fetches the KML of the Google My Maps listed in data/trsc_kml_mids.yml
+# (embedded on trscsas.com/rutas/) and commits them to data/trsc_kml/ on the
+# branch it runs on. Only google.com is contacted. Manual trigger only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+      - run: python scripts/fetch_trsc_kml.py
+      - name: Commit KML
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/trsc_kml
+          git diff --cached --quiet && echo "no changes" || git commit -m "data/trsc_kml: fetch Google My Maps KML" && git push

@@ -1,0 +1,30 @@
+# Google My Maps embedded on trscsas.com/rutas/ (read in the browser on 2026-12-09).
+# Title on the page -> map id. KML: https://www.google.com/maps/d/kml?mid=<mid>&forcekml=1
+# Fetched by scripts/fetch_trsc_kml.py into data/trsc_kml/<mid>.kml (Google only,
+# trscsas.com itself is not scraped).
+maps:
+  "Ruta 255 A Moravia": 1cy63aj1RS1Mau9-iVmlvWVa7LoFGamc
+  "Ruta 255 D Viaducto": 1dlEhlwYHoSwcD6uLYqL1_iSi97rajwE
+  "Ruta 255 id Viaducto Estadio": 1JteE-A8aFpBrV6R5eXFIvmqe6f2tJSQ
+  "Ruta 255 P (Por Viaducto)": 1XIH8sNr4KGG4zsznV5oHknZCuvBYAWU
+  "Ruta 255 Cárcel": 1elIV6ACVWuKYzSfU5XVzjFGN8JHrgMw
+  "Ruta 255 V1 El Llano": 1lkheeZ2jm89msfvP_fwQx4YOsIzJBlA
+  "Ruta 255 V1D": 1n7M96ANUOzEUxlvcZuBr4qFZV8eXVug
+  "Ruta 255 V2 Yolombo": 1w6IDJbTK92qqpjDIZrID0phEsIqFKZ8
+  "Ruta 255 V3 Boqueron": 1_f8BMlTK6v8gWDraMLfOMEo0lNFHNM8
+  "Ruta 255 V4 Las Playas": 1cRApfLWgbtd2s6nXk1BMBSsE3AvssJg
+  "Ruta 255 V5 Cuchillas": 1AvPqR_jpzdPUBD1DShZoRrjAklSmRa4
+  "RUTA 255A Nuevo Occidente - Las Flores": 1LsQwKGK-sVpnUaOX-J46NaH6KUw9Bmk
+  "Ruta 255i Metrocable Aurora - Carcel": 1MBlrod9s-1F3kxhiyZ00O_Tgm0WKqqQ
+  "Ruta 255iD Metrocable La Aurora - Pajarito": 1voQFPso0cx9kVxi8Q-u18ZeFn2kZNxI
+  "255 Doña Maria Centro": 1unXMiGkL9cHii_3zjbtXlNl0dOiD4Z0
+  "Itinerario 255 Doña Maria (Combinado)": 1N6_AAbLgOIs5HnbpmLxhE9q0NvOByRE
+  "Itinerario 255 Doña Maria (Roblemar)": 1taWNuAGP4xruZnJccjm-EybCldcnkoM
+  "Itinerario 255 P (Por Corregimiento)": 1Es39jkKebjxlCztFc8uhRekXjZqXOiQ
+  "Itinerario 255 P (Por Ebejico)": 1Ib_A4Jhm8o7qhZ2hZEbbocyQJ1L5BWg
+  "Itinerario 255A Partidas Nuevo Occidente - Las Flores": 1dmntDYZS-_QLgNJLaET0ASWqHHsWdME
+  "Itinerario 255iD Metrocable La Aurora - Regina": 1h8p-Dg13Gx9_tWoWF0tII8VgV2cn9sw
+  "Itinerario 255iD Metrocable La Aurora - Roblemar": 1DQ3JIVyAYrlB1dEBQx9zE9TYLpcuXPQ
+  "Itinerario 255V1 (Llano Cumbre)": 1Yr3JYoe1y5LAJ_A8G1XJbso5TCeKgik
+  "Itinerario 255V1 (Llano Alto)": 1gLKmsl6lfA0SYWFa60M5V5q40_LL6oc
+  "Itinerario 255V1 (Llano Naranjal)": 1PJj24V5DWg9sZaPt_9KGrM5Zb8KAfuk
