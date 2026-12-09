@@ -1,0 +1,40 @@
+# Cootranscol - Sistema 6E
+# Build: python scripts/build_gtfs_arcgis.py data/cootranscol_route_mapping.yml
+#
+# Source: Gaceta Oficial 4323 (25 Sep 2015), Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol): fichas técnicas with
+# hours per day type and DÍA dispatch interval (HMD peak not modelled;
+# Festivo = Sunday). el sistema 6E fue reestructurado después (Res. 201750008183 de 2017 y 202350107467 de 2023): valores 2015 probablemente desactualizados.
+# Geometry + stops: ArcGIS VC_Transporte (2025-08-14). ArcGIS splits routes into
+# destination variants (Minorista etc.); a ficha is applied to ONE variant only
+# (applying it to every variant would multiply the legal frequency); the other
+# variants stay spatial-only.
+
+operator:
+  empresa: Cootranscol
+  agency_id: cootranscol
+  agency_name: Cootranscol
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-cootranscol
+routes:
+- id_ruta: '90235'
+  codigo: '56'
+  legal_route_code: C6E4
+  legal_route_name: La Esperanza
+  match_confidence: confirmed
+  source_ref: Gaceta 4323 (25 sep 2015) Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol)
+  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol), ficha técnica C6E4 La Esperanza (18,3 km): horario por tipo de día e intervalo de despacho DÍA. La Res. 1013/2015 recodifica la ruta
+    056 como C6E4 La Esperanza. La 060 Santo Domingo se fusionó en C6E1/C6E2: sin ficha propia (solo geometría). Ficha de 2015; el sistema 6E fue reestructurado después (Res. 201750008183 de 2017 y 202350107467 de 2023): valores 2015
+    probablemente desactualizados. Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 03:00:00
+      horario_fin: '23:00:00'
+      headway_min: 4
+    sabado:
+      horario_inicio: 03:00:00
+      horario_fin: '23:00:00'
+      headway_min: 4
+    domingo:
+      horario_inicio: 03:00:00
+      horario_fin: '23:00:00'
+      headway_min: 7

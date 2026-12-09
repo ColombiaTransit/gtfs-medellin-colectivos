@@ -2,7 +2,7 @@
 
 Builder: `scripts/build_gtfs_arcgis.py data/coopetransa_route_mapping.yml` · Output: `gtfs-coopetransa.zip`
 
-**3 routes** in ArcGIS: **1 with frequency-based trips** (069) and 2 spatial-only.
+**3 routes** in ArcGIS: **2 with frequency-based trips** (069 and 57) and 1 spatial-only.
 The feed has 194 stops and 6 trips.
 
 ## Source
@@ -28,12 +28,26 @@ so 6 min, and 1,200 / 137 = 8.8, so 9 min. Each day type gets one all-day window
 The peak is not modelled because there are no clock times for it. `route_desc`
 says the interval is derived (`INTERVALO DERIVADO`).
 
+## 57 Bello Oriente (update December 2026)
+
+**Gaceta Oficial 4323** (25 September 2015), Res. 1013/2015 recodes route 057 as
+**C6E1 Bello Oriente** (21.5 km), and Res. 1014/2015 (Coopetransa's permits)
+holds its ficha. The DÍA interval is used, HMD not modelled, Festivo = Sunday.
+
+| ArcGIS | Ficha | Weekday | Saturday | Sunday/holiday | DÍA interval wk/Sat/Sun (min) | Match |
+|---|---|---|---|---|---|---|
+| 57 (90236) | C6E1 Bello Oriente | 03:00–23:00 | 03:00–23:00 | 03:00–23:00 | 5 / 5 / 9 | confirmed |
+
+These 2015 values are **probably out of date**: 6E was restructured again in 2017
+and 2023 (the act used for 069 above), and Coopetransa's routes were ceded to
+Coopeurbanos in 2026. The `route_desc` says so. The 2023 act's ficha for C6E1 has
+not been found.
+
 ## Spatial-only routes
 
 - **069 Ramal El Jardín–La Cima (90376):** the report gives only vehicle numbers
   for this variant, with no timetable of its own. Applying the 069 count to it as
   well would double the service.
-- **57 Bello Oriente (90236):** no source found.
 
 ## Validation
 

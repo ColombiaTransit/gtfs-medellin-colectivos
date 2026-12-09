@@ -54,7 +54,7 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90180,99,Cerros de Quintalinda,Coopcerquin,6A,coopcerquin,yes,official_2015,confirmed,
 90238,069,El Jardín,Coopetransa,6E,coopetransa,yes,official_counts_derived,confirmed,"Res. 202350107467/2023 ficha 069 El Jardín (reproducida en el informe de gestión 2023 de Coopetransa, p. 23)"
 90376,069 Ramal,El Jardin-La Cima,Coopetransa,6E,coopetransa,no,spatial_only,,
-90236,57,Bello Oriente,Coopetransa,6E,coopetransa,no,spatial_only,,
+90236,57,Bello Oriente,Coopetransa,6E,coopetransa,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 1013/2015 y Res. 1014/2015 (sistema 6E, Coopetransa)"
 90141,170,Belén Las Playas,Cootrabel,3A,cootrabel,no,spatial_only,,
 90374,172-178 FUSION,Belen la Gloria,Cootrabel,3A,cootrabel,yes,operator_or_public,provisional,"Alcaldía de Medellín, boletín 2025-11-13: ruta 178 Nuevo Amanecer-Centro (piloto)"
 90232,085,La Honda,Cootracovi,6D,cootracovi,yes,official_2015,confirmed,Gaceta 4327 Res. 1019/2015 p.538 ficha 085
@@ -68,12 +68,12 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90183,102,Ávila-Iglesia Cataluña,Cootranscataluña,6A,cootranscataluna,yes,official_2015,confirmed,
 90187,102A,Pablo Escobar-Cataluña,Cootranscataluña,6A,cootranscataluna,yes,official_2015,confirmed,
 90184,102D,Ávila-Iglesia Cataluña,Cootranscataluña,6A,cootranscataluna,no,spatial_only,,
-90235,56,La Esperanza,Cootranscol,6E,,no,not_built,,
-90237,60,Santo Domingo,Cootranscol,6E,,no,not_built,,
-90274,103,Sierra,Cootransi,6H,,no,not_built,,
-90275,103,Sierra Minorista,Cootransi,6H,,no,not_built,,
-90276,103,Mirlas,Cootransi,6H,,no,not_built,,
-90277,103,Mirlas Minorista,Cootransi,6H,,no,not_built,,
+90235,56,La Esperanza,Cootranscol,6E,cootranscol,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 1013/2015 y Res. 1015/2015 (sistema 6E, Cootranscol)"
+90237,60,Santo Domingo,Cootranscol,6E,cootranscol,no,spatial_only,,
+90274,103,Sierra,Cootransi,6H,cootransi,yes,official_2015,probable,"Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1005/2015 (sistema 6H, Cootransi)"
+90275,103,Sierra Minorista,Cootransi,6H,cootransi,no,spatial_only,,
+90276,103,Mirlas,Cootransi,6H,cootransi,no,spatial_only,,
+90277,103,Mirlas Minorista,Cootransi,6H,cootransi,no,spatial_only,,
 90247,105,Golondrinas,Cootransmallat,6F,cootransmallat,yes,assumed,,
 90249,105,Golondrinas - Minorista,Cootransmallat,6F,cootransmallat,yes,assumed,,
 90250,105,Golondrinas horario especial,Cootransmallat,6F,cootransmallat,yes,assumed,,
@@ -82,26 +82,26 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90254,106,Tres Esquinas,Cootransmallat,6F,cootransmallat,yes,assumed,,
 90255,106,Tres Esquinas - Minorista,Cootransmallat,6F,cootransmallat,yes,assumed,,
 90256,106,Tres Esquinas - Minorista horario especial,Cootransmallat,6F,,no,not_built,,
-90240,087 Horario Esp,Pinar Torres horario esp,Cootranspinal,6F,,no,not_built,,
-90239,87,Pinar Torres,Cootranspinal,6F,,no,not_built,,
-90241,88,Pinar Torres,Cootranspinal,6F,,no,not_built,,
-90278,107,Perlas,Cootransvi,6H,,no,not_built,,
-90279,107,San Antonio-Minorista,Cootransvi,6H,,no,not_built,,
-90280,107,Ratón Pelao,Cootransvi,6H,,no,not_built,,
-90281,107,San Antonio,Cootransvi,6H,,no,not_built,,
-90357,107,Perlas Minorista,Cootransvi,6H,,no,not_built,,
-90359,107,Raton Pelao Minorista,Cootransvi,6H,,no,not_built,,
+90240,087 Horario Esp,Pinar Torres horario esp,Cootranspinal,6F,cootranspinal,no,spatial_only,,
+90239,87,Pinar Torres,Cootranspinal,6F,cootranspinal,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal)"
+90241,88,Pinar Torres,Cootranspinal,6F,cootranspinal,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal)"
+90278,107,Perlas,Cootransvi,6H,cootransvi,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1004/2015 (sistema 6H, Cootransvi)"
+90279,107,San Antonio-Minorista,Cootransvi,6H,cootransvi,no,spatial_only,,
+90280,107,Ratón Pelao,Cootransvi,6H,cootransvi,no,spatial_only,,
+90281,107,San Antonio,Cootransvi,6H,cootransvi,no,spatial_only,,
+90357,107,Perlas Minorista,Cootransvi,6H,cootransvi,no,spatial_only,,
+90359,107,Raton Pelao Minorista,Cootransvi,6H,cootransvi,no,spatial_only,,
 90195,112,Las Palmas,Copatra,6A,copatra,yes,official_2015,confirmed,
-90242,90,Pinal,Copatra,6F,copatra,no,spatial_only,,
+90242,90,Pinal,Copatra,6F,copatra,yes,official_2015,probable,"Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 1001/2015 (sistema 6F, Copatra)"
 90243,91,Alcázares de Sucre,Copatra,6F,copatra,no,spatial_only,,
-90244,91,Llanadas,Copatra,6F,copatra,no,spatial_only,,
-90266,93,Caicedo La Toma,Copatra,6H,copatra,no,spatial_only,,
+90244,91,Llanadas,Copatra,6F,copatra,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 1001/2015 (sistema 6F, Copatra)"
+90266,93,Caicedo La Toma,Copatra,6H,copatra,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1006/2015 (sistema 6H, Copatra)"
 90267,93,Caicedo,Copatra,6H,copatra,no,spatial_only,,
 90268,93,Caicedo La Toma Minorista,Copatra,6H,copatra,no,spatial_only,,
 90269,94,Santa Lucía,Copatra,6H,copatra,no,spatial_only,,
 90270,95,Perlas,Copatra,6H,copatra,no,spatial_only,,
 90271,95,Perlas Minorista,Copatra,6H,copatra,no,spatial_only,,
-90272,95,Villatina,Copatra,6H,copatra,no,spatial_only,,
+90272,95,Villatina,Copatra,6H,copatra,yes,official_2015,provisional,"Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1006/2015 (sistema 6H, Copatra)"
 90273,95,Villatina Minorista,Copatra,6H,copatra,no,spatial_only,,
 90212,031 P-C,Popular Centro,Expreso Campo Valdés,6C,campovaldes,yes,official_2015_hours_assumed,confirmed,
 90214,031 P-F,Popular Ferrocarril,Expreso Campo Valdés,6C,campovaldes,yes,official_2015_hours_assumed,confirmed,

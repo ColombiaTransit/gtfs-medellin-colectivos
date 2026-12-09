@@ -29,7 +29,7 @@ it rather than duplicates.
 | [Cootransmallat](cootransmallat.md) | Regular GTFS | 2 routes / 7 trip patterns; real hours, **assumed 15-min headway** |
 | [Coopcerquin](coopcerquin.md) | Regular GTFS | 2 routes, 1 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
 | [Cootranscataluña](cootranscataluna.md) | Regular GTFS | 3 routes, 2 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
-| [Copatra](copatra.md) | Regular GTFS | 12 routes, 1 frequency-based (112, 6A), 11 spatial-only (6F/6H: Moovit only) |
+| [Copatra](copatra.md) | Regular GTFS | 12 routes, 5 frequency-based (112 from 6A; 90, 91, 93, 95 from 2015 6F/6H fichas, Gaceta 4323), 7 spatial-only |
 | [Flota la Milagrosa](milagrosa.md) | Regular GTFS | 7 routes, 5 frequency-based (2 provisional variants + 1 ambiguous title), 2 spatial-only (register holds) |
 | [Flota la V](flotalav.md) | Regular GTFS | 5 routes, **spatial-only** (097 on hold, 096 no ficha) |
 | [Palenque Robledal](palenque.md) | Regular GTFS | 22 routes, 16 frequency-based from 2025 act (Res. 202550088689; matches probable/provisional), 6 spatial-only |
@@ -41,7 +41,11 @@ it rather than duplicates.
 | [Cootracovi](cootracovi.md) | Regular GTFS | 3 routes, 1 frequency-based, 2 spatial-only |
 | [Conducciones América](conduccionesamerica.md) | Regular GTFS | 16 routes, 0 frequency-based, 16 spatial-only |
 | [Cootrabel](cootrabel.md) | Regular GTFS | 2 routes, 1 frequency-based, 1 spatial-only |
-| [Coopetransa](coopetransa.md) | Regular GTFS | 3 routes, 1 frequency-based (069, interval derived from 2023 act counts), 2 spatial-only |
+| [Coopetransa](coopetransa.md) | Regular GTFS | 3 routes, 2 frequency-based (069 interval derived from 2023 act counts; 57 from 2015 ficha C6E1, Gaceta 4323), 1 spatial-only |
+| [Cootranspinal](cootranspinal.md) | Regular GTFS | 3 routes, 2 frequency-based (87, 88; 2015 6F fichas, Gaceta 4323), 1 spatial-only |
+| [Cootransi](cootransi.md) | Regular GTFS | 4 routes, 1 frequency-based (103 La Sierra; 2015 6H ficha, Gaceta 4323), 3 spatial-only |
+| [Cootransvi](cootransvi.md) | Regular GTFS | 6 routes, 1 frequency-based (107 Perlas; 2015 6H ficha, Gaceta 4323), 5 spatial-only |
+| [Cootranscol](cootranscol.md) | Regular GTFS | 2 routes, 1 frequency-based (56 = C6E4 La Esperanza; 2015 6E ficha, Gaceta 4323), 1 spatial-only |
 
 ## Holidays (festivos)
 
@@ -90,12 +94,12 @@ source kind and the match confidence. Status in December 2026:
 | Source kind | Routes |
 |---|---|
 | Official act 2025/2026 | 64 |
-| Official 2015 ficha | 33 |
+| Official 2015 ficha | 43 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 1 |
 | Operator / public source (website, photos, PDF, press release) | 19 |
 | Assumed frequency | 8 |
-| Stops and shapes only | 97 |
+| Stops and shapes only | 102 |
 | Eliminated by a later act (excluded) | 4 |
-| Not built | 19 |
+| Not built | 4 |
 
