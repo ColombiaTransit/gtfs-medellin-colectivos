@@ -15,7 +15,8 @@ run that day) or hold `windows:` - a list of {horario_inicio, horario_fin,
 headway_min} - for several headway periods in one day.
 Optional per-route keys: route_desc (written to routes.txt, use it to
 mark provisional/assumed data) and frequency_source. A listed route
-without `schedule` stays spatial-only but still gets its route_desc.
+without `schedule` stays spatial-only but still gets its route_desc; a listed
+route with `status: eliminated` (removed by a later act) is left out.
 
 Operator names are matched after stripping whitespace (the stop layer
 has trailing-space variants for some operators).
@@ -135,10 +136,16 @@ def main():
     ZIP_PATH = Path(f"{out_name}.zip")
     scheduled_routes = {str(r["id_ruta"]): r for r in (mapping.get("routes") or [])
                         if r.get("schedule")}
+    # routes a later act eliminated: listed with status: eliminated, left out of the feed
+    eliminated = {str(r["id_ruta"]) for r in (mapping.get("routes") or [])
+                  if r.get("status") == "eliminated"}
     # route_desc also for listed routes without a schedule (spatial-only notes)
     listed_desc = {str(r["id_ruta"]): r.get("route_desc", "") for r in (mapping.get("routes") or [])
                    if r.get("id_ruta") is not None}
     rutas_by_id, arcgis_rutas, arcgis_parada = load_arcgis_data()
+    rutas_by_id = {k: v for k, v in rutas_by_id.items() if str(k) not in eliminated}
+    if eliminated:
+        print(f"Excluded {len(eliminated)} route(s) eliminated by a later act: {', '.join(sorted(eliminated))}")
     if op.get("only_listed_routes"):
         # Joint-operation feeds (e.g. a circular run under a convenio) take
         # only the listed id_ruta of the empresa, not all its ArcGIS routes.

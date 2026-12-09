@@ -114,7 +114,10 @@ def main():
                 continue
             if d["operator"].get("only_listed_routes") and rid not in listed:
                 continue
-            if rid in sched:
+            elim = {str(r["id_ruta"]): r for r in d.get("routes") or [] if r.get("status") == "eliminated"}
+            if rid in elim:
+                status[rid] = (key, "no", "eliminated", "", elim[rid].get("source_ref", ""))
+            elif rid in sched:
                 s = sched[rid]
                 status[rid] = (key, "yes", classify_generic(s), s.get("match_confidence", ""),
                                s.get("source_ref") or s.get("legal_route_code") or "")
