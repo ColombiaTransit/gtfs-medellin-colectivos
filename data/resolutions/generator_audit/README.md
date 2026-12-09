@@ -4,12 +4,12 @@ This audit reads actual released or archived GTFS routes.txt and trips.txt, not 
 
 | Generator | GTFS evidence | Routes | With trips | Without trips |
 |---|---|---:|---:|---:|
-| main | verified_actual_GTFS | 46 | 46 | 0 |
+| main | verified_actual_GTFS | 47 | 47 | 0 |
 | elpoblado | no_accessible_GTFS | – | – | – |
 | sotrames | no_accessible_GTFS | – | – | – |
 | taxmaya | verified_fresh_local_GTFS_not_published_release | 11 | 11 | 0 |
 | transacoop | verified_fresh_local_GTFS_not_published_release | 9 | 9 | 0 |
-| trsc | verified_fresh_local_GTFS_not_published_release | 21 | 9 | 12 |
+| trsc | verified_fresh_local_GTFS_not_published_release | 17 | 7 | 10 |
 
 ### Unavailable or expired generator outputs
 
@@ -17,7 +17,7 @@ This audit reads actual released or archived GTFS routes.txt and trips.txt, not 
 - sotrames: No accessible valid GTFS artifact from latest successful runs. []
 
 2026 research complete 3-daytype route IDs: **118/252**.
-Confirmed exact ArcGIS IDs present with trips in inspected GTFS: **29**.
+Confirmed exact ArcGIS IDs present with trips in inspected GTFS: **27**.
 Of the 118 ready IDs, found as actual trips: **18**.
 Of the 118 ready IDs, not established as actual trips: **100**.
 

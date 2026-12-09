@@ -17,10 +17,10 @@ main,C3-001,001,Aguacatala - Santa Gema,mdo,6,yes,,not_proven,no_or_unmapped,no_
 main,C6-014,014,La Ladera - Estación Prado,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-016,016,Nuevo Horizonte - Estación Hospital,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-013,013,Popular 1 - Estación Tricentenario,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
-main,C6-015A,015A,UNVERIFIED - possibly 'Villa Hermosa - Estación Prado' (SAO6 site calls this C6-014A),sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
+main,C6-015A,015A,Villa de Guadalupe - Estación Hospital,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-012A,012A,Andalucía - Estación Acevedo,sao6,3,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-018,018,Santa Cecilia - Estación Tricentenario,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
-main,C6-016A,016A,UNVERIFIED - possibly 'Villa de Guadalupe - Estación Hospital' (SAO6 site calls this C6-015),sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
+main,C6-016A,016A,Granizal - Estación Hospital,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-012,012,La Francia - Aranjuez - Estación Acevedo,sao6,3,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-006,006,Villa Liliam - Estación Alejandro Echavarría,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-008,008,La Libertad - Estación Prado,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
@@ -45,6 +45,7 @@ main,C6-019,019,El Raizal - Estación Universidad,sao6,6,yes,,not_proven,no_or_u
 main,C6-019A,019A,El Jardín - Estación Gardel,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-022A,022A,Las Partidas - Estación Prado,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 main,C6-022,022,La Cruz - Estación Prado,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
+main,C6-014A,014A,Villa Hermosa - Prado,sao6,6,yes,,not_proven,no_or_unmapped,no_or_unmapped,
 taxmaya,taxmaya_90288,195,Simón Bolívar-Unicentro-Centro,taxmaya,6,yes,90288,verified_config_prefix,yes,yes,Tax Maya
 taxmaya,taxmaya_90289,195i,Simón Bolívar-Unicentro-Estación Santa Lucía,taxmaya,6,yes,90289,verified_config_prefix,yes,yes,Tax Maya
 taxmaya,taxmaya_90290,195ii,Laureles Campestre-Estación Santa Lucía-Estación Floresta,taxmaya,6,yes,90290,verified_config_prefix,yes,no_or_unmapped,Tax Maya
@@ -67,22 +68,18 @@ transacoop,transacoop_90264,98 Directa 8,Santa Elena-El Cerro-Las Brisas-Medell�
 transacoop,transacoop_90265,98 Directa 9,Santa Elena-Piedras Blancas-Las Brisas-Medellín,transacoop,4,yes,90265,verified_config_prefix,yes,yes,Transacoop
 trsc,trsc_90081,255A,Nuevo Occidente-Las Flores,trsc,0,no,90081,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
 trsc,trsc_90082,255D,San Cristóbal -Conexión vial,trsc,178,yes,90082,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90083,255,San Cristóbal - Doña María,trsc,0,no,90083,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90083,255,San Cristóbal - Doña María,trsc,4,yes,90083,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
 trsc,trsc_90084,255i,Metrocable Aurora-Cárcel,trsc,0,no,90084,verified_config_prefix,yes,yes,Rápido San Cristóbal
-trsc,trsc_90085,255iD,Metrocable La Aurora,trsc,108,yes,90085,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90086,255P,Palmitas-Centro,trsc,20,yes,90086,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90087,255V1,Vereda El Llano - Parque San Cristóbal,trsc,20,yes,90087,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90088,255V1D,Vereda El Llano - Centro,trsc,0,no,90088,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90085,255iD,Metrocable La Aurora,trsc,0,no,90085,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90086,255P,Palmitas-Centro,trsc,0,no,90086,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90087,255V1,Vereda El Llano - Parque San Cristóbal,trsc,6,yes,90087,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90088,255V1D,Vereda El Llano - Centro,trsc,40,yes,90088,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
 trsc,trsc_90089,255V2,Vereda Yolombó - Parque San Cristóbal,trsc,0,no,90089,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
 trsc,trsc_90090,255V3,Derecha Vereda Boquerón - Parque San Cristóbal,trsc,0,no,90090,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90091,255V3,Izquierda Vereda Boquerón - Parque San Cristóbal,trsc,0,no,90091,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90092,255A,Nuevo Occidente El Tirol,trsc,78,yes,90092,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90092,255A,Nuevo Occidente El Tirol,trsc,4,yes,90092,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
 trsc,trsc_90093,255A,Las Flores-Moravia-Centro,trsc,78,yes,90093,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90102,255V,Vereda La Suiza-La Frisola-La Guayabala-La Volcana,trsc,26,yes,90102,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90103,255V,Vereda La Aldea,trsc,26,yes,90103,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90347,255V4,Las Playas,trsc,0,no,90347,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90102,255V,Vereda La Suiza-La Frisola-La Guayabala-La Volcana,trsc,0,no,90102,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90103,255V,Vereda La Aldea,trsc,0,no,90103,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
 trsc,trsc_90349,255V5,La Cuchilla,trsc,0,no,90349,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90351,255i,El Llano,trsc,20,yes,90351,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90353,255 V3 HOR ESP,Boqueron Centro Horario Especial,trsc,0,no,90353,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
-trsc,trsc_90372,255iD Estacion Estadio,Metrocable La Aurora Estacion Estadio,trsc,0,no,90372,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
+trsc,trsc_90372,255iD Estacion Estadio,Metrocable La Aurora Estacion Estadio,trsc,6,yes,90372,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
 trsc,trsc_90373,255i Estacion Estadio,Metrocable La Aurora Estacion Estadio,trsc,0,no,90373,verified_config_prefix,yes,no_or_unmapped,Rápido San Cristóbal
