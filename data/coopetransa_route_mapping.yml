@@ -19,31 +19,63 @@
 # Spatial-only: 90376 "069 Ramal" El Jardín-La Cima (report gives vehicles only,
 # no separate timetable; applying the family count to both would double it) and
 # 90236 "57" Bello Oriente (no source).
+#
+# UPDATE Dec 2026: 90236 '57' Bello Oriente now uses Gaceta 4323 (2015), Res.
+# 1014/2015 ficha C6E1 Bello Oriente (Res. 1013/2015 recodes 057 -> C6E1).
+# Superseded by the 2017/2023 6E acts (not retrieved) - marked in route_desc.
 
 operator:
-  empresa: "Coopetransa"
-  agency_id: "coopetransa"
-  agency_name: "Coopetransa"
-  agency_url: "https://coopetransa.com"
-  output: "gtfs-coopetransa"
-
+  empresa: Coopetransa
+  agency_id: coopetransa
+  agency_name: Coopetransa
+  agency_url: https://coopetransa.com
+  output: gtfs-coopetransa
 routes:
-  - id_ruta: 90238
-    codigo: "069"
-    source_ref: "Res. 202350107467/2023 ficha 069 El Jardín (reproducida en el informe de gestión 2023 de Coopetransa, p. 23)"
-    match_confidence: confirmed
-    source_url: "https://coopetransa.com/wp-content/uploads/2024/05/3-Informe-de-gestion-ano-2023.pdf"
-    route_desc: "Res. 202350107467/2023, ruta 069 El Jardín (según informe de gestión 2023 del operador): 03:00-23:00; 228 servicios/día L-S, 137 domingo/festivo. INTERVALO DERIVADO (lapso / servicios, redondeado): 6 min L-S, 9 min domingo; punta no modelada."
-    schedule:
-      dia_normal:
-        raw: "03:00-23:00 DÍA 228 servicios, HMD 24/h"
-        windows:
-          - {horario_inicio: "03:00:00", horario_fin: "23:00:00", headway_min: 6}
-      sabado:
-        raw: "03:00-23:00 DÍA 228 servicios, HMD 24/h"
-        windows:
-          - {horario_inicio: "03:00:00", horario_fin: "23:00:00", headway_min: 6}
-      domingo:
-        raw: "03:00-23:00 DÍA 137 servicios, HMD 15/h"
-        windows:
-          - {horario_inicio: "03:00:00", horario_fin: "23:00:00", headway_min: 9}
+- id_ruta: 90238
+  codigo: 069
+  source_ref: Res. 202350107467/2023 ficha 069 El Jardín (reproducida en el informe de gestión 2023 de Coopetransa, p. 23)
+  match_confidence: confirmed
+  source_url: https://coopetransa.com/wp-content/uploads/2024/05/3-Informe-de-gestion-ano-2023.pdf
+  route_desc: 'Res. 202350107467/2023, ruta 069 El Jardín (según informe de gestión 2023 del operador): 03:00-23:00; 228 servicios/día L-S, 137 domingo/festivo. INTERVALO DERIVADO (lapso / servicios, redondeado): 6 min L-S, 9 min domingo;
+    punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 03:00-23:00 DÍA 228 servicios, HMD 24/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 6
+    sabado:
+      raw: 03:00-23:00 DÍA 228 servicios, HMD 24/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 6
+    domingo:
+      raw: 03:00-23:00 DÍA 137 servicios, HMD 15/h
+      windows:
+      - horario_inicio: 03:00:00
+        horario_fin: '23:00:00'
+        headway_min: 9
+- id_ruta: 90236
+  codigo: '57'
+  legal_route_code: C6E1
+  legal_route_name: Bello Oriente
+  match_confidence: confirmed
+  source_ref: Gaceta 4323 (25 sep 2015) Res. 1013/2015 y Res. 1014/2015 (sistema 6E, Coopetransa)
+  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1013/2015 y Res. 1014/2015 (sistema 6E, Coopetransa), ficha técnica C6E1 Bello Oriente (21,5 km): horario por tipo de día e intervalo de despacho DÍA. La Res. 1013/2015 recodifica la ruta
+    057 como C6E1 Bello Oriente. Ficha de 2015; el sistema 6E fue reestructurado después (Res. 201750008183 de 2017 y 202350107467 de 2023): valores 2015 probablemente desactualizados. Rutas de Coopetransa cedidas a Coopeurbanos en
+    2026. Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 03:00:00
+      horario_fin: '23:00:00'
+      headway_min: 5
+    sabado:
+      horario_inicio: 03:00:00
+      horario_fin: '23:00:00'
+      headway_min: 5
+    domingo:
+      horario_inicio: 03:00:00
+      horario_fin: '23:00:00'
+      headway_min: 9

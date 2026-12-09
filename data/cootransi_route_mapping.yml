@@ -1,0 +1,40 @@
+# Cootransi - Sistema 6H
+# Build: python scripts/build_gtfs_arcgis.py data/cootransi_route_mapping.yml
+#
+# Source: Gaceta Oficial 4323 (25 Sep 2015), Res. 1003/2015 y Res. 1005/2015 (sistema 6H, Cootransi): fichas técnicas with
+# hours per day type and DÍA dispatch interval (HMD peak not modelled;
+# Festivo = Sunday). no se conoce acto posterior del sistema 6H, pero la vigencia actual no está confirmada.
+# Geometry + stops: ArcGIS VC_Transporte (2025-08-14). ArcGIS splits routes into
+# destination variants (Minorista etc.); a ficha is applied to ONE variant only
+# (applying it to every variant would multiply the legal frequency); the other
+# variants stay spatial-only.
+
+operator:
+  empresa: Cootransi
+  agency_id: cootransi
+  agency_name: Cootransi
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-cootransi
+routes:
+- id_ruta: '90274'
+  codigo: '103'
+  legal_route_code: '103'
+  legal_route_name: La Sierra
+  match_confidence: probable
+  source_ref: Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1005/2015 (sistema 6H, Cootransi)
+  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1003/2015 y Res. 1005/2015 (sistema 6H, Cootransi), ficha técnica 103 La Sierra (10,5 km): horario por tipo de día e intervalo de despacho DÍA. ArcGIS ''103 Sierra'' ↔ ficha 103 La Sierra;
+    variantes Sierra Minorista, Mirlas y Mirlas Minorista sin ficha propia (solo geometría). Longitud ArcGIS ida+vuelta ~22,6 km. Ficha de 2015; no se conoce acto posterior del sistema 6H, pero la vigencia actual no está confirmada.
+    Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 03:30:00
+      horario_fin: '23:30:00'
+      headway_min: 4
+    sabado:
+      horario_inicio: 04:30:00
+      horario_fin: '23:00:00'
+      headway_min: 6
+    domingo:
+      horario_inicio: 05:00:00
+      horario_fin: '22:00:00'
+      headway_min: 9

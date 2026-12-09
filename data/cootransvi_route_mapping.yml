@@ -1,0 +1,39 @@
+# Cootransvi - Sistema 6H
+# Build: python scripts/build_gtfs_arcgis.py data/cootransvi_route_mapping.yml
+#
+# Source: Gaceta Oficial 4323 (25 Sep 2015), Res. 1003/2015 y Res. 1004/2015 (sistema 6H, Cootransvi): fichas técnicas with
+# hours per day type and DÍA dispatch interval (HMD peak not modelled;
+# Festivo = Sunday). no se conoce acto posterior del sistema 6H, pero la vigencia actual no está confirmada.
+# Geometry + stops: ArcGIS VC_Transporte (2025-08-14). ArcGIS splits routes into
+# destination variants (Minorista etc.); a ficha is applied to ONE variant only
+# (applying it to every variant would multiply the legal frequency); the other
+# variants stay spatial-only.
+
+operator:
+  empresa: Cootransvi
+  agency_id: cootransvi
+  agency_name: Cootransvi
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-cootransvi
+routes:
+- id_ruta: '90278'
+  codigo: '107'
+  legal_route_code: '107'
+  legal_route_name: Perlas
+  match_confidence: confirmed
+  source_ref: Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1004/2015 (sistema 6H, Cootransvi)
+  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1003/2015 y Res. 1004/2015 (sistema 6H, Cootransvi), ficha técnica 107 Perlas (11,5 km): horario por tipo de día e intervalo de despacho DÍA. Código y nombre idénticos; variantes San Antonio,
+    Ratón Pelao y sus Minorista sin ficha propia (solo geometría). Ficha de 2015; no se conoce acto posterior del sistema 6H, pero la vigencia actual no está confirmada. Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 03:35:00
+      horario_fin: '23:30:00'
+      headway_min: 4
+    sabado:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 6
+    domingo:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 8

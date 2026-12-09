@@ -23,7 +23,29 @@ repository's visually verified register
 | ArcGIS | Ficha | Weekday / Sat | Sun+hol | Interval day/Sat/Sun | Match |
 |---|---|---|---|---|---|
 | 112 Las Palmas (90195) | 112 | 05:30–21:00 | 09:00–19:30 | 10 / 10 / 19 | confirmed |
-| 90, 91 (sistema 6F) and 93, 94, 95 (sistema 6H): 11 routes | – | – | – | – | spatial-only. The only frequency source is Moovit (see `data/resolutions/2026_6f_6h_…`), which this project does not use. |
+
+
+## Sistemas 6F and 6H (update December 2026)
+
+Copatra also runs routes in **Sistema 6F** (convenio SITRANSCO with Cootranspinal
+and Cootransmallat) and **Sistema 6H** (convenio Transporte Centro Oriental with
+Cootransi and Cootransvi). **Gaceta Oficial 4323** (25 September 2015) holds
+their fichas: Res. 896 + 1001/2015 (6F) and Res. 1003 + 1006/2015 (6H). Same
+model as above: DÍA interval, HMD not modelled, Festivo = Sunday; historical
+2015 values whose current validity is not confirmed.
+
+| ArcGIS | Ficha | Weekday | Saturday | Sunday/holiday | DÍA interval wk/Sat/Sun (min) | Match |
+|---|---|---|---|---|---|---|
+| 90 (90242) | 90 Pinal Ladera | 03:45–22:00 | 04:00–21:30 | 05:00–21:00 | 8 / 12 / 21 | probable |
+| 91 (90244) | 91 Llanadas | 03:35–22:00 | 03:55–20:00 | 04:10–21:30 | 14 / 13 / 25 | confirmed |
+| 93 (90266) | 093 Caicedo La Toma | 03:45–22:00 | 04:00–22:00 | 05:00–21:00 | 30 / 30 / 64 | confirmed |
+| 95 (90272) | 095 Villatina - Perlas | 03:58–21:50 | 04:30–21:50 | 05:00–21:00 | 8 / 10 / 19 | provisional |
+
+Spatial-only: **91 Alcázares de Sucre (90243)**, no matching ficha (17 km in
+ArcGIS against 6.8–12.2 km for the 91 fichas); **94 Santa Lucía**, kept unchanged
+in 2015 and to be eliminated once the Ayacucho tram and its cables operate
+(Res. 1003/2015); and the other 93/95 destination variants (Minorista,
+95 Perlas), because a ficha is applied to one variant only.
 
 ## Validation
 
