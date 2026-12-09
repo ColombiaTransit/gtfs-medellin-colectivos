@@ -60,6 +60,9 @@ jobs:
       - name: Build GTFS feed
         run: python scripts/build_gtfs_trsc.py
 
+      - name: Add legal routes without ArcGIS record (operator Google My Maps)
+        run: python scripts/add_trsc_kml_routes.py gtfs-trsc.zip
+
       - name: Add Colombian holidays (calendar_dates.txt)
         run: python scripts/gtfs_holidays.py gtfs-trsc.zip
 

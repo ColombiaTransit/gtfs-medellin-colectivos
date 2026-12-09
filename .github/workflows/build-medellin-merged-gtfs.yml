@@ -9,7 +9,8 @@ name: Build merged Medellín colectivos GTFS
 #   - every data/*_route_mapping.yml with an `operator:` block
 #     (scripts/build_gtfs_arcgis.py)
 #   - older builders that run from committed data: Cootransmallat,
-#     Transacoop, Tax Maya, TRSC
+#     Transacoop, Tax Maya, TRSC (+ its legal routes without ArcGIS record,
+#     from the operator's Google My Maps: scripts/add_trsc_kml_routes.py)
 #   - the El Poblado routes (130 series) of Autobuses El Poblado Laureles,
 #     scraped from the operator website and added spatial-only to its feed
 #   - MDO/SAO6 Metro feeders (scripts/build_gtfs.py) when data/operators.yml
@@ -73,6 +74,7 @@ jobs:
           for k in cootransmallat transacoop taxmaya trsc; do
             echo "::group::$k"
             python scripts/build_gtfs_$k.py
+            if [ "$k" = trsc ]; then python scripts/add_trsc_kml_routes.py gtfs-trsc.zip; fi
             python scripts/gtfs_holidays.py gtfs-$k.zip
             echo "::endgroup::"
           done
