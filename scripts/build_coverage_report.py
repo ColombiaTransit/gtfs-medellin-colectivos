@@ -38,7 +38,7 @@ OLD_FEEDS = {
     "taxmaya": ("Tax Maya", "official_2015", "data/taxmaya_route_mapping.yml"),
     "transacoop": ("Transacoop", "operator_or_public", "data/transacoop_route_mapping.yml"),
     "trsc": ("Rápido San Cristóbal", "operator_or_public", None),
-    "cootransmallat": ("Cootransmallat", "assumed", None),
+    "cootransmallat": ("Cootransmallat", "official_2015", "data/cootransmallat_route_mapping.yml"),
 }
 TRSC_CFG = {r["id_ruta"]: r for r in
             yaml.safe_load(Path("data/trsc_route_mapping.yml").read_text(encoding="utf-8"))["routes"]}
@@ -128,6 +128,9 @@ def main():
             print(f"  note: {z} not found - {emp} rows left as not_built")
             continue
         ids, with_trips = zip_route_trips(z)
+        if key == "cootransmallat":   # 2 routes of trip patterns; unscheduled patterns are spatial-only
+            cfg = yaml.safe_load(Path(_yml).read_text(encoding="utf-8"))
+            ids.update(str(tp["id_ruta"]) for r in cfg["routes"] for tp in r["trip_patterns"])
         for rid, r in routes.items():
             if r["operator"] != emp:
                 continue
@@ -144,6 +147,8 @@ def main():
                     else:
                         note = f"schedule photo {c.get('schedule_photo')}"
                 conf = "provisional" if key == "transacoop" else ""
+                if key == "cootransmallat":
+                    conf, note = "confirmed", "Gaceta 4323 Res 896/2015 ficha"
                 if key == "trsc" and rid in TRSC_CFG:
                     conf = TRSC_CFG[rid].get("legal_2025_match", "") if k == "official_2025_2026" \
                         else TRSC_CFG[rid].get("schedule_confidence", "")

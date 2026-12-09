@@ -74,14 +74,14 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90275,103,Sierra Minorista,Cootransi,6H,cootransi,no,spatial_only,,
 90276,103,Mirlas,Cootransi,6H,cootransi,no,spatial_only,,
 90277,103,Mirlas Minorista,Cootransi,6H,cootransi,no,spatial_only,,
-90247,105,Golondrinas,Cootransmallat,6F,cootransmallat,yes,assumed,,
-90249,105,Golondrinas - Minorista,Cootransmallat,6F,cootransmallat,yes,assumed,,
-90250,105,Golondrinas horario especial,Cootransmallat,6F,cootransmallat,yes,assumed,,
-90251,105,Golondrinas horario nocturno,Cootransmallat,6F,cootransmallat,yes,assumed,,
-90252,105,El Faro,Cootransmallat,6F,cootransmallat,yes,assumed,,
-90254,106,Tres Esquinas,Cootransmallat,6F,cootransmallat,yes,assumed,,
-90255,106,Tres Esquinas - Minorista,Cootransmallat,6F,cootransmallat,yes,assumed,,
-90256,106,Tres Esquinas - Minorista horario especial,Cootransmallat,6F,,no,not_built,,
+90247,105,Golondrinas,Cootransmallat,6F,cootransmallat,yes,official_2015,confirmed,Gaceta 4323 Res 896/2015 ficha
+90249,105,Golondrinas - Minorista,Cootransmallat,6F,cootransmallat,yes,official_2015,confirmed,Gaceta 4323 Res 896/2015 ficha
+90250,105,Golondrinas horario especial,Cootransmallat,6F,cootransmallat,no,spatial_only,,
+90251,105,Golondrinas horario nocturno,Cootransmallat,6F,cootransmallat,no,spatial_only,,
+90252,105,El Faro,Cootransmallat,6F,cootransmallat,yes,official_2015,confirmed,Gaceta 4323 Res 896/2015 ficha
+90254,106,Tres Esquinas,Cootransmallat,6F,cootransmallat,yes,official_2015,confirmed,Gaceta 4323 Res 896/2015 ficha
+90255,106,Tres Esquinas - Minorista,Cootransmallat,6F,cootransmallat,yes,official_2015,confirmed,Gaceta 4323 Res 896/2015 ficha
+90256,106,Tres Esquinas - Minorista horario especial,Cootransmallat,6F,cootransmallat,no,spatial_only,,
 90240,087 Horario Esp,Pinar Torres horario esp,Cootranspinal,6F,cootranspinal,no,spatial_only,,
 90239,87,Pinar Torres,Cootranspinal,6F,cootranspinal,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal)"
 90241,88,Pinar Torres,Cootranspinal,6F,cootranspinal,yes,official_2015,confirmed,"Gaceta 4323 (25 sep 2015) Res. 896/2015 y Res. 898/2015 (sistema 6F, Cootranspinal)"

@@ -26,7 +26,7 @@ it rather than duplicates.
 | [Circular 303](circular303.md) | Regular GTFS | 1 route (joint Santra, Cootrabel, Coonatra, Sotrames), Res. 202550051386/2025 maximum intervals |
 | [Coonatra Circulares 300/301](coonatra_circulares.md) | Regular GTFS | 2 routes, 2015 fichas (Gaceta 4317, Res. 539/2015) |
 | [Santra](santra.md) | Regular GTFS | 2 routes (315/316), 2015 fichas (Gaceta 4317, Res. 666/2015) |
-| [Cootransmallat](cootransmallat.md) | Regular GTFS | 2 routes / 7 trip patterns; real hours, **assumed 15-min headway** |
+| [Cootransmallat](cootransmallat.md) | Regular GTFS | 2 routes / 8 trip patterns, 5 frequency-based from 2015 6F fichas (Gaceta 4323, Res. 896/2015), 3 spatial-only |
 | [Coopcerquin](coopcerquin.md) | Regular GTFS | 2 routes, 1 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
 | [Cootranscataluña](cootranscataluna.md) | Regular GTFS | 3 routes, 2 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
 | [Copatra](copatra.md) | Regular GTFS | 12 routes, 5 frequency-based (112 from 6A; 90, 91, 93, 95 from 2015 6F/6H fichas, Gaceta 4323), 7 spatial-only |
@@ -94,12 +94,12 @@ source kind and the match confidence. Status in December 2026:
 | Source kind | Routes |
 |---|---|
 | Official act 2025/2026 | 64 |
-| Official 2015 ficha | 43 |
+| Official 2015 ficha | 48 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 1 |
 | Operator / public source (website, photos, PDF, press release) | 19 |
-| Assumed frequency | 8 |
-| Stops and shapes only | 102 |
+| Assumed frequency | 1 |
+| Stops and shapes only | 105 |
 | Eliminated by a later act (excluded) | 4 |
-| Not built | 4 |
+| Not built | 3 |
 
