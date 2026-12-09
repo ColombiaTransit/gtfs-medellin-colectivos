@@ -1,0 +1,66 @@
+# Coonatra - Circulares 300 / 301
+# Build: python scripts/build_gtfs_arcgis.py data/coonatra_circulares_route_mapping.yml
+#
+# Source: Gaceta Oficial 4317 (19 Aug 2015), Res. 539/2015 (Coonatra, system 300-301-310-311) - fichas técnicas with
+# hours, trips per day and dispatch interval (DÍA used; HMD peak not
+# modelled, same convention as the other 2015-ficha feeds). Festivo = Sunday.
+#
+# These 2015 fichas were superseded by the 2017 restructuring (Res. 172/2017; Res. 202150181337/2021 only added Metro pass-through integration at Santa Lucía, Floresta, Estadio and Suramericana), whose
+# text has not been found in the Gaceta portal. The 2025 act in Gaceta 5667
+# (Laureles one-way changes) lists the 2017 weekday dispatch counts in its
+# diagnostic table; they are quoted in route_desc as a cross-check. Not used
+# to derive frequencies.
+#
+# ArcGIS files these under empresa Coonatra. The Coonatra feed is not
+# buildable from committed data, so 300/301 get their own feed;
+# only_listed_routes keeps the other Coonatra routes out. The DIR-80 variants
+# (90367, 90369) are not in the 2015 act and stay out.
+
+operator:
+  empresa: Coonatra
+  only_listed_routes: true
+  agency_id: coonatra_circ
+  agency_name: Coonatra - Circulares 300/301
+  agency_url: https://www.coonatra.com/
+  output: gtfs-coonatra-circulares
+routes:
+- id_ruta: '90005'
+  codigo: '300'
+  legal_route_code: '300'
+  match_confidence: confirmed
+  source_ref: Gaceta 4317 (19 ago 2015) Res. 539/2015
+  route_desc: 'Gaceta 4317 (19 ago 2015), Res. 539/2015, ficha técnica ruta 300 Circular 300 (27,7 km): horario y intervalo de despacho DÍA. Fichas 2015 sustituidas por la reestructuración de 2017 (texto no encontrado); la
+    Res. 172/2017 fija 236 despachos en día laboral (tabla de la Gaceta 5667), menos que los 323 de 2015: la frecuencia real puede ser menor. Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 04:15:00
+      horario_fin: '23:35:00'
+      headway_min: 3
+    sabado:
+      horario_inicio: 04:15:00
+      horario_fin: '23:35:00'
+      headway_min: 3
+    domingo:
+      horario_inicio: 04:15:00
+      horario_fin: '23:35:00'
+      headway_min: 6
+- id_ruta: '90006'
+  codigo: '301'
+  legal_route_code: '301'
+  match_confidence: confirmed
+  source_ref: Gaceta 4317 (19 ago 2015) Res. 539/2015
+  route_desc: 'Gaceta 4317 (19 ago 2015), Res. 539/2015, ficha técnica ruta 301 Circular 301 (27,1 km): horario y intervalo de despacho DÍA. Fichas 2015 sustituidas por la reestructuración de 2017 (texto no encontrado); la
+    Res. 172/2017 fija 354 despachos en día laboral (tabla de la Gaceta 5667); recorrido modificado en sept. 2025 (cambio de sentido vial en Laureles), geometría ArcGIS anterior. Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 04:15:00
+      horario_fin: '23:25:00'
+      headway_min: 3
+    sabado:
+      horario_inicio: 04:15:00
+      horario_fin: '23:25:00'
+      headway_min: 3
+    domingo:
+      horario_inicio: 04:15:00
+      horario_fin: '23:25:00'
+      headway_min: 6

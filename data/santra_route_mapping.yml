@@ -1,0 +1,63 @@
+# Santra - Circulares 315 / 316
+# Build: python scripts/build_gtfs_arcgis.py data/santra_route_mapping.yml
+#
+# Source: Gaceta Oficial 4317 (19 Aug 2015), Res. 666/2015 (Santra, system 315-316) - fichas técnicas with
+# hours, trips per day and dispatch interval (DÍA used; HMD peak not
+# modelled, same convention as the other 2015-ficha feeds). Festivo = Sunday.
+#
+# These 2015 fichas were superseded by the 2017 restructuring (Res. 188/2017; a 2019 route change was repealed in 2020 (Res. 202050035489)), whose
+# text has not been found in the Gaceta portal. The 2025 act in Gaceta 5667
+# (Laureles one-way changes) lists the 2017 weekday dispatch counts in its
+# diagnostic table; they are quoted in route_desc as a cross-check. Not used
+# to derive frequencies.
+#
+# Santra also co-operates 303 (see circular303_route_mapping.yml, filed
+# under Coonatra in ArcGIS).
+
+operator:
+  empresa: Santra
+  agency_id: santra
+  agency_name: Sociedad Antioqueña de Transportes - Santra
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-santra
+routes:
+- id_ruta: '90015'
+  codigo: '315'
+  legal_route_code: '315'
+  match_confidence: confirmed
+  source_ref: Gaceta 4317 (19 ago 2015) Res. 666/2015
+  route_desc: 'Gaceta 4317 (19 ago 2015), Res. 666/2015, ficha técnica ruta 315 Circular 315 (15,8 km): horario y intervalo de despacho DÍA. Fichas 2015 sustituidas por la reestructuración de 2017 (texto no encontrado); la
+    Res. 188/2017 fija 283 despachos en día laboral (tabla de la Gaceta 5667); recorrido modificado en sept. 2025 (Laureles), geometría ArcGIS anterior. Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 3
+    sabado:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 3
+    domingo:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 6
+- id_ruta: '90016'
+  codigo: '316'
+  legal_route_code: '316'
+  match_confidence: confirmed
+  source_ref: Gaceta 4317 (19 ago 2015) Res. 666/2015
+  route_desc: 'Gaceta 4317 (19 ago 2015), Res. 666/2015, ficha técnica ruta 316 Circular 316 (16,5 km): horario y intervalo de despacho DÍA. Fichas 2015 sustituidas por la reestructuración de 2017 (texto no encontrado); la
+    Res. 188/2017 fija 271 despachos en día laboral (tabla de la Gaceta 5667). Punta (HMD) no modelada.'
+  schedule:
+    dia_normal:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 3
+    sabado:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 3
+    domingo:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 6
