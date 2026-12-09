@@ -63,11 +63,54 @@ therefore the only source:
   a route line, usually a full loop, and named stops with coordinates.
 - `scripts/add_elpoblado_site_routes.py` adds every route whose code is not
   already built from ArcGIS to `gtfs-pobladolaureles.zip`.
-- These routes are **spatial-only**: route, stops and shape, no trips. The site
-  says "Consulta horarios con la empresa" and gives no frequencies.
-- Route ids are `pobladolaureles_web_<code>`, and `route_desc` names the source.
+- Where an official **2015 ficha** matches the route, it gets frequency-based
+  trips (see below); the other routes are spatial-only.
+- Route ids are `pobladolaureles_web_<code>`, and `route_desc` names the sources.
 - These routes are not counted in `data/coverage/route_coverage.csv`, which
   lists ArcGIS routes only.
+
+### Frequencies: 2015 fichas (Res. 2601/2015)
+
+**Resolución 2601 de 2015** (30 November 2015, Gaceta 4344) set the operating
+conditions of Sistema 5A (convenio "Cuenca 5"). Its fichas are images in ASTREA
+([R_SMMED_2601_2015](https://www.medellin.gov.co/normograma/docs/astrea/docs/R_SMMED_2601_2015.htm));
+they were read by hand into `data/elpoblado_2015_fichas.yml`.
+
+- Every ficha gives 05:00–22:00. The DÍA dispatch interval is used per day type
+  (Festivo = Sunday); the peak (HMD) is not modelled.
+- Stop times follow the site's stop order along the route line at 18 km/h.
+- **Historical values.** Res. 220/2017 restructured the 130 series (not found
+  online), and Res. 202150129293/2021 moved the metropolitan 5A routes to the
+  AMVA, whose current act has not been found. The `route_desc` says so.
+
+| Site route | 2015 ficha | km (ficha) | DÍA services wk/Sat/Sun | Interval wk/Sat/Sun (min) | Match |
+|---|---|---|---|---|---|
+| 130 | 130 El Poblado | 17.95 | 68/68/34 | 16/16/30 | confirmed |
+| 130i | 130i Industriales – Poblado – Aguacatala | 12.83 | 132/132/66 | 8/8/15 | confirmed |
+| 132i | 132i La Visitación – Oviedo – U. EAFIT | 9.17 | 79/79/40 | 14/14/26 | provisional |
+| 132ia | 132iA (alterna of 132i) | 11.08 | 79/79/40 | 14/14/26 | provisional |
+| 133 | 133 Avenida El Poblado | 20.1 | 68/68/34 | 16/16/30 | confirmed |
+| 133D | 133D San Lucas Directa | 20.55 | 64/64/32 | 17/17/32 | probable |
+| 133i | 133i San Lucas | 12.8 | 132/132/66 | 8/8/15 | probable |
+| 133iia | 133iiA San Lucas Alterna | 11.85 | 94/94/47 | 12/11/22 | provisional |
+| 134i | 134i La Y | 13.14 | 68/68/34 | 16/16/30 | confirmed |
+| 134ia | 134iA Alterna | 16.41 | 64/64/32 | 17/17/32 | probable |
+| 135 | 135 Poblado Campestre | 19.45 | 104/104/52 | 11/10/20 | confirmed |
+| 135i | 135i Los Yarumos | 18.2 | 132/132/66 | 8/8/15 | provisional |
+| 135ii | 135ii Patio Bonito | 8.13 | 132/132/66 | 8/8/15 | probable |
+| 136 | 136 Las Palmas | 21.89 | 140/140/70 | 8/8/15 | confirmed |
+| 136A | 136A Sierra Morena | 13.06 | 132/132/66 | 8/8/15 | probable |
+| 136i | 136i Castropol | 12.77 | 132/132/66 | 8/8/15 | probable |
+| 136ii | 136ii Las Palmas | 10.6 | 132/132/66 | 8/8/15 | probable |
+
+Match: confirmed = code, name and length agree; probable = code agrees, name or
+length differs; provisional = code agrees, name and length both differ (the
+route was probably redesigned after 2015).
+
+Not applied: **134** and **134C** (the site's two open halves of the Chacona
+circuit; which of fichas 134CH La Chacona / 134Y La Y they are is unclear) and
+**136ia** (no 2015 ficha) stay spatial-only. The fichas 130A, 132, 132A, 132ii
+and 133ii have no route on the site.
 
 Routes on the site (9 December 2026), 20 in all:
 
@@ -96,9 +139,10 @@ Routes on the site (9 December 2026), 20 in all:
 
 Open points:
 
-- **Frequencies.** Res. 220/2017 restructured the 130 series together with
-  287; that act has not been read. Res. 202650051889/2026 covers 287 and the
-  190s; whether it also covers the 130 series still needs to be checked.
+- **Current frequencies.** Res. 202650051889/2026 does not cover the 130
+  series: it calls them metropolitan routes under the AMVA. The AMVA act
+  (after Resolución Metropolitana 3819/2019, cuenca 5) has not been found; the
+  AMVA normograma (alphasig.metropol.gov.co) was unreachable on 9 Dec 2026.
 - **Laureles hours.** For 190–192 the site gives Mon–Sat 05:00–21:00 and
   Sun/holiday 05:30–20:00. The 2026 act used above gives 05:00–21:30/22:00;
   the act is kept.

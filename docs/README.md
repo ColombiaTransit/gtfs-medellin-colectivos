@@ -21,7 +21,7 @@ it rather than duplicates.
 | [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, Res. 202650052363/2026 (system 6B) maximum intervals (2 provisional) |
 | [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
 | [Transconor](transconor.md) | Regular GTFS | 1 route, Res. 202650052363/2026 (system 6B) maximum intervals |
-| [Autobuses El Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 ArcGIS routes, all with official maximum intervals (Res. 202650051889/2026; 302 Res. 202550051387/2025), plus 20 El Poblado routes (130 series) from the operator website, spatial-only |
+| [Autobuses El Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 ArcGIS routes, all with official maximum intervals (Res. 202650051889/2026; 302 Res. 202550051387/2025), plus 20 El Poblado routes (130 series) from the operator website, 17 with 2015-ficha frequencies (Res. 2601/2015) |
 | [Circular 303](circular303.md) | Regular GTFS | 1 route (joint Santra, Cootrabel, Coonatra, Sotrames), Res. 202550051386/2025 maximum intervals |
 | [Coonatra Circulares 300/301](coonatra_circulares.md) | Regular GTFS | 2 routes, 2015 fichas (Gaceta 4317, Res. 539/2015) |
 | [Santra](santra.md) | Regular GTFS | 2 routes (315/316), 2015 fichas (Gaceta 4317, Res. 666/2015) |
