@@ -9,7 +9,7 @@ it rather than duplicates.
 | Operator | Feed type | Status |
 |---|---|---|
 | [MDO](mdo.md) | Regular GTFS | 15/15 routes with real schedule data |
-| [SAO6](sao6.md) | Regular GTFS | Real geometry; **no real schedule data found anywhere** |
+| [SAO6](sao6.md) | Regular GTFS | 31 routes; AMVA Res. MO-249/2017 feeder maximum intervals, service span assumed (Metro hours) |
 | [Sotrames](sotrames.md) | GTFS-Flex | 34 routes, real zone-level schedule |
 | [Autobuses El Poblado](elpoblado.md) | GTFS-Flex | 11 routes, 4 with real hours |
 | [Coonatra](coonatra.md) | Regular GTFS | 17 routes, mix of literal-time/frequency-based/spatial-only |

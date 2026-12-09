@@ -73,7 +73,7 @@ DAY_TYPE_SERVICE_IDS = {
 # rows for stops/shapes/trips/stop_times/frequencies.
 FIELDNAMES = {
     "agency.txt": ["agency_id", "agency_name", "agency_url", "agency_timezone", "agency_lang"],
-    "routes.txt": ["route_id", "agency_id", "route_short_name", "route_long_name", "route_type"],
+    "routes.txt": ["route_id", "agency_id", "route_short_name", "route_long_name", "route_desc", "route_type"],
     "stops.txt": ["stop_id", "stop_name", "stop_lat", "stop_lon"],
     "shapes.txt": ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence"],
     "trips.txt": ["route_id", "service_id", "trip_id", "shape_id", "direction_id"],
@@ -399,6 +399,7 @@ def main():
             "route_long_name": cfg.get(
                 "route_long_name", primary_props.get(ROUTE_NAME_FIELD, "")
             ),
+            "route_desc": cfg.get("route_desc", ""),
             "route_type": 3,  # bus
         })
 
@@ -475,7 +476,15 @@ def main():
                     used_stop_ids.add(stop["stop_id"])
 
                 windows = sched.get("peak_windows") or []
-                if not windows:
+                if sched.get("windows"):
+                    # Explicit [start, end, headway_min] windows (e.g. the
+                    # AMVA Res 249/2017 period maxima) - used as given.
+                    for start, end, headway_min in sched["windows"]:
+                        freq_rows.append({
+                            "trip_id": trip_id, "start_time": start, "end_time": end,
+                            "headway_secs": int(headway_min * 60), "exact_times": 0,
+                        })
+                elif not windows:
                     freq_rows.append({
                         "trip_id": trip_id,
                         "start_time": sched["first_departure"],

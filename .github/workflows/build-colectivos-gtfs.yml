@@ -45,7 +45,11 @@ jobs:
 
       - name: Build GTFS from geometry + operators.yml
         if: steps.config_check.outputs.configured == 'true'
-        run: python scripts/build_gtfs.py
+        run: |
+          # The committed PROVISIONAL_DATA_WARNING.txt belongs to the TRSC
+          # build; remove it so only build_gtfs.py's own warning counts here.
+          rm -f PROVISIONAL_DATA_WARNING.txt
+          python scripts/build_gtfs.py
 
       - name: Add Colombian holidays (calendar_dates.txt)
         if: steps.config_check.outputs.configured == 'true'
