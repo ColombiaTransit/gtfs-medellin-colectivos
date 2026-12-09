@@ -22,7 +22,8 @@ it rather than duplicates.
 | [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, Res. 202650052363/2026 (system 6B) maximum intervals (2 provisional) |
 | [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
 | [Transconor](transconor.md) | Regular GTFS | 1 route, Res. 202650052363/2026 (system 6B) maximum intervals |
-| [Autobuses Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 routes, 7 with Res. 202650051889/2026 maximum intervals, 302 spatial-only |
+| [Autobuses Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 routes, all with official maximum intervals (Res. 202650051889/2026; 302 Res. 202550051387/2025) |
+| [Circular 303](circular303.md) | Regular GTFS | 1 route (joint Santra, Cootrabel, Coonatra, Sotrames), Res. 202550051386/2025 maximum intervals |
 | [Cootransmallat](cootransmallat.md) | Regular GTFS | 2 routes / 7 trip patterns; real hours, **assumed 15-min headway** |
 | [Coopcerquin](coopcerquin.md) | Regular GTFS | 2 routes, 1 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
 | [Cootranscataluña](cootranscataluna.md) | Regular GTFS | 3 routes, 2 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
@@ -86,13 +87,13 @@ source kind and the match confidence. Status in December 2026:
 
 | Source kind | Routes |
 |---|---|
-| Official act 2025/2026 | 62 |
+| Official act 2025/2026 | 64 |
 | Official 2015 ficha | 29 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 1 |
 | Operator / public source (website, photos, PDF, press release) | 19 |
 | Assumed frequency | 8 |
-| Stops and shapes only | 101 |
+| Stops and shapes only | 99 |
 | Eliminated by a later act (excluded) | 4 |
 | Not built | 21 |
 

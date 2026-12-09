@@ -1,0 +1,67 @@
+# Ruta Circular Derecha 303 - joint operation (convenio de colaboración
+# empresarial) of Santra (20-22 buses), Cootrabel (5-6), Coonatra (16-18)
+# and Sotrames (10-11).
+# Build: python scripts/build_gtfs_arcgis.py data/circular303_route_mapping.yml
+#
+# Source: Res. 202550051386 of 11 July 2025 (Gaceta Oficial 5627, 15 July
+# 2025), ex-officio restructuring; repeals Res. 201750008727 and
+# 201750021302/2017. Hours per day type and maximum intervals (PP/PVE/PVM).
+# Model: span start - 04:30 PVE, 04:30 - 20:30 PVM, 20:30 - end PVE (PVE as
+# defined in the act). Peak not modelled.
+#
+# ArcGIS files 303 under empresa "Coonatra" (id_ruta 90001). The Coonatra
+# feed itself is not buildable from committed data and does not include 303,
+# so this circular gets its own feed; only_listed_routes keeps the other
+# Coonatra routes out of it. The act re-routes 303 via Calle 43 (avoiding the
+# Av. 80 / San Juan roundabout); ArcGIS geometry (2025-08-14) may predate it.
+
+operator:
+  empresa: Coonatra
+  only_listed_routes: true
+  agency_id: circular303
+  agency_name: Ruta Circular 303 (Coonatra, Santra, Cootrabel, Sotrames)
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-circular303
+routes:
+- id_ruta: '90001'
+  codigo: '303'
+  legal_route_code: '303'
+  legal_route_name: 303 CIRCULAR HORARIO
+  match_confidence: confirmed
+  source_ref: Res. 202550051386/2025 (Gaceta 5627, 15 jul 2025)
+  route_desc: 'Res. 202550051386/2025 (Gaceta 5627, 15 jul 2025), ruta 303 Circular Horario (GTPC 89902, convenio Santra, Cootrabel, Coonatra y Sotrames): código idéntico; la resolución modifica el recorrido
+    (Calle 43 en vez de la glorieta Av. 80 con San Juan), la geometría ArcGIS es anterior. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 04:10-21:30 PP/PVE/PVM 2/10/3
+      windows:
+      - horario_inicio: 04:10:00
+        horario_fin: 04:30:00
+        headway_min: 10
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 3
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 10
+    sabado:
+      raw: 04:10-21:30 PP/PVE/PVM 2/12/4
+      windows:
+      - horario_inicio: 04:10:00
+        horario_fin: 04:30:00
+        headway_min: 12
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 4
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 12
+    domingo:
+      raw: 05:00-20:50 PP/PVE/PVM 3/16/5
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 5
+      - horario_inicio: '20:30:00'
+        horario_fin: '20:50:00'
+        headway_min: 16

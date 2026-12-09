@@ -108,8 +108,11 @@ def main():
         key = d["operator"]["output"].removeprefix("gtfs-")
         emp = d["operator"]["empresa"]
         sched = {str(r["id_ruta"]): r for r in d.get("routes") or [] if r.get("schedule")}
+        listed = {str(r["id_ruta"]) for r in d.get("routes") or []}
         for rid, r in routes.items():
             if r["operator"] != emp:
+                continue
+            if d["operator"].get("only_listed_routes") and rid not in listed:
                 continue
             if rid in sched:
                 s = sched[rid]

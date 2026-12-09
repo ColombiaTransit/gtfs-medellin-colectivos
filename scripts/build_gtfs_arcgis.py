@@ -135,6 +135,11 @@ def main():
     scheduled_routes = {str(r["id_ruta"]): r for r in (mapping.get("routes") or [])
                         if r.get("schedule")}
     rutas_by_id, arcgis_rutas, arcgis_parada = load_arcgis_data()
+    if op.get("only_listed_routes"):
+        # Joint-operation feeds (e.g. a circular run under a convenio) take
+        # only the listed id_ruta of the empresa, not all its ArcGIS routes.
+        listed = {str(r["id_ruta"]) for r in (mapping.get("routes") or [])}
+        rutas_by_id = {k: v for k, v in rutas_by_id.items() if str(k) in listed}
     print(f"Found {len(rutas_by_id)} real ArcGIS route(s) for {EMPRESA_NAME!r}; "
           f"{len(scheduled_routes)} have frequency data.")
 

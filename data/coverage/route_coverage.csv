@@ -7,7 +7,7 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90286,193i,Estadio-Bolivariana-Laureles,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,probable,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
 90287,193ii,Estadio-Laureles Santa Teresita,Autobuses Poblado Laureles,8A,pobladolaureles,yes,official_2025_2026,probable,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
 90172,287,Terminal de Transporte Norte,Autobuses Poblado Laureles,5A,pobladolaureles,yes,official_2025_2026,confirmed,"Res. 202650051889/2026 (Gaceta 5859, 3 jul 2026), sistemas 5A/8A"
-90003,302,Circular Antihorario 302,Autobuses Poblado Laureles,Circular Izquierda 302,pobladolaureles,no,spatial_only,,
+90003,302,Circular Antihorario 302,Autobuses Poblado Laureles,Circular Izquierda 302,pobladolaureles,yes,official_2025_2026,confirmed,"Res. 202550051387/2025 (Gaceta 5627, 15 jul 2025)"
 90217,37 - 39,Hueco,Autocol,6C,autocol,yes,official_2015_hours_assumed,probable,
 90218,37 - 39,Ferrocarril Minorista,Autocol,6C,autocol,yes,official_2015_hours_assumed,provisional,
 90219,37 - 39,Villanueva,Autocol,6C,autocol,no,spatial_only,,
@@ -43,7 +43,7 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90367,300 DIR-80,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
 90006,301,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
 90369,301 DIR-80,Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,no,spatial_only,,
-90001,303,Circular Horario 303,Coonatra,Circular Derecha 303,coonatra,no,spatial_only,,
+90001,303,Circular Horario 303,Coonatra,Circular Derecha 303,circular303,yes,official_2025_2026,confirmed,"Res. 202550051386/2025 (Gaceta 5627, 15 jul 2025)"
 90007,310,Directa Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,yes,operator_or_public,confirmed,Calasanz PDF departures + KML stops
 90363,310R,Rosales,Coonatra,Circular 310Rosales,coonatra,yes,operator_or_public,probable,Calasanz PDF departures
 90008,311,Directa Circular,Coonatra,"Circular Coonatra 300, 301, 310, 311",coonatra,yes,operator_or_public,confirmed,Calasanz PDF departures + KML stops
