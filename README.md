@@ -18,6 +18,24 @@ split across two source types that have to be joined:
 | Route geometry, stops | [Rutas Alimentadoras](https://datosabiertos-metrodemedellin.opendata.arcgis.com/datasets/890bb205825b44019510b8d8954a7e81_2) / [Paradas Alimentadoras](https://datosabiertos-metrodemedellin.opendata.arcgis.com/datasets/5ab395db7e30403bb85fe599d6af66bd_0) | ArcGIS hosted feature layers |
 | Operating hours, headways | Operator sites (Sotrames, SAO6, MDO) | Scattered HTML, no public API |
 
+The two Metro layers cover the official feeder routes (**alimentadoras**) of
+**cuencas C3 and C6**: 47 routes, 1836 stop records. A snapshot (2 Jul 2026
+layer version) is committed as `raw/rutas_alimentadoras.geojson` and
+`raw/paradas_alimentadoras.geojson`; `fetch_alimentadoras.py` refreshes it and
+keeps the snapshot if arcgis.com cannot be reached. Query URLs:
+`https://utility.arcgis.com/usrsvcs/servers/5ab395db7e30403bb85fe599d6af66bd/rest/services/Hosted/ServiciosOpenData_gdb/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson`
+(stops) and `.../890bb205825b44019510b8d8954a7e81/.../FeatureServer/2/query?...` (routes).
+
+**Stop linking.** The stop layer has one record per route, so the 1836 records
+are 1134 physical stops; `build_gtfs.py` gives records at the same position one
+stop_id. `scripts/link_alimentadoras_paraderos.py` links feeder stops to the
+colectivo stops of the city's ArcGIS layer (VC_Transporte/5) when they are close
+**and** name the same streets (≤40 m with 2 streets in common, or ≤10 m with 1,
+no conflicting street, one-to-one). 221 positions (376 records) get the
+paradero's `par_<id_paradero>` id, so the merged feed shows such a stop once.
+Every link, with distance and common streets, is in
+`data/alimentadoras_paradero_links.csv` for review.
+
 No one publishes exact departure times for these routes — only headways
 ("PICO 4 y 5 MINUTOS" / "VALLE 6 MINUTOS"). So the feed uses
 **`frequencies.txt`** (`exact_times=0`) instead of a fully enumerated
@@ -27,6 +45,7 @@ No one publishes exact departure times for these routes — only headways
 
 ```
 scripts/fetch_alimentadoras.py   ArcGIS item -> FeatureServer -> GeoJSON
+scripts/link_alimentadoras_paraderos.py  feeder stops -> ArcGIS paradero links (CSV)
                                   (routes + stops, fully automated)
 
 scripts/inspect_fields.py        Prints both layers' schema (for CI logs

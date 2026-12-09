@@ -256,16 +256,34 @@ def main():
     # is computed per-route further down, once each route's shape
     # geometry is known, by snapping stops onto that geometry (see
     # order_stops_along_line). --------------------------------------------
+    # One physical stop per position: the paradas layer has one record per
+    # route, so a stop shared by several feeder routes appears up to 7 times.
+    # Records at the same position (6 decimals) share one stop_id; positions
+    # linked to an ArcGIS colectivo paradero (data/alimentadoras_paradero_links.csv,
+    # scripts/link_alimentadoras_paraderos.py) get that paradero's id
+    # `par_<id_paradero>`, so the merged feed shows the stop once.
+    links = {}
+    links_path = Path("data/alimentadoras_paradero_links.csv")
+    if links_path.exists():
+        with links_path.open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                if row["id_paradero"]:
+                    links[row["feeder_position"]] = f"par_{row['id_paradero']}"
+    stop_id_by_pos = {}
+
     stops_by_route = {}
     all_stops_by_id = {}
     for feature in stops_gj["features"]:
         props = feature["properties"]
         route_key = str(props.get(STOP_ROUTE_FIELD))
-        # The live paradas layer has no 'globalid' (fields: ruta, parada,
-        # label, itinerario, objectid, linea), which made every stop_id
-        # "None" (1 stop in the whole feed). Fall back to objectid.
-        stop_id = str(props.get(STOP_ID_FIELD) or f"alim_{props.get('objectid')}")
         lon, lat = feature["geometry"]["coordinates"][:2]
+        pos = f"{lat:.6f},{lon:.6f}"
+        # The live paradas layer has no 'globalid' (fields: ruta, parada,
+        # label, itinerario, objectid, linea); fall back to objectid.
+        if pos not in stop_id_by_pos:
+            stop_id_by_pos[pos] = links.get(pos) or str(
+                props.get(STOP_ID_FIELD) or f"alim_{props.get('objectid')}")
+        stop_id = stop_id_by_pos[pos]
 
         stop_record = {
             "stop_id": stop_id,
@@ -274,7 +292,7 @@ def main():
             "stop_lon": lon,
         }
         stops_by_route.setdefault(route_key, []).append(stop_record)
-        all_stops_by_id[stop_id] = stop_record
+        all_stops_by_id.setdefault(stop_id, stop_record)
 
     # --- agency.txt ---------------------------------------------------------
     agency_rows = [
