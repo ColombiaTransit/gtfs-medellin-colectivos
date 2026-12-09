@@ -62,6 +62,12 @@ def along(stops):
         out.append(acc)
     return out
 
+
+# codes built from ArcGIS (data/pobladolaureles_route_mapping.yml)
+ARCGIS_CODES = {"190", "191", "192", "193", "193i", "193ii", "287", "302"}
+SUFFIX_WORDS = {"poblado", "laureles", "ruta", "tesoro", "la"}
+
+
 def norm_code(code):
     """'Ruta 135' -> 135, '136 A ruta' -> 136A, '134-C' -> 134C, '134i tesoro' -> 134i."""
     s = re.sub(r"^\s*ruta\s*", "", code or "", flags=re.I).strip()
