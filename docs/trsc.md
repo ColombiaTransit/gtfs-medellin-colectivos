@@ -2,7 +2,7 @@
 
 Builder: `scripts/build_gtfs_trsc.py` · Output: `gtfs-trsc.zip`
 
-**17 routes, 818 stops, 316 trips** (4 ArcGIS routes eliminated by Res 202550079865/2025 are excluded), zero validator errors, built entirely
+**17 routes, 818 stops, 386 trips** (10 routes with trips) (4 ArcGIS routes eliminated by Res 202550079865/2025 are excluded), zero validator errors, built entirely
 from Medellín's official ArcGIS transport layers plus transcribed schedule
 photos — no usable KML/My Maps source exists for this operator.
 
@@ -93,12 +93,16 @@ confidence and photo-vs-2025 QA:
 | 90088 255V1D El Llano-Centro | 255-5v | strong | photo `255_LLANO`, Mon-Sat only: 10 departures from 04:20 = legal 10 services from 04:20 |
 | 90093 255A Moravia | 255-7 or 255-8 | weak | photo `255_A_MORAVIA` unchanged (consistent with the 2025 maxima) |
 | 90082 255D | 255-9 | medium | photo `255_D_DIRECTO` unchanged, **flagged**: peak gaps 9-12 min exceed the legal 6, and its first 26 departures equal `255_ROBLEMAR` |
+| 90373 255i Estadio | 255-5i | medium | 04:15-20:00 every 30 (Sat 25, Sun 30); operator column V.E. VIADUCTO ESTADIO names the same connection |
+| 90085 255iD La Aurora | 255-2i | medium | 08:00-15:00 every 30 (Sat 25, Sun 30); operator column PARQUE METRO PAJARITO (07:56-14:28) fits this window |
+| 90084 255i Aurora-Cárcel | 255-1i | strong | photo `CARCEL_COLUMN`, Mon-Fri only: 29 departures 05:40-20:30 (the act has no daytime interval) |
 
 Frequencies are the legal *maximum* intervals (PVE before 04:30 and after
 20:30, PVM in between; peak not modelled), not observed headways.
 Legal veredal counts without times (255-6v, 255-7v, 255-8v, 255-2v-4v)
-get no trips. 255-1i has a legal PVM of 0, so no daytime interval: no
-trips.
+get no trips. 255-1i has a legal PVM of 0, so no daytime interval; it uses
+the operator's Cárcel column instead (see below). Where a route has both a
+legal schedule and a photo, only the legal schedule is built.
 
 ### Photo QA against the act
 
@@ -115,13 +119,32 @@ trips.
 255-2, 255-3 and 255-4 have photos but no ArcGIS record of their own, so
 they are not in the feed.
 
+### Combined spreadsheet read on 9 Dec 2026
+
+The five-column spreadsheet on `/horarios/` (WhatsApp image of 5 Apr 2024) was
+read directly from the original file:
+
+- **A.E. AURORA ESTADIO** (27 departures, 04:30–07:15 and 15:00–19:20) and
+  **V.E. VIADUCTO ESTADIO** (25 departures, 04:20–07:20 and 14:40–19:40): peak
+  hours only. They support 90372 (255-6i) and 90373 (255-5i). The 2025 act,
+  which is newer, gives the frequencies.
+- **CÁRCEL**: 29 windows of 8–15 min ("5:40 - 5:48" … "20:30 - 20:45"). The
+  start of each window is used as the departure time for 90084, Monday–Friday.
+- **PARQUE METRO PAJARITO**: 8 windows from 07:56 to 14:28. These fit legal
+  255-2i (08:00–15:00), which is why 90085 now gets 255-2i.
+- **REGINA**: continuous 8–15 min slots from 04:00 to 23:00. There is no ArcGIS
+  route for it, so it is not transcribed.
+- `COLORED_GRID_CARCEL` (the image captioned "Cárcel") is not a departure list:
+  6×18 times without am/pm, out of order within columns, with unexplained red
+  cells. It looks like a vehicle rotation and is not used.
+
 ## Trips are only built where a schedule was actually transcribed
 
 `trips.txt`/`stop_times.txt` exist only for routes whose assigned
 schedule photo has `"transcribed": true` in
 `data/trsc_schedule_photos.json`. Several routes have a photo assigned
-that was deliberately left untranscribed — `COLORED_GRID_CARCEL`,
-`AE_AURORA_ESTADIO`, `VEH_GRID` — complex multi-column images where
+that was deliberately left untranscribed — `COLORED_GRID_CARCEL` and
+`VEH_GRID` — complex multi-column images where
 reconstructing exact values from memory carried real error risk. Those
 routes, and any with no schedule photo at all, get real
 `stops.txt`/`shapes.txt` geometry but no trips — spatial data only, the
@@ -138,6 +161,10 @@ equally, a simplification not independently confirmed per direction.
   newer ArcGIS export.
 - Weak/medium links (90081, 90082, 90085, 90093, 90373, Palmitas) need
   map comparison against the planos anexos.
-- Untranscribed photos (`COLORED_GRID_CARCEL`, `AE_AURORA_ESTADIO`,
-  `VEH_GRID`, REGINA column) could be checked visually.
+- `VEH_GRID` is still untranscribed. The older transcriptions (255_ROBLEMAR,
+  HUECO_PAJARITO and others) were never checked against the original images.
+- The `/rutas/` page embeds 25 Google My Maps (KML via
+  `scripts/scrape_trsc.py`). They could supply geometry for the legal routes
+  that have no ArcGIS record (255-2 Roblemar, 255-3 Combinado, 255-4 Pajarito,
+  Regina, 255P via Ebéjico).
 - Status of the Palmitas routes after the 6-month pilot is unknown.

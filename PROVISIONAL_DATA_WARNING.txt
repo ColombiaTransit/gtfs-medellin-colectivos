@@ -8,8 +8,8 @@ every route. Provisional items in this build:
 - ROUTE IDENTITY provisional: 255D (San Cristóbal -Conexión vial, id_ruta=90082) - see data/trsc_route_mapping.yml
 - SCHEDULE provisional: 255D (San Cristóbal -Conexión vial, id_ruta=90082) uses 255_D_DIRECTO - see data/trsc_route_mapping.yml
 - LEGAL 2025 FREQUENCIES: 255 (San Cristóbal - Doña María, id_ruta=90083) runs at the maximum intervals of legal route 255-1 (match probable) - see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv
-- SCHEDULE NOT BUILT: 255i (Metrocable Aurora-Cárcel, id_ruta=90084) references COLORED_GRID_CARCEL, which was never transcribed (see data/trsc_schedule_photos.json) - stops/shape only, no trips
 - ROUTE IDENTITY provisional: 255iD (Metrocable La Aurora, id_ruta=90085) - see data/trsc_route_mapping.yml
+- LEGAL 2025 FREQUENCIES: 255iD (Metrocable La Aurora, id_ruta=90085) runs at the maximum intervals of legal route 255-2i (match medium) - see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv
 - LEGAL 2025 FREQUENCIES: 255V1 (Vereda El Llano - Parque San Cristóbal, id_ruta=90087) runs at the maximum intervals of legal route 255-1v (match strong) - see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv
 - ROUTE IDENTITY provisional: 255V3 (Derecha Vereda Boquerón - Parque San Cristóbal, id_ruta=90090) - see data/trsc_route_mapping.yml
 - EXCLUDED: 255V3 (Izquierda Vereda Boquerón - Parque San Cristóbal, id_ruta=90091) - service eliminated by Res 202550079865/2025
@@ -21,4 +21,4 @@ every route. Provisional items in this build:
 - EXCLUDED: 255i (El Llano, id_ruta=90351) - service eliminated by Res 202550079865/2025
 - EXCLUDED: 255 V3 HOR ESP (Boqueron Centro Horario Especial, id_ruta=90353) - service eliminated by Res 202550079865/2025
 - LEGAL 2025 FREQUENCIES: 255iD Estacion Estadio (Metrocable La Aurora Estacion Estadio, id_ruta=90372) runs at the maximum intervals of legal route 255-6i (match strong) - see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv
-- SCHEDULE NOT BUILT: 255i Estacion Estadio (Metrocable La Aurora Estacion Estadio, id_ruta=90373) references AE_AURORA_ESTADIO, which was never transcribed (see data/trsc_schedule_photos.json) - stops/shape only, no trips
+- LEGAL 2025 FREQUENCIES: 255i Estacion Estadio (Metrocable La Aurora Estacion Estadio, id_ruta=90373) runs at the maximum intervals of legal route 255-5i (match medium) - see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv

@@ -180,10 +180,10 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90091,255V3,Izquierda Vereda Boquerón - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,eliminated,,eliminated by Res 202550079865/2025
 90347,255V4,Las Playas,Rápido San Cristóbal,2A,trsc,no,eliminated,,eliminated by Res 202550079865/2025
 90349,255V5,La Cuchilla,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90084,255i,Metrocable Aurora-Cárcel,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90084,255i,Metrocable Aurora-Cárcel,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,confirmed,schedule photo CARCEL_COLUMN
 90351,255i,El Llano,Rápido San Cristóbal,2A,trsc,no,eliminated,,eliminated by Res 202550079865/2025
-90373,255i Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90085,255iD,Metrocable La Aurora,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90373,255i Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,medium,Res 202550079865 255-5i (max intervals)
+90085,255iD,Metrocable La Aurora,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,medium,Res 202550079865 255-2i (max intervals)
 90372,255iD Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,strong,Res 202550079865 255-6i (max intervals)
 90015,315,Circular 315,Santra,Circular 315 Y 316,santra,yes,official_2015,confirmed,Gaceta 4317 (19 ago 2015) Res. 666/2015
 90016,316,Circular 316,Santra,Circular 315 Y 316,santra,yes,official_2015,confirmed,Gaceta 4317 (19 ago 2015) Res. 666/2015

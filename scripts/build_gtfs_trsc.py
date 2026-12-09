@@ -237,6 +237,8 @@ def main():
                         f"(match {route_cfg.get('legal_2025_match', '?')}, ArcGIS geometry predates the act)")
         if legal_schedule:
             desc.append("Frequencies = legal maximum dispatch intervals, not observed headways")
+        elif route_cfg.get("schedule_photo") and route_cfg.get("photo_desc"):
+            desc.append(route_cfg["photo_desc"])
 
         if route_cfg.get("identity_confidence") == "provisional":
             provisional_notes.append(f"ROUTE IDENTITY provisional: {codigo} ({nombre}, "
@@ -352,7 +354,7 @@ def main():
             photo_services = ([sid for key, sid in DAY_SERVICE_MAP
                                if key in route_cfg.get("photo_service_days", [])]
                               or ["Diario"])
-            if times:
+            if times and not legal_schedule:  # the 2025 act wins over an older photo
                 any_trips_for_route = True
                 for (trip_idx, dep_time), service_id in (
                         (x, sid) for sid in photo_services for x in enumerate(times)):

@@ -13,7 +13,7 @@ it rather than duplicates.
 | [SAO6](sao6.md) | Regular GTFS | 32 routes; AMVA Res. MO-249/2017 feeder maximum intervals, service span assumed (Metro hours) |
 | [Sotrames](sotrames.md) | GTFS-Flex | 34 routes, real zone-level schedule |
 | [Coonatra](coonatra.md) | Regular GTFS | 17 routes, mix of literal-time/frequency-based/spatial-only |
-| [TRSC](trsc.md) | Regular GTFS | 17 routes, 316 trips (4 eliminated routes excluded) |
+| [TRSC](trsc.md) | Regular GTFS | 17 routes, 10 with trips (386 trips), 4 eliminated routes excluded |
 | [Tax Maya](taxmaya.md) | Regular GTFS | 11 routes, all frequency-based (195ii corrected to 14/14/26 min, Dec 2026) |
 | [Metrosán](metrosan.md) | Regular GTFS | 11 routes, all frequency-based: 8 from 2025 act, 229i from 2026 act, 2 from Gaceta 4325 |
 | [Transacoop](transacoop.md) | Regular GTFS | 9 routes, 8 frequency-based (provisional number-order match), 1 spatial-only |
@@ -93,13 +93,13 @@ source kind and the match confidence. Status in December 2026:
 
 | Source kind | Routes |
 |---|---|
-| Official act 2025/2026 | 66 |
+| Official act 2025/2026 | 68 |
 | Official 2015 ficha | 53 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 4 |
-| Operator / public source (website, photos, PDF, press release) | 19 |
+| Operator / public source (website, photos, PDF, press release) | 20 |
 | Assumed frequency | 1 |
-| Stops and shapes only | 91 |
+| Stops and shapes only | 88 |
 | Eliminated by a later act (excluded) | 8 |
 | Not built | 3 |
 
