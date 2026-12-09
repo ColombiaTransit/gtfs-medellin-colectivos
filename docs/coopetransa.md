@@ -3,51 +3,43 @@
 Builder: `scripts/build_gtfs_arcgis.py data/coopetransa_route_mapping.yml` · Output: `gtfs-coopetransa.zip`
 
 **3 routes** in ArcGIS: **2 with frequency-based trips** (069 and 57) and 1 spatial-only.
-The feed has 194 stops and 6 trips.
+The agency is named **Coopeurbanos (Coopetransa Urbanos S.A.S., antes Coopetransa)**
+because the 2026 act transfers the permit; the ArcGIS operator name is still
+"Coopetransa".
 
 ## Source
 
-**Resolución 202350107467 de 2023** (28 December 2023, amending 201750008183)
-governs Sistema 6E, which is run by the convenio TRESCOOP 6E (Coopetransa,
-Cootransmon and Cootranscol). The original municipal act has not been retrieved.
-Its ficha for route 069 is reproduced in Coopetransa's own
-[2023 management report](https://coopetransa.com/wp-content/uploads/2024/05/3-Informe-de-gestion-ano-2023.pdf)
-(p. 23), and the repository register transcribes it in
-`data/resolutions/coopetransa_069_2023_operator_report_legal_fiche.csv`.
+**Gaceta Oficial 5871** (22 July 2026), **Res. 202650052364** of 23 June 2026.
+Coopetransa ceded its four urban routes to **Coopetransa Urbanos S.A.S. –
+Coopeurbanos**, and this act grants Coopeurbanos the permit. Coopetransa vehicles
+may run the routes for up to six months during the transition. The act restates,
+unchanged, the conditions of Res. 201750008183/2017 as amended by
+**Res. 202350107467/2023** (Sistema 6E, convenio TRESCOOP 6E: Coopetransa,
+Cootransmon, Cootranscol).
 
-| Day type | Service span | DÍA (services/day) | HMD (services/peak hour) | Interval used |
-|---|---|---|---|---|
-| Weekday and Saturday | 03:00–23:00 | 228 | 24 | **6 min** |
-| Sunday and holiday | 03:00–23:00 | 137 | 15 | **9 min** |
-
-## How the interval is derived
-
-The ficha gives **counts**, not minutes. The interval is therefore **derived**
-as the service span divided by the daily count, rounded up: 1,200 min / 228 = 5.3,
-so 6 min, and 1,200 / 137 = 8.8, so 9 min. Each day type gets one all-day window.
-The peak is not modelled because there are no clock times for it. `route_desc`
-says the interval is derived (`INTERVALO DERIVADO`).
-
-## 57 Bello Oriente (update December 2026)
-
-**Gaceta Oficial 4323** (25 September 2015), Res. 1013/2015 recodes route 057 as
-**C6E1 Bello Oriente** (21.5 km), and Res. 1014/2015 (Coopetransa's permits)
-holds its ficha. The DÍA interval is used, HMD not modelled, Festivo = Sunday.
-
-| ArcGIS | Ficha | Weekday | Saturday | Sunday/holiday | DÍA interval wk/Sat/Sun (min) | Match |
+| Route | Length (act) | Service span | DÍA services wk = Sat / Sun | HMD wk / Sun | Interval used wk / Sun | ArcGIS |
 |---|---|---|---|---|---|---|
-| 57 (90236) | C6E1 Bello Oriente | 03:00–23:00 | 03:00–23:00 | 03:00–23:00 | 5 / 5 / 9 | confirmed |
+| 056 La Esperanza | 17.97 km | 03:00–23:00 | 152 / 92 | 24 / 15 | **8 / 14 min** | 90235 (Cootranscol) |
+| 057 Bello Oriente | 27.36 km | 03:00–23:00 | 181 / 109 | 19 / 12 | **7 / 12 min** | 90236 (Coopetransa) |
+| 060 Santo Domingo | 14.58 km | 03:00–23:00 | 162 / 98 | 17 / 11 | **8 / 13 min** | 90237 (Cootranscol) |
+| 069 El Jardín | 16.08 km | 03:00–23:00 | 228 / 137 | 24 / 15 | **6 / 9 min** | 90238 (Coopetransa) |
 
-These 2015 values are **probably out of date**: 6E was restructured again in 2017
-and 2023 (the act used for 069 above), and Coopetransa's routes were ceded to
-Coopeurbanos in 2026. The `route_desc` says so. The 2023 act's ficha for C6E1 has
-not been found.
+The act gives **counts**, not minutes. The interval is **derived** as the
+1,200-minute span divided by the daily count, rounded up, with one all-day window
+per day type. The peak is not modelled because the act gives no clock times for
+it. `route_desc` says the interval is derived (`INTERVALO DERIVADO`).
+
+ArcGIS lists 056 and 060 under **Cootranscol**, the TRESCOOP partner that runs
+them, so those two are in the Cootranscol feed. The 069 figures match the
+earlier transcription from Coopetransa's 2023 management report. These values
+replace the 2015 fichas from Gaceta 4323 (C6E1 for 57, C6E4 for 56), which were
+used briefly in December 2026.
 
 ## Spatial-only routes
 
-- **069 Ramal El Jardín–La Cima (90376):** the report gives only vehicle numbers
-  for this variant, with no timetable of its own. Applying the 069 count to it as
-  well would double the service.
+- **069 Ramal El Jardín–La Cima (90376):** the act (parágrafo 1) allows this
+  alternate route with 18–20 of the 069 vehicles, but gives it no count of its own.
+  Applying the 069 count to it as well would double the service.
 
 ## Validation
 
