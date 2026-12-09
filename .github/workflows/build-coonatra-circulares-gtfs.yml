@@ -2,7 +2,7 @@ name: Build coonatra-circulares GTFS
 
 # Builds the coonatra-circulares GTFS feed from the committed ArcGIS data in raw/medellin_raw/
 # and data/coonatra_circulares_route_mapping.yml. Validates with the MobilityData validator.
-# See docs/coonatra-circulares.md. Manual trigger only.
+# See docs/coonatra_circulares.md. Manual trigger only.
 
 on:
   workflow_dispatch:

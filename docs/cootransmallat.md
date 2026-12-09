@@ -16,8 +16,7 @@ Cootransmallat's permits. 6F is run by the convenio SITRANSCO (Cootranspinal,
 Cootransmallat, Copatra). The DÍA interval is used, the peak (HMD) interval is
 not modelled, and Festivo = Sunday. Classified as `official_2015`.
 
-- These are **historical 2015 official values**; current validity is not
-  confirmed, and the `route_desc` says so.
+- These are **historical 2015 official values** and **probably out of date**: Sistema 6F was amended later (Res. 201750005329/2017, 202150041167/2021, 202350086596/2023 and others, per the Secretaría's management report; texts not retrieved). The `route_desc` says so.
 - The fichas **conflict with the operator website** (04:00–23:30 every day,
   Minorista until 18:00 and Bolivia after that). The official ficha is used and
   the conflict is noted in `route_desc`.

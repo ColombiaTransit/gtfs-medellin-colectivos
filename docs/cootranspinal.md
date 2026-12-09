@@ -9,7 +9,7 @@ per day type and dispatch intervals. The feed uses the DÍA interval; the peak
 (HMD) interval is not modelled. Festivo = Sunday. Classified as
 `official_2015` in the coverage report.
 
-- These are **historical 2015 official values**. No later act of Sistema 6F has been consulted, so whether they are still in force is not confirmed; every `route_desc` says so.
+- These are **historical 2015 official values** and **probably out of date**. Sistema 6F was amended later: Res. 201750005329 (2017), 201850052586 (2018), 202150041167 (2021), 202350089536 and 202350086596 (2023), listed in the Secretaría de Movilidad's management report (`data/resolutions/operator_coverage.csv`). Their texts have not been retrieved. Every `route_desc` says so.
 - Geometry and stops come from Medellín ArcGIS `VC_Transporte`. ArcGIS splits a route into destination variants; a ficha is applied to **one** variant only, so the legal frequency is not multiplied.
 
 ## Routes with trips

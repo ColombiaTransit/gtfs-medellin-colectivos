@@ -10,6 +10,9 @@
 # (restructuring of 6F, fichas técnicas 105/106, pp. 29-39) and Res. 897/2015
 # (Cootransmallat permits). Convenio SITRANSCO (Cootranspinal, Cootransmallat,
 # Copatra). DÍA interval only, HMD not modelled, Festivo = Sunday.
+# Later 6F acts exist (201750005329/2017, 202150041167/2021, 202350086596/2023 and
+# others, per the Secretaría's management report) but have not been retrieved:
+# the 2015 values are probably out of date.
 # Fichas (hours weekday / Saturday / Sunday; DÍA interval wk/Sat/Sun; trips/day):
 #   105 Golondrinas 9,7 km: Mon-Thu 04:00-00:00, Fri-Sat 04:00-02:00,
 #       Sun 04:30-00:00; 10/10/13 min; 108/108/76
@@ -30,9 +33,10 @@
 routes:
 - route_id: '105'
   route_long_name: Golondrinas / El Faro - Centro
-  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 (sistema 6F) y Res. 897/2015 (permisos Cootransmallat): fichas técnicas 105 Golondrinas, 105 El Faro y 105 Golondrinas - Minorista; horario por tipo
-    de día e intervalo de despacho DÍA (punta HMD no modelada). Ficha de 2015; vigencia actual no confirmada. El horario difiere del sitio web del operador (04:00-23:30, Minorista hasta 18:00 y luego Bolivia);
-    se usa la ficha oficial. Variantes nocturno (Bolivia) y horario especial sin ficha: solo geometría.'
+  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 (sistema 6F) y Res. 897/2015 (permisos Cootransmallat): fichas técnicas 105 Golondrinas, 105 El Faro y 105 Golondrinas - Minorista; horario por tipo de día e intervalo de despacho
+    DÍA (punta HMD no modelada). Ficha de 2015; el sistema 6F (convenio SITRANSCO) fue modificado después (Res. 201750005329/2017, 201850052586/2018, 202150041167/2021, 202350089536 y 202350086596/2023, según el informe de gestión de
+    la Secretaría de Movilidad; textos no consultados): valores 2015 probablemente desactualizados. El horario difiere del sitio web del operador (04:00-23:30, Minorista hasta 18:00 y luego Bolivia); se usa la ficha oficial. Variantes
+    nocturno (Bolivia) y horario especial sin ficha: solo geometría.'
   trip_patterns:
   - id_ruta: '90247'
     destino: Centro - Maturín
@@ -109,9 +113,10 @@ routes:
     geometry_confidence: real_but_unlabeled
 - route_id: '106'
   route_long_name: Tres Esquinas - Centro
-  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 (sistema 6F) y Res. 897/2015 (permisos Cootransmallat): fichas técnicas 106 Tres Esquinas y 106 Tres Esquinas - Minorista; horario por tipo de día
-    e intervalo de despacho DÍA (punta HMD no modelada). Ficha de 2015; vigencia actual no confirmada. El horario difiere del sitio web del operador (04:00-23:30, Minorista hasta 18:00); se usa la ficha
-    oficial. Variante Minorista horario especial sin ficha: solo geometría.'
+  route_desc: 'Gaceta 4323 (25 sep 2015), Res. 896/2015 (sistema 6F) y Res. 897/2015 (permisos Cootransmallat): fichas técnicas 106 Tres Esquinas y 106 Tres Esquinas - Minorista; horario por tipo de día e intervalo de despacho DÍA (punta
+    HMD no modelada). Ficha de 2015; el sistema 6F (convenio SITRANSCO) fue modificado después (Res. 201750005329/2017, 201850052586/2018, 202150041167/2021, 202350089536 y 202350086596/2023, según el informe de gestión de la Secretaría
+    de Movilidad; textos no consultados): valores 2015 probablemente desactualizados. El horario difiere del sitio web del operador (04:00-23:30, Minorista hasta 18:00); se usa la ficha oficial. Variante Minorista horario especial sin
+    ficha: solo geometría.'
   trip_patterns:
   - id_ruta: '90254'
     destino: Centro - Maturín

@@ -3,7 +3,9 @@
 #
 # Source: Gaceta Oficial 4323 (25 Sep 2015), Res. 1003/2015 y Res. 1004/2015 (sistema 6H, Cootransvi): fichas técnicas with
 # hours per day type and DÍA dispatch interval (HMD peak not modelled;
-# Festivo = Sunday). no se conoce acto posterior del sistema 6H, pero la vigencia actual no está confirmada.
+# Festivo = Sunday).
+# Later 6H acts exist (2017, 2019, 2020, 2023; see route_desc) but have not been
+# retrieved: the 2015 values are probably out of date.
 # Geometry + stops: ArcGIS VC_Transporte (2025-08-14). ArcGIS splits routes into
 # destination variants (Minorista etc.); a ficha is applied to ONE variant only
 # (applying it to every variant would multiply the legal frequency); the other
@@ -23,7 +25,8 @@ routes:
   match_confidence: confirmed
   source_ref: Gaceta 4323 (25 sep 2015) Res. 1003/2015 y Res. 1004/2015 (sistema 6H, Cootransvi)
   route_desc: 'Gaceta 4323 (25 sep 2015), Res. 1003/2015 y Res. 1004/2015 (sistema 6H, Cootransvi), ficha técnica 107 Perlas (11,5 km): horario por tipo de día e intervalo de despacho DÍA. Código y nombre idénticos; variantes San Antonio,
-    Ratón Pelao y sus Minorista sin ficha propia (solo geometría). Ficha de 2015; no se conoce acto posterior del sistema 6H, pero la vigencia actual no está confirmada. Punta (HMD) no modelada.'
+    Ratón Pelao y sus Minorista sin ficha propia (solo geometría). Ficha de 2015; el sistema 6H fue modificado después para Cootransi y Cootransvi (Res. 201750022231/2017, 201950077279/2019, 202050056226/2020 y 202350008449/2023, según
+    el informe de gestión de la Secretaría de Movilidad; textos no consultados): valores 2015 probablemente desactualizados. Punta (HMD) no modelada.'
   schedule:
     dia_normal:
       horario_inicio: 03:35:00
