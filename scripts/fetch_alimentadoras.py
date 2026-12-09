@@ -96,6 +96,11 @@ def main():
         try:
             geojson = fetch_layer_geojson(item_id, layer_index)
         except Exception as exc:  # noqa: BLE001
+            out_path = OUTPUT_DIR / out_file
+            if out_path.exists():
+                # keep the committed snapshot (raw/*_alimentadoras.geojson)
+                print(f"  FAILED: {exc} - keeping existing snapshot {out_path}", file=sys.stderr)
+                continue
             print(f"  FAILED: {exc}", file=sys.stderr)
             sys.exit(1)
 
