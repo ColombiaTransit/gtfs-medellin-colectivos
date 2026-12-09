@@ -20,7 +20,9 @@ name: Build merged Medellín colectivos GTFS
 # Release: on main, a feed that passes validation (no ERROR notices) is published
 # to the GitHub release with tag `latest`, always under the same file name:
 #   https://github.com/ColombiaTransit/gtfs-medellin-colectivos/releases/download/latest/gtfs-medellin-merged.zip
-# The tag is moved to the built commit and the assets are replaced.
+# The tag is moved to the built commit and the assets are replaced. The release is
+# shared with build-colectivos-gtfs.yml (feeder-only gtfs-medellin-colectivos.zip,
+# report.html/json), which no longer deletes it.
 
 on:
   workflow_dispatch:
@@ -129,6 +131,9 @@ jobs:
             echo
             echo "Stable download URL:"
             echo "https://github.com/${GITHUB_REPOSITORY}/releases/download/latest/gtfs-medellin-merged.zip"
+            echo
+            echo "Also in this release: gtfs-medellin-colectivos.zip = Metro feeder routes (C3/C6) only,"
+            echo "from build-colectivos-gtfs.yml (its validation: report.html / report.json)."
             echo
             echo "Sources and caveats per operator: docs/README.md. Many routes are spatial-only or use"
             echo "historical (2015) or provisional values; route_desc says so per route."
