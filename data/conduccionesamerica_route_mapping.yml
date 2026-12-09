@@ -1,16 +1,166 @@
-# Conducciones América - all 16 ArcGIS routes spatial-only
+# Conducciones América - Sistema 8A
 # Build: python scripts/build_gtfs_arcgis.py data/conduccionesamerica_route_mapping.yml
-# The register (medellin_252_schedule_consolidated_2026-11-19.csv) marks every 2015
-# Gaceta 4325 (8A) match for this operator - 201, 201i, 202i, 221A, 221i, 222 - as
-# LATER_OPERATING_ACT_REVIEW_REQUIRED, and the other routes only have Moovit data
-# (not used) or nothing. 240 AL1 Floresta Calasanz (Gaceta 4326) is not linked to an
-# ArcGIS route. So: stops + shapes only, until the later acts are checked.
+#
+# Source: Gaceta Oficial 4325 (2015), Res. 1154/2015 (sistema 8A): fichas técnicas
+# with one service window for all days and a DÍA dispatch interval per day type
+# (HMD peak not modelled; Festivo = Sunday). Values from the register
+# data/resolutions/gaceta_4325_visual_verified.csv (visually verified).
+# Applied on explicit request (2026-12-09) as HISTORICAL values.
+#
+# Later acts: Res. 201850015842/2018 set the operator's operating conditions again
+# for all its routes, and Res. 201950052919/2019 changed 202, 220, 223 and 240;
+# neither text is online (Gaceta historic archive, new Gaceta portal and ASTREA
+# checked 2026-12-09). 202150006316/2021 (geometry 201i, 221i, 223) and
+# 202350001335/2023 (stops 202i) change no headways. So the 2015 values are
+# probably out of date; every route_desc says so.
+#
+# 201 has two ArcGIS records (90292, 90293); the ficha goes to 90292 only.
+# 202 (202 AL1 feeder in 2015) is not applied. 221A and 222 are provisional:
+# their 2015 fichas are feeders, the ArcGIS routes run to the centre.
+# Other routes (200, 201B, 203, 220, 221B, 223, 240) have no 2015 ficha.
 
 operator:
-  empresa: "Conducciones América"
-  agency_id: "conduccionesamerica"
-  agency_name: "Conducciones América"
-  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
-  output: "gtfs-conduccionesamerica"
-
-routes: []
+  empresa: Conducciones América
+  agency_id: conduccionesamerica
+  agency_name: Conducciones América
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-conduccionesamerica
+routes:
+- id_ruta: '90292'
+  codigo: '201'
+  legal_route_code: '201'
+  legal_route_name: Éxito Corazón
+  match_confidence: probable
+  source_ref: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 180
+  route_desc: 'Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), ficha técnica 201 Éxito Corazón (pág. 180): 05:00-22:00 todos los días, intervalo de despacho DÍA 8/8/15 min (L-V/sábado/domingo-festivo).
+    Código y nombre idénticos; ArcGIS tiene dos registros 201 (90292 y 90293): la ficha se aplica solo a 90292, 90293 queda sin viajes. Ficha de 2015; las condiciones de operación de la empresa fueron fijadas
+    de nuevo por la Res. 201850015842/2018 (y la Res. 201950052919/2019 para 202, 220, 223 y 240), cuyos textos no están en línea (Gaceta y ASTREA consultadas el 9 dic 2026): valores 2015 probablemente
+    desactualizados. Punta (HMD) no modelada; festivo = domingo.'
+  schedule:
+    dia_normal:
+      horario_inicio: 05:00:00
+      horario_fin: '22:00:00'
+      headway_min: 8
+    sabado:
+      horario_inicio: 05:00:00
+      horario_fin: '22:00:00'
+      headway_min: 8
+    domingo:
+      horario_inicio: 05:00:00
+      horario_fin: '22:00:00'
+      headway_min: 15
+- id_ruta: '90296'
+  codigo: 201i
+  legal_route_code: 201-i
+  legal_route_name: Los Tanques - El Volcán - El Corazón - Estación San Javier
+  match_confidence: confirmed
+  source_ref: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 182
+  route_desc: 'Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), ficha técnica 201-i Los Tanques - El Volcán - El Corazón - Estación San Javier (pág. 182): 04:00-23:00 todos los días,
+    intervalo de despacho DÍA 3/3/5 min (L-V/sábado/domingo-festivo). Código y nombre idénticos. Recorrido modificado por la Res. 202150006316/2021. Ficha de 2015; las condiciones de operación de la empresa
+    fueron fijadas de nuevo por la Res. 201850015842/2018 (y la Res. 201950052919/2019 para 202, 220, 223 y 240), cuyos textos no están en línea (Gaceta y ASTREA consultadas el 9 dic 2026): valores 2015
+    probablemente desactualizados. Punta (HMD) no modelada; festivo = domingo.'
+  schedule:
+    dia_normal:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 3
+    sabado:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 3
+    domingo:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 5
+- id_ruta: '90298'
+  codigo: 202i
+  legal_route_code: 202-i
+  legal_route_name: El Morro - Travesías - Estación Santa Lucía
+  match_confidence: confirmed
+  source_ref: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 184
+  route_desc: 'Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), ficha técnica 202-i El Morro - Travesías - Estación Santa Lucía (pág. 184): 04:00-23:00 todos los días, intervalo de
+    despacho DÍA 8/8/15 min (L-V/sábado/domingo-festivo). Código y nombre idénticos. Paraderos modificados por la Res. 202350001335/2023. Ficha de 2015; las condiciones de operación de la empresa fueron
+    fijadas de nuevo por la Res. 201850015842/2018 (y la Res. 201950052919/2019 para 202, 220, 223 y 240), cuyos textos no están en línea (Gaceta y ASTREA consultadas el 9 dic 2026): valores 2015 probablemente
+    desactualizados. Punta (HMD) no modelada; festivo = domingo.'
+  schedule:
+    dia_normal:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    sabado:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    domingo:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 15
+- id_ruta: '90304'
+  codigo: 221i
+  legal_route_code: 221-i
+  legal_route_name: Villa Laura - Estación San Javier
+  match_confidence: confirmed
+  source_ref: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 186
+  route_desc: 'Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), ficha técnica 221-i Villa Laura - Estación San Javier (pág. 186): 04:00-23:00 todos los días, intervalo de despacho
+    DÍA 8/8/15 min (L-V/sábado/domingo-festivo). Código y nombre idénticos. Recorrido modificado por la Res. 202150006316/2021. Ficha de 2015; las condiciones de operación de la empresa fueron fijadas de
+    nuevo por la Res. 201850015842/2018 (y la Res. 201950052919/2019 para 202, 220, 223 y 240), cuyos textos no están en línea (Gaceta y ASTREA consultadas el 9 dic 2026): valores 2015 probablemente desactualizados.
+    Punta (HMD) no modelada; festivo = domingo.'
+  schedule:
+    dia_normal:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    sabado:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    domingo:
+      horario_inicio: 04:00:00
+      horario_fin: '23:00:00'
+      headway_min: 15
+- id_ruta: '90302'
+  codigo: 221A
+  legal_route_code: 221 AL2
+  legal_route_name: Alimentadora San Javier Derecho
+  match_confidence: provisional
+  source_ref: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 158
+  route_desc: 'PROVISIONAL: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), ficha técnica 221 AL2 Alimentadora San Javier Derecho (pág. 158): 03:30-23:00 todos los días, intervalo
+    de despacho DÍA 8/8/15 min (L-V/sábado/domingo-festivo). Coincidencia solo por familia: en 2015 era alimentadora; en ArcGIS es una ruta directa al centro (La Caseta - Oriental). Ficha de 2015; las condiciones
+    de operación de la empresa fueron fijadas de nuevo por la Res. 201850015842/2018 (y la Res. 201950052919/2019 para 202, 220, 223 y 240), cuyos textos no están en línea (Gaceta y ASTREA consultadas el
+    9 dic 2026): valores 2015 probablemente desactualizados. Punta (HMD) no modelada; festivo = domingo.'
+  schedule:
+    dia_normal:
+      horario_inicio: 03:30:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    sabado:
+      horario_inicio: 03:30:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    domingo:
+      horario_inicio: 03:30:00
+      horario_fin: '23:00:00'
+      headway_min: 15
+- id_ruta: '90305'
+  codigo: '222'
+  legal_route_code: 222 AL3
+  legal_route_name: Alimentadora San Javier Niza
+  match_confidence: provisional
+  source_ref: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 160
+  route_desc: 'PROVISIONAL: Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), ficha técnica 222 AL3 Alimentadora San Javier Niza (pág. 160): 03:30-23:00 todos los días, intervalo de
+    despacho DÍA 8/8/15 min (L-V/sábado/domingo-festivo). Coincidencia solo por familia: en 2015 era alimentadora; en ArcGIS es una ruta directa al centro (Niza - Oriental). Ficha de 2015; las condiciones
+    de operación de la empresa fueron fijadas de nuevo por la Res. 201850015842/2018 (y la Res. 201950052919/2019 para 202, 220, 223 y 240), cuyos textos no están en línea (Gaceta y ASTREA consultadas el
+    9 dic 2026): valores 2015 probablemente desactualizados. Punta (HMD) no modelada; festivo = domingo.'
+  schedule:
+    dia_normal:
+      horario_inicio: 03:30:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    sabado:
+      horario_inicio: 03:30:00
+      horario_fin: '23:00:00'
+      headway_min: 8
+    domingo:
+      horario_inicio: 03:30:00
+      horario_fin: '23:00:00'
+      headway_min: 15

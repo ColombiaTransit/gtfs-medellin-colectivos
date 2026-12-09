@@ -39,7 +39,7 @@ it rather than duplicates.
 | [Cootransblan](cootransblan.md) | Regular GTFS | 5 routes, 4 frequency-based, 1 spatial-only |
 | [Flota Nueva Villa](flotanuevavilla.md) | Regular GTFS | 7 routes, 2 frequency-based, 5 spatial-only |
 | [Cootracovi](cootracovi.md) | Regular GTFS | 3 routes, 1 frequency-based, 2 spatial-only |
-| [Conducciones América](conduccionesamerica.md) | Regular GTFS | 16 routes, 0 frequency-based, 16 spatial-only |
+| [Conducciones América](conduccionesamerica.md) | Regular GTFS | 16 routes, 6 frequency-based (2015 fichas, historical), 10 spatial-only |
 | [Cootrabel](cootrabel.md) | Regular GTFS | 2 routes, 1 frequency-based, 1 spatial-only |
 | [Coopetransa / Coopeurbanos](coopetransa.md) | Regular GTFS | 3 routes, 2 frequency-based (069, 57; intervals derived from the counts in Res. 202650052364/2026, Gaceta 5871), 1 spatial-only |
 | [Cootranspinal](cootranspinal.md) | Regular GTFS | 3 routes, 2 frequency-based (87, 88; 2015 6F fichas, Gaceta 4323), 1 spatial-only |
@@ -94,12 +94,12 @@ source kind and the match confidence. Status in December 2026:
 | Source kind | Routes |
 |---|---|
 | Official act 2025/2026 | 64 |
-| Official 2015 ficha | 46 |
+| Official 2015 ficha | 52 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 4 |
 | Operator / public source (website, photos, PDF, press release) | 19 |
 | Assumed frequency | 1 |
-| Stops and shapes only | 104 |
+| Stops and shapes only | 98 |
 | Eliminated by a later act (excluded) | 4 |
 | Not built | 3 |
 

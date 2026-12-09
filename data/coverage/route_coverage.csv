@@ -18,19 +18,19 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90002,286,Circular 286,Combuses,Circular 286,combuses,no,spatial_only,,
 90004,313,Terminal del Norte-Terminal del Sur,Combuses,Circular 313,combuses,yes,official_2025_2026,confirmed,Res. 202550076168/2025 (Gaceta 5667) ruta 313
 90291,200,Barrio Cristóbal-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
-90292,201,Éxito Corazón,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90292,201,Éxito Corazón,Conducciones América,8A,conduccionesamerica,yes,official_2015,probable,"Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 180"
 90293,201,Éxito Corazón,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
 90294,201B,Corazón-Plaza Minorista,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
-90296,201i,Los Tanques-El Volcán-El Corazón-San Javier,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90296,201i,Los Tanques-El Volcán-El Corazón-San Javier,Conducciones América,8A,conduccionesamerica,yes,official_2015,confirmed,"Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 182"
 90297,202,Santa Mónica-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
-90298,202i,El Morro-Travesías-Corazón-Santa Lucía,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90298,202i,El Morro-Travesías-Corazón-Santa Lucía,Conducciones América,8A,conduccionesamerica,yes,official_2015,confirmed,"Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 184"
 90299,203 Belencito,Belencito-Corazón-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
 90300,203 Corazón,Corazón-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
 90301,220,San Javier-Eduardo Santos-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
-90302,221A,San Javier Derecho-La Caseta-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90302,221A,San Javier Derecho-La Caseta-Oriental,Conducciones América,8A,conduccionesamerica,yes,official_2015,provisional,"Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 158"
 90303,221B,San Javier Derecho-Cuatro Esquinas-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
-90304,221i,Villa Laura-San Javier,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
-90305,222,San Javier Niza - Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
+90304,221i,Villa Laura-San Javier,Conducciones América,8A,conduccionesamerica,yes,official_2015,confirmed,"Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 186"
+90305,222,San Javier Niza - Oriental,Conducciones América,8A,conduccionesamerica,yes,official_2015,provisional,"Gaceta 4325 (2015), Res. 1154/2015 (sistema 8A, Conducciones América), pág. 160"
 90306,223,San Javier La Loma-Minorista,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
 90317,240,Floresta Estadio-Oriental,Conducciones América,8A,conduccionesamerica,no,spatial_only,,
 90318,242,La Divisa,Coonatra,8A,coonatra,no,spatial_only,,
