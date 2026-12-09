@@ -1,0 +1,350 @@
+[
+  {
+    "url": "https://coonatra.com/floresta-san-juan/",
+    "title": "CONTÁCTENOS",
+    "names": [
+      "242 Divisa",
+      "242 Quiebra",
+      "243 Divisa",
+      "243 Quiebra"
+    ],
+    "schedules": [
+      {
+        "raw_start": "3:45 Am",
+        "raw_end": "9:30 Pm",
+        "start_24h": "03:45:00",
+        "end_24h": "21:30:00",
+        "intermediate_place": "Parque de Berrío",
+        "intermediate_time_24h": "22:15:00"
+      },
+      {
+        "raw_start": "5:08 Am",
+        "raw_end": "6:12 Pm",
+        "start_24h": "05:08:00",
+        "end_24h": "18:12:00",
+        "intermediate_place": "Parque de Berrío",
+        "intermediate_time_24h": "18:45:00"
+      },
+      {
+        "raw_start": "5:45 Am",
+        "raw_end": "5:55 Pm",
+        "start_24h": "05:45:00",
+        "end_24h": "17:55:00",
+        "intermediate_place": "San Antonio",
+        "intermediate_time_24h": "18:30:00"
+      },
+      {
+        "raw_start": "6:05 Am",
+        "raw_end": "5:13 Pm",
+        "start_24h": "06:05:00",
+        "end_24h": "17:13:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      }
+    ],
+    "mids": [
+      "1-t5uOH1puSkawHRo90Yf7PPV1accr74d",
+      "1ud-h_u3e00up119nhPb6O-akG1WyBPwy",
+      "1UXuSyfjka7M2EKjnfag7Uz6uf5SeNZrG",
+      "1LVygHdbsj6TwD6swcfDQZvYj1OyM1me5"
+    ],
+    "clean_1to1_match": true,
+    "frequency_pdf_urls": [],
+    "branches": [
+      {
+        "name": "242 Divisa",
+        "raw_start": "3:45 Am",
+        "raw_end": "9:30 Pm",
+        "start_24h": "03:45:00",
+        "end_24h": "21:30:00",
+        "intermediate_place": "Parque de Berrío",
+        "intermediate_time_24h": "22:15:00",
+        "mid": "1-t5uOH1puSkawHRo90Yf7PPV1accr74d"
+      },
+      {
+        "name": "242 Quiebra",
+        "raw_start": "5:08 Am",
+        "raw_end": "6:12 Pm",
+        "start_24h": "05:08:00",
+        "end_24h": "18:12:00",
+        "intermediate_place": "Parque de Berrío",
+        "intermediate_time_24h": "18:45:00",
+        "mid": "1ud-h_u3e00up119nhPb6O-akG1WyBPwy"
+      },
+      {
+        "name": "243 Divisa",
+        "raw_start": "5:45 Am",
+        "raw_end": "5:55 Pm",
+        "start_24h": "05:45:00",
+        "end_24h": "17:55:00",
+        "intermediate_place": "San Antonio",
+        "intermediate_time_24h": "18:30:00",
+        "mid": "1UXuSyfjka7M2EKjnfag7Uz6uf5SeNZrG"
+      },
+      {
+        "name": "243 Quiebra",
+        "raw_start": "6:05 Am",
+        "raw_end": "5:13 Pm",
+        "start_24h": "06:05:00",
+        "end_24h": "17:13:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null,
+        "mid": "1LVygHdbsj6TwD6swcfDQZvYj1OyM1me5"
+      }
+    ]
+  },
+  {
+    "url": "https://coonatra.com/calasanz-boston/",
+    "title": "Calasanz-Boston",
+    "names": [
+      "310",
+      "311",
+      "310 Rosal",
+      "Metro 311-i",
+      "Metro 311-ii",
+      "310 Metro Rosal"
+    ],
+    "schedules": [
+      {
+        "raw_start": "4:20 Am",
+        "raw_end": "9:10 Pm",
+        "start_24h": "04:20:00",
+        "end_24h": "21:10:00",
+        "intermediate_place": "U.DE.A",
+        "intermediate_time_24h": "22:20:00"
+      },
+      {
+        "raw_start": "4:25 Am",
+        "raw_end": "9:20 Pm",
+        "start_24h": "04:25:00",
+        "end_24h": "21:20:00",
+        "intermediate_place": "San Antonio",
+        "intermediate_time_24h": "22:20:00"
+      },
+      {
+        "raw_start": "5:06 Am",
+        "raw_end": "8:06 Pm",
+        "start_24h": "05:06:00",
+        "end_24h": "20:06:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      },
+      {
+        "raw_start": "4:35 Am",
+        "raw_end": "9:45 Pm",
+        "start_24h": "04:35:00",
+        "end_24h": "21:45:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      },
+      {
+        "raw_start": "4:30 Am",
+        "raw_end": "10:30 Pm",
+        "start_24h": "04:30:00",
+        "end_24h": "22:30:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      },
+      {
+        "raw_start": "5:00 Am",
+        "raw_end": "10:00 Pm",
+        "start_24h": "05:00:00",
+        "end_24h": "22:00:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      }
+    ],
+    "mids": [
+      "1S3dYQs1nDRH6L_fI4_HclhXg-kWOpzhW",
+      "1lv3gfJCV1v7guWtrGPtGqS8cxc0haIl2",
+      "1-HM7wNGq_qGNMcd3CKpl7HzH7-v2Pk0",
+      "1sM_ZTUu0HadaiSG1KtSwAbfMBNgZSWsc",
+      "1xYjb8ht9N6qPlB1tfrFE_rBtqKuU4tR-",
+      "16VzzhjkGA9-rMFVw7WBJBQ4UJaWDpu4"
+    ],
+    "clean_1to1_match": true,
+    "frequency_pdf_urls": [
+      "https://coonatra.com/wp-content/uploads/2022/08/Frecuencias-rutas-Calasanz.pdf"
+    ],
+    "branches": [
+      {
+        "name": "310",
+        "raw_start": "4:20 Am",
+        "raw_end": "9:10 Pm",
+        "start_24h": "04:20:00",
+        "end_24h": "21:10:00",
+        "intermediate_place": "U.DE.A",
+        "intermediate_time_24h": "22:20:00",
+        "mid": "1S3dYQs1nDRH6L_fI4_HclhXg-kWOpzhW"
+      },
+      {
+        "name": "311",
+        "raw_start": "4:25 Am",
+        "raw_end": "9:20 Pm",
+        "start_24h": "04:25:00",
+        "end_24h": "21:20:00",
+        "intermediate_place": "San Antonio",
+        "intermediate_time_24h": "22:20:00",
+        "mid": "1lv3gfJCV1v7guWtrGPtGqS8cxc0haIl2"
+      },
+      {
+        "name": "310 Rosal",
+        "raw_start": "5:06 Am",
+        "raw_end": "8:06 Pm",
+        "start_24h": "05:06:00",
+        "end_24h": "20:06:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null,
+        "mid": "1-HM7wNGq_qGNMcd3CKpl7HzH7-v2Pk0"
+      },
+      {
+        "name": "Metro 311-i",
+        "raw_start": "4:35 Am",
+        "raw_end": "9:45 Pm",
+        "start_24h": "04:35:00",
+        "end_24h": "21:45:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null,
+        "mid": "1sM_ZTUu0HadaiSG1KtSwAbfMBNgZSWsc"
+      },
+      {
+        "name": "Metro 311-ii",
+        "raw_start": "4:30 Am",
+        "raw_end": "10:30 Pm",
+        "start_24h": "04:30:00",
+        "end_24h": "22:30:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null,
+        "mid": "16VzzhjkGA9-rMFVw7WBJBQ4UJaWDpu4"
+      },
+      {
+        "name": "310 Metro Rosal",
+        "raw_start": "5:00 Am",
+        "raw_end": "10:00 Pm",
+        "start_24h": "05:00:00",
+        "end_24h": "22:00:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null,
+        "mid": "1xYjb8ht9N6qPlB1tfrFE_rBtqKuU4tR-"
+      }
+    ]
+  },
+  {
+    "url": "https://coonatra.com/copacabana/",
+    "title": "Copacabana",
+    "names": [
+      "Rutas autopista",
+      "Rutas Machado",
+      "Urbanas",
+      "Metro estación Niquía",
+      "Metro estación Madera"
+    ],
+    "schedules": [
+      {
+        "raw_start": "3:45 Am",
+        "raw_end": "10:10 Pm",
+        "start_24h": "03:45:00",
+        "end_24h": "22:10:00",
+        "intermediate_place": "estación Prado",
+        "intermediate_time_24h": "22:50:00"
+      },
+      {
+        "raw_start": "4:00 Am",
+        "raw_end": "9:55 Pm",
+        "start_24h": "04:00:00",
+        "end_24h": "21:55:00",
+        "intermediate_place": "estación Prado",
+        "intermediate_time_24h": "22:35:00"
+      },
+      {
+        "raw_start": "3:45 Am",
+        "raw_end": "9:40 Pm",
+        "start_24h": "03:45:00",
+        "end_24h": "21:40:00",
+        "intermediate_place": "estación Cisneros",
+        "intermediate_time_24h": "22:30:00"
+      },
+      {
+        "raw_start": "4:50 Am",
+        "raw_end": "8:00 Pm",
+        "start_24h": "04:50:00",
+        "end_24h": "20:00:00",
+        "intermediate_place": "estación Cisneros",
+        "intermediate_time_24h": "21:00:00"
+      },
+      {
+        "raw_start": "4:50 Am",
+        "raw_end": "9:45 Pm",
+        "start_24h": "04:50:00",
+        "end_24h": "21:45:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      },
+      {
+        "raw_start": "4:20 Am",
+        "raw_end": "10:35 Pm",
+        "start_24h": "04:20:00",
+        "end_24h": "22:35:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      },
+      {
+        "raw_start": "4:30 Am",
+        "raw_end": "9:50 Pm",
+        "start_24h": "04:30:00",
+        "end_24h": "21:50:00",
+        "intermediate_place": null,
+        "intermediate_time_24h": null
+      }
+    ],
+    "mids": [
+      "1wfLzcMuiPHhMA8Xhwta-tddbOgXwdIQI",
+      "1nlzt8pO8oyJDKhxZNZj-OGS96iYFqC3u",
+      "1wJdjq0N0rZ3sVbSobLJ_17A7Lszd9Aqk",
+      "1wRl6ueFH_L64Jjjd9f-FgGP6nVKv1Ako",
+      "1cFhS9-n26VC4msyekGoOs0RoxX5rcQ41",
+      "1MQqa1o_wH3Qbszo8ej7JM7CJnasgA4uK",
+      "1qUacKwCchFgQuOwf9j_MIuEZlIqktc5H",
+      "1D3kMiH0rkzEsn3evSQfssShKo_KNc5h1",
+      "1eBxWgcZBGYrSKabAfxBjgRohuSWCr7Sj"
+    ],
+    "clean_1to1_match": false,
+    "frequency_pdf_urls": [],
+    "branches": null
+  },
+  {
+    "url": "https://coonatra.com/circular-coonatra/",
+    "title": "Circular Coonatra",
+    "names": [
+      "300",
+      "301",
+      "303"
+    ],
+    "schedules": [
+      {
+        "raw_start": "4:10 Am",
+        "raw_end": "9:30 Pm",
+        "start_24h": "04:10:00",
+        "end_24h": "21:30:00",
+        "intermediate_place": "UDA",
+        "intermediate_time_24h": "22:20:00"
+      },
+      {
+        "raw_start": "4:10 Am",
+        "raw_end": "9:30 Pm",
+        "start_24h": "04:10:00",
+        "end_24h": "21:30:00",
+        "intermediate_place": "UDA",
+        "intermediate_time_24h": "22:10:00"
+      }
+    ],
+    "mids": [
+      "1uI9B1ToxGxwYNI4tS8oMJy65He33DrrX",
+      "14CfyMy_ysOyxEZEvmSMBikL5xJlF98fT",
+      "1ZHba2sk9JjG2reYEg9dKBuOApIY"
+    ],
+    "clean_1to1_match": false,
+    "frequency_pdf_urls": [],
+    "branches": null
+  }
+]

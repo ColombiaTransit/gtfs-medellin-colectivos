@@ -68,9 +68,18 @@ from xml.etree import ElementTree as ET
 import yaml
 from pyproj import Transformer
 
-ROUTES_PATH = Path("raw/coonatra_routes.json")
-KML_DIR = Path("raw/coonatra_kml")
-PDF_JSON_PATH = Path("raw/coonatra_pdf_Frecuencias-rutas-Calasanz.json")
+# Committed snapshot of the scrape (scrape-coonatra.yml writes it), so the feed
+# builds without scraping; a fresh scrape in raw/ is used only if no snapshot exists.
+SNAPSHOT = Path("data/coonatra")
+_src = SNAPSHOT if (SNAPSHOT / "coonatra_routes.json").exists() else Path("raw")
+ROUTES_PATH = _src / "coonatra_routes.json"
+KML_DIR = _src / "coonatra_kml"
+PDF_JSON_PATH = _src / "coonatra_pdf_Frecuencias-rutas-Calasanz.json"
+# --merged: for the merged feed. Leaves out the GTFS-Flex branch (merge_gtfs.py
+# carries no Flex files) and circulares 300/301/303, which have their own feeds
+# (coonatra_circulares_route_mapping.yml, circular303_route_mapping.yml).
+MERGED = "--merged" in sys.argv
+CIRCULARES_BUILT_ELSEWHERE = {"300", "301", "303"}
 GACETA_FREQ_PATH = Path("data/coonatra_gaceta_2015_frequencies.yml")
 ARCGIS_RUTAS_PATH = Path("raw/medellin_raw/vc_transporte_rutas.json")
 ARCGIS_PARADA_PATH = Path("raw/medellin_raw/vc_transporte_parada.json")
@@ -477,7 +486,7 @@ def main():
     location_features = []
     suspicious_stops, skipped = [], []
 
-    all_target_branches = STOP_BASED_BRANCHES | FLEX_BRANCHES | set(ARCGIS_STOP_BASED_BRANCHES)
+    all_target_branches = STOP_BASED_BRANCHES | set(ARCGIS_STOP_BASED_BRANCHES) | (set() if MERGED else FLEX_BRANCHES)
     for name in sorted(all_target_branches):
         branch = branches_by_name.get(name)
         if not branch:
@@ -692,6 +701,8 @@ def main():
           "route identity from official ArcGIS data directly, bypassing the "
           "website's genuinely ambiguous page):")
     for name, (id_ruta, nombre) in CIRCULAR_COONATRA_ROUTES.items():
+        if MERGED and name in CIRCULARES_BUILT_ELSEWHERE:
+            continue
         route_id = f"circular_{name.replace(' ', '_')}"
         route_rows.append({
             "route_id": route_id, "agency_id": "coonatra",
@@ -734,14 +745,17 @@ def main():
     # (location_id-based) rows in the SAME file, per GTFS-Flex spec -
     # union the fieldnames, missing fields left blank per row.
     all_stop_time_fields = list(dict.fromkeys(
-        FIELDNAMES["stop_times_regular"] + FIELDNAMES["stop_times_flex"]
+        FIELDNAMES["stop_times_regular"] + ([] if MERGED else FIELDNAMES["stop_times_flex"])
     ))
     write_csv(OUT_DIR / "stop_times.txt", all_stop_time_fields,
               stop_time_rows_regular + stop_time_rows_flex)
 
-    (OUT_DIR / "locations.geojson").write_text(
-        json.dumps({"type": "FeatureCollection", "features": location_features}, ensure_ascii=False)
-    )
+    if not MERGED:
+        (OUT_DIR / "locations.geojson").write_text(
+            json.dumps({"type": "FeatureCollection", "features": location_features}, ensure_ascii=False)
+        )
+    elif (OUT_DIR / "locations.geojson").exists():
+        (OUT_DIR / "locations.geojson").unlink()
 
     with (OUT_DIR / "feed_info.txt").open("w", newline="") as fh:
         fh.write("feed_publisher_name,feed_publisher_url,feed_lang\n")

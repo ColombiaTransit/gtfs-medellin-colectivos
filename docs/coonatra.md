@@ -10,6 +10,23 @@ with data from Medellín's official ArcGIS transport layers and a 2015
 government resolution. **17 routes** as of the last build: 768 real stops,
 697 trips.
 
+## Committed snapshot (9 December 2026)
+
+The scrape outputs are now committed in `data/coonatra/`: `coonatra_routes.json`,
+`coonatra_kml/`, `coonatra_kml_summary.json` and the parsed Calasanz PDF
+(`coonatra_pdf_Frecuencias-rutas-Calasanz.json`). The scrape-coonatra workflow
+writes them on every run. `build_gtfs_coonatra.py` reads the snapshot, so the feed
+builds without scraping. No act from 2025 or 2026 covers these routes: the later
+acts (389/2017, 201950047211, 202150181337) are not online, so the operator PDF
+stays the source.
+
+**In the merged feed** the builder runs with `--merged`. Two parts are left out:
+the GTFS-Flex branch `310 Metro Rosal` (the merge carries no Flex files), and
+circulares 300, 301 and 303, which come from their own feeds
+(`coonatra_circulares_route_mapping.yml`, `circular303_route_mapping.yml`). The
+DIR-80 variants and the other routes are included. Before this, the merged feed
+had no Coonatra routes of its own.
+
 ## Data sources
 
 | Source | What it gives us | Where |

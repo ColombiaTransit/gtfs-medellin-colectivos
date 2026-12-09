@@ -15,8 +15,10 @@ name: Build merged Medellín colectivos GTFS
 #     scraped from the operator website and added spatial-only to its feed
 #   - MDO/SAO6 Metro feeders (scripts/build_gtfs.py) when data/operators.yml
 #     is configured - best effort, the merge continues without it
-# Not included: Coonatra (needs the raw/ scrape files, not committed) and the
-# Sotrames GTFS-Flex feed, which stays separate.
+#   - Coonatra's own routes (scripts/build_gtfs_coonatra.py --merged), from the
+#     committed scrape snapshot in data/coonatra/ - without its GTFS-Flex branch
+#     and without circulares 300/301/303, which have their own feeds
+# Not included: the Sotrames GTFS-Flex feed, which stays separate.
 #
 # Release: on main, a feed that passes validation (no ERROR notices) is published
 # to the GitHub release with tag `latest`, always under the same file name:
@@ -78,6 +80,11 @@ jobs:
             python scripts/gtfs_holidays.py gtfs-$k.zip
             echo "::endgroup::"
           done
+
+      - name: Build Coonatra feed (committed snapshot, no Flex)
+        run: |
+          python scripts/build_gtfs_coonatra.py --merged
+          python scripts/gtfs_holidays.py gtfs-coonatra.zip
 
       - name: Build MDO/SAO6 Metro feeders (best effort)
         continue-on-error: true
