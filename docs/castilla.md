@@ -45,6 +45,31 @@ act, and TRONCAL 65/73 have no defensible 1:1 ArcGIS match), plus 254i, 254iB
 TV 73/75, 261i Der/Izq, 261ii, 263ii, 265, 280 and 280 Directa, which have no
 defensible 2025 match.
 
+## Route 254 IP (operator flyer, not built)
+
+An undated flyer from Transportes Medellín Castilla, received 9 Dec 2026, announces
+a new **integrated route 254 IP**. It runs Monday–Saturday, 04:40–19:00. It is a
+loop from **Estación Metro Hospital** past the Hospital San Vicente, Ruta N, UdeA,
+Universidad Nacional, Punto Cero, Pascual Bravo, ITM, the Universidad Nacional
+Robledo campus, Colegio Panamericano, **CAI López de Mesa**, the Tecnológico de
+Antioquia, the Hospital Pablo Tobón Uribe and CC Florida.
+
+- It is not built. No ArcGIS layer has it, the flyer map is schematic, and the
+  flyer gives no frequency.
+- The three ArcGIS 254 integrated records are different routes. 254i (90105),
+  254iB TV 73 (90106) and 254iB TV 75 (90371) all run between Estación Hospital
+  and Robledo/Pilarica (6.277 N), and none of them reaches López de Mesa.
+- Res. 202550076162/2025 has two integrated 254 routes, **254-1i** and
+  **254-2i**, both called "Estación Hospital Integrada":
+
+  | Route | Weekday | Saturday | Sunday/holiday | Max. PP/PVE/PVM, weekday (min) |
+  |---|---|---|---|---|
+  | 254-1i | 04:30–22:30 | 04:30–22:20 | 04:45–22:10 | 10/15/12 |
+  | 254-2i | 04:30–22:20 | 04:40–22:30 | 04:50–22:10 | 10/20/15 |
+
+  There are three ArcGIS records but only two legal routes, so no 1:1 match has
+  been made. 254 IP has hours different from both and may be later than the act.
+
 ## Anillo F2 is now a metropolitan route
 
 **Resolución Metropolitana 3173 de 2025** (AMVA, 4 November 2025; Gaceta
