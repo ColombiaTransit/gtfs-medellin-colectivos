@@ -5,7 +5,9 @@ name: Build Autobuses Poblado Laureles GTFS
 #     vc_transporte_parada.json - Medellín's official ArcGIS route and
 #     stop data, committed by download-medellin-transporte-layers.yml
 #     (this workflow does NOT re-download it)
-#   - data/pobladolaureles_route_mapping.yml - 8 ArcGIS routes, 7 with Res. 202650051889/2026 maximum intervals, 302 spatial-only
+#   - data/pobladolaureles_route_mapping.yml - 8 ArcGIS routes (Laureles family, 287, 302) with official maximum intervals
+#   - the operator website (scripts/scrape_elpoblado.py) - the El Poblado family (130-136), which is in
+#     no ArcGIS layer, added spatial-only by scripts/add_elpoblado_site_routes.py
 # Then validates the result with the MobilityData validator.
 # See docs/pobladolaureles.md for sources and decisions. Manual trigger only.
 
@@ -47,6 +49,13 @@ jobs:
       - name: Build GTFS feed
         run: python scripts/build_gtfs_arcgis.py data/pobladolaureles_route_mapping.yml
 
+      - name: Scrape El Poblado routes from the operator website
+        continue-on-error: true
+        run: python scripts/scrape_elpoblado.py
+
+      - name: Add El Poblado site routes (spatial-only)
+        run: python scripts/add_elpoblado_site_routes.py gtfs-pobladolaureles.zip
+
       - name: Add Colombian holidays (calendar_dates.txt)
         run: python scripts/gtfs_holidays.py gtfs-pobladolaureles.zip
 
@@ -79,6 +88,7 @@ jobs:
           name: pobladolaureles-gtfs
           path: |
             gtfs-pobladolaureles.zip
+            raw/elpoblado_routes.json
             validation-report/report.html
             validation-report/report.json
           retention-days: 30

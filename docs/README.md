@@ -11,7 +11,6 @@ it rather than duplicates.
 | [MDO](mdo.md) | Regular GTFS | 15/15 routes with real schedule data |
 | [SAO6](sao6.md) | Regular GTFS | 32 routes; AMVA Res. MO-249/2017 feeder maximum intervals, service span assumed (Metro hours) |
 | [Sotrames](sotrames.md) | GTFS-Flex | 34 routes, real zone-level schedule |
-| [Autobuses El Poblado](elpoblado.md) | GTFS-Flex | 11 routes, 4 with real hours |
 | [Coonatra](coonatra.md) | Regular GTFS | 17 routes, mix of literal-time/frequency-based/spatial-only |
 | [TRSC](trsc.md) | Regular GTFS | 17 routes, 316 trips (4 eliminated routes excluded) |
 | [Tax Maya](taxmaya.md) | Regular GTFS | 11 routes, all frequency-based (195ii corrected to 14/14/26 min, Dec 2026) |
@@ -22,7 +21,7 @@ it rather than duplicates.
 | [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, Res. 202650052363/2026 (system 6B) maximum intervals (2 provisional) |
 | [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
 | [Transconor](transconor.md) | Regular GTFS | 1 route, Res. 202650052363/2026 (system 6B) maximum intervals |
-| [Autobuses Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 routes, all with official maximum intervals (Res. 202650051889/2026; 302 Res. 202550051387/2025) |
+| [Autobuses El Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 ArcGIS routes, all with official maximum intervals (Res. 202650051889/2026; 302 Res. 202550051387/2025), plus 20 El Poblado routes (130 series) from the operator website, spatial-only |
 | [Circular 303](circular303.md) | Regular GTFS | 1 route (joint Santra, Cootrabel, Coonatra, Sotrames), Res. 202550051386/2025 maximum intervals |
 | [Coonatra Circulares 300/301](coonatra_circulares.md) | Regular GTFS | 2 routes, 2015 fichas (Gaceta 4317, Res. 539/2015) |
 | [Santra](santra.md) | Regular GTFS | 2 routes (315/316), 2015 fichas (Gaceta 4317, Res. 666/2015) |
@@ -80,7 +79,7 @@ be started by hand. In the December 2026 test the merged feed had 26 feeds,
   (`castilla:DiaHabil`). Other IDs are prefixed only if they collide. All IDs
   are ASCII-folded.
 - **Not included:** Coonatra (needs the uncommitted `raw/` scrape files) and
-  the GTFS-Flex feeds (Sotrames, Autobuses El Poblado). MDO/SAO6 is included
+  the GTFS-Flex feed (Sotrames). MDO/SAO6 is included
   when `data/operators.yml` is configured.
 - **Feed metadata.** `build_gtfs_arcgis.py` also writes `feed_contact_url`,
   `feed_version` and feed dates, and gives each operator its own `route_color`.
