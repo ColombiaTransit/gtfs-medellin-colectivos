@@ -11,7 +11,7 @@ photos — no usable KML/My Maps source exists for this operator.
 | Source | What it gives us | Where |
 |---|---|---|
 | Medellín ArcGIS transport layers (`VC_Transporte`) | Current official route geometry (per-direction) + stops (per-direction) for all 21 real routes | `scripts/download_medellin_transporte_layers.py`, `raw/medellin_raw/` |
-| `trscsas.com/rutas/`, `/horarios/` (scraped) | Route names/website presence | `scripts/scrape_trsc.py`, `scripts/scrape_trsc_horarios.py` — `robots.txt` disallows automated access, documented in both scripts |
+| `trscsas.com/rutas/`, `/horarios/` (read in a browser) | Route names, map ids, schedule images | `data/trsc_kml_mids.yml`, `data/trsc_schedule_photos.json`; KML via `scripts/fetch_trsc_kml.py` (google.com only). The old scrapers of trscsas.com (`robots.txt` disallows automated access) were removed on 9 Dec 2026 (in git history) |
 | Route mapping decisions | Which website route matches which real ArcGIS `id_ruta`, confidence per match | `data/trsc_route_mapping.yml` |
 | Transcribed schedule photos | Real departure times, manually transcribed from horarios-page images where feasible | `data/trsc_schedule_photos.json` |
 
