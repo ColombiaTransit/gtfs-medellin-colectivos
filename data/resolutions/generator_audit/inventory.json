@@ -23,7 +23,7 @@
     {
       "generator": "elpoblado",
       "status": "no_accessible_GTFS",
-      "error": "No accessible valid GTFS artifact from latest successful runs. []"
+      "error": "No accessible valid GTFS artifact from latest successful runs. [{'run': 48296256970, 'artifact': 'pobladolaureles-gtfs', 'error': 'HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.'}]"
     },
     {
       "generator": "sotrames",

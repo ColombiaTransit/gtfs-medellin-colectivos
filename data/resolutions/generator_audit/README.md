@@ -13,7 +13,7 @@ This audit reads actual released or archived GTFS routes.txt and trips.txt, not 
 
 ### Unavailable or expired generator outputs
 
-- elpoblado: No accessible valid GTFS artifact from latest successful runs. []
+- elpoblado: No accessible valid GTFS artifact from latest successful runs. [{'run': 48296256970, 'artifact': 'pobladolaureles-gtfs', 'error': 'HTTP Error 401: Server failed to authenticate the request. Please ref
 - sotrames: No accessible valid GTFS artifact from latest successful runs. []
 
 2026 research complete 3-daytype route IDs: **118/252**.
