@@ -45,6 +45,35 @@ act, and TRONCAL 65/73 have no defensible 1:1 ArcGIS match), plus 254i, 254iB
 TV 73/75, 261i Der/Izq, 261ii, 263ii, 265, 280 and 280 Directa, which have no
 defensible 2025 match.
 
+## Anillo F2 is now a metropolitan route
+
+**Resolución Metropolitana 3173 de 2025** (AMVA, 4 November 2025; Gaceta
+Metropolitana, read 9 Dec 2026) gives the urban route **Anillo F2 Carrera 65 –
+Av. Regional – San Diego** (ArcGIS 90133) metropolitan status:
+
+- Medellín's Res. 202550076162/2025 had agreed to the transfer. The AMVA
+  extends the route to Cafetal / Nueva Jerusalén in Bello as **route 270,
+  ID 2108 "Troncal Gratamira – Cafetal"** (about 27.7 km), run by the Unión
+  Temporal TMC-THV (Castilla + Hatoviejo).
+- Capacity: bus, minimum 21, maximum 25. Under Medellín (Res. 201850066487/2018)
+  it had 136 daily dispatches, 12 in the peak hour (HMD), 14 vehicles, 21.27 km.
+- Transition, peak-hour dispatches / maximum fleet:
+
+  | Section | Phase 1 (on transfer) | Phase 2 (June 2026) |
+  |---|---|---|
+  | París – Cafetal – Boyacá Las Brisas | 3 / 6 | 5 / 10 |
+  | Boyacá Las Brisas – San Diego | 8 / 13 | 10 / 15 |
+
+- The act also restates Castilla's metropolitan routes (Res. Metropolitana
+  3818/2023, article 1): 288 París – Doce de Octubre (ID 2101), 402 París –
+  Transversal Occidental (2102), 282 París – Doce de Octubre – HPTU (2103),
+  283/284 Barrio Nuevo – Carrera 70/74 (2104/2105), 283/284 Cafetal variants
+  (2106/2107) and 270 (2108). Fleet for all of them: bus 129–154. These are
+  AMVA routes and are not in Medellín's ArcGIS layers.
+
+The feed keeps 90133 spatial-only, with this in `route_desc`: the ArcGIS line is
+the old urban loop, and no dispatch interval is given for the new route.
+
 ## How the 2025 values are modelled
 
 For each day type the act gives a service span and three **maximum** intervals:

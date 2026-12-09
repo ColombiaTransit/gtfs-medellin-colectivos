@@ -341,3 +341,8 @@ routes:
           - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 20}
           - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 16}
 
+
+  # Spatial-only, listed only for route_desc.
+  - id_ruta: 90133
+    codigo: "Anillo F2 Carrera 65"
+    route_desc: "Ruta trasladada al Área Metropolitana: Res. 202550076162/2025 (Medellín) dispuso el traslado y la Res. Metropolitana 3173/2025 (AMVA, 4 nov 2025) le otorgó carácter metropolitano como ruta 270, ID 2108 'Troncal Gratamira - Cafetal' (27,7 km), extendida a Cafetal / Nueva Jerusalén (Bello), operada por la Unión Temporal TMC-THV. El trazado ArcGIS es el anillo urbano anterior (21,27 km). Sin viajes: sin intervalos publicados para el nuevo recorrido."
