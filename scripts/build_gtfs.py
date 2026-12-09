@@ -261,7 +261,10 @@ def main():
     for feature in stops_gj["features"]:
         props = feature["properties"]
         route_key = str(props.get(STOP_ROUTE_FIELD))
-        stop_id = str(props.get(STOP_ID_FIELD))
+        # The live paradas layer has no 'globalid' (fields: ruta, parada,
+        # label, itinerario, objectid, linea), which made every stop_id
+        # "None" (1 stop in the whole feed). Fall back to objectid.
+        stop_id = str(props.get(STOP_ID_FIELD) or f"alim_{props.get('objectid')}")
         lon, lat = feature["geometry"]["coordinates"][:2]
 
         stop_record = {
