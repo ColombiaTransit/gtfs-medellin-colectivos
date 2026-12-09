@@ -13,8 +13,18 @@
 # confirmed - stated in every route_desc.
 # Fichas the register marks hold_* (097, 110, 113M) are NOT used.
 #
-# No usable ficha: 097 (both variants) is hold_ambiguous in the register (weekday
-# service ends 10:30); 96 / 096 Horario Esp have no ficha. All routes spatial-only.
+# 097: the register put both 097 fichas on hold_ambiguous (weekday/Saturday
+# service "ends 10:30"). The operator's Instagram post of 1 Aug 2024
+# (https://www.instagram.com/flota_la_v/p/C-IokZjRudk/) gives the service hours of
+# route 097: Mon-Fri 04:00-22:10, Sat 04:00-21:30, Sun/holiday 04:00-21:00, and
+# "ingreso a la Minorista" Mon-Fri 04:00-06:30, Sat/Sun/holiday 04:00-09:00. So the
+# ficha's 10:30 is most likely 10:30 p.m. Applied (2026-12-09, on request):
+#   - 90175 (97 Cauces-Quintalinda): hours from the post + DÍA interval 3/3/5 of
+#     the 2015 ficha "Cauces - Quinta Linda" (p. 398). One variant only.
+#   - 90176 (second Cauces-Quintalinda record, possibly the Minorista variant) and
+#     90179 (Quintalinda-El Vergel; its ficha prints DÍA 48/47/85 against HMD 4,
+#     a source anomaly) stay spatial-only.
+# 96 / 096 Horario Esp have no ficha and stay spatial-only.
 
 operator:
   empresa: "Flota la V"
@@ -23,4 +33,19 @@ operator:
   agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
   output: "gtfs-flotalav"
 
-routes: []
+routes:
+- id_ruta: '90175'
+  codigo: '97'
+  legal_route_code: '097'
+  legal_route_name: Cauces - Quinta Linda
+  match_confidence: probable
+  source_ref: Instagram @flota_la_v, 1 ago 2024 (horarios ruta 097) + Gaceta 4327 (2015), Res. 1047/2015, ficha 097 Cauces - Quinta Linda (pág. 398)
+  route_desc: 'Horario de servicio: publicación del operador en Instagram (@flota_la_v, 1 ago 2024, https://www.instagram.com/flota_la_v/p/C-IokZjRudk/):
+    L-V 04:00-22:10, sábado 04:00-21:30, domingo-festivo 04:00-21:00. Intervalo de despacho DÍA 3/3/5 min (L-V/sábado/domingo-festivo): Gaceta 4327 (2015),
+    Res. 1047/2015 (sistema 6A, SICO UT), ficha técnica 097 Cauces - Quinta Linda; valor de 2015, vigencia actual no confirmada (acto conjunto posterior
+    201950070736/2019 no consultado). ArcGIS tiene dos registros 97 Cauces-Quintalinda (90175, 90176): el horario se aplica solo a 90175. El ingreso a la
+    Minorista (L-V 04:00-06:30; sábado, domingo y festivo 04:00-09:00, según la misma publicación) no se modela. Punta (HMD) no modelada.'
+  schedule:
+    dia_normal: {horario_inicio: "04:00:00", horario_fin: "22:10:00", headway_min: 3}
+    sabado: {horario_inicio: "04:00:00", horario_fin: "21:30:00", headway_min: 3}
+    domingo: {horario_inicio: "04:00:00", horario_fin: "21:00:00", headway_min: 5}

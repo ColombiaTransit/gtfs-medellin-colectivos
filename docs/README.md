@@ -31,7 +31,7 @@ it rather than duplicates.
 | [Cootranscataluña](cootranscataluna.md) | Regular GTFS | 3 routes, 2 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
 | [Copatra](copatra.md) | Regular GTFS | 12 routes, 5 frequency-based (112 from 6A; 90, 91, 93, 95 from 2015 6F/6H fichas, Gaceta 4323), 7 spatial-only |
 | [Flota la Milagrosa](milagrosa.md) | Regular GTFS | 7 routes, 5 frequency-based (2 provisional variants + 1 ambiguous title), 2 spatial-only (register holds) |
-| [Flota la V](flotalav.md) | Regular GTFS | 5 routes, **spatial-only** (097 on hold, 096 no ficha) |
+| [Flota la V](flotalav.md) | Regular GTFS | 5 routes, 1 frequency-based (097: hours from operator Instagram 2024, interval 2015 ficha), 4 spatial-only |
 | [Palenque Robledal](palenque.md) | Regular GTFS | 22 routes, 16 frequency-based from 2025 act (Res. 202550088689; matches probable/provisional), 6 spatial-only |
 | [Invetrans](invetrans.md) | Regular GTFS | 2 routes, 2 frequency-based, 0 spatial-only |
 | [Coinvetrans](coinvetrans.md) | Regular GTFS | 4 routes, 4 frequency-based, 0 spatial-only |
@@ -94,12 +94,12 @@ source kind and the match confidence. Status in December 2026:
 | Source kind | Routes |
 |---|---|
 | Official act 2025/2026 | 64 |
-| Official 2015 ficha | 52 |
+| Official 2015 ficha | 53 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 4 |
 | Operator / public source (website, photos, PDF, press release) | 19 |
 | Assumed frequency | 1 |
-| Stops and shapes only | 98 |
+| Stops and shapes only | 97 |
 | Eliminated by a later act (excluded) | 4 |
 | Not built | 3 |
 

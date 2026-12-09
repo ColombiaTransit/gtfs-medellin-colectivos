@@ -126,7 +126,7 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90198,113M,Pablo E.,Flota la Milagrosa,6A,milagrosa,no,spatial_only,,
 90174,096 Horario Esp,Buenos Aires,Flota la V,6A,flotalav,no,spatial_only,,
 90173,96,Buenos Aires,Flota la V,6A,flotalav,no,spatial_only,,
-90175,97,Cauces-Quintalinda,Flota la V,6A,flotalav,no,spatial_only,,
+90175,97,Cauces-Quintalinda,Flota la V,6A,flotalav,yes,official_2015,probable,"Instagram @flota_la_v, 1 ago 2024 (horarios ruta 097) + Gaceta 4327 (2015), Res. 1047/2015, ficha 097 Cauces - Quinta Linda (pág. 398)"
 90176,97,Cauces-Quintalinda,Flota la V,6A,flotalav,no,spatial_only,,
 90179,97,Quintalinda-El Vergel,Flota la V,6A,flotalav,no,spatial_only,,
 90009,304,Comercial Hotelera derecha,Invetrans,"Circular 304, 305, 308, 308D, 309, 309D",invetrans,yes,official_2025_2026,confirmed,Res. 202550076150/2025 ruta 304 Ruta Comercial Hotelera Horario
