@@ -21,10 +21,14 @@
 # tables in raw/sotrames_scrape.json have nowhere to attach and should
 # stay unattached until/unless its own route codes turn up somewhere.
 #
-# ONE unresolved naming mismatch: SAO6's site lists "C6-014A" and
-# "C6-015"; ArcGIS instead has "C6-015A" and "C6-016A" - these don't
-# overlap. Flagged inline below on the affected two routes with a
-# tentative, UNVERIFIED guess at which name might belong to which code.
+# Names of C6-014A / C6-015A / C6-016A resolved (Dec 2026) from the
+# ArcGIS 'linea' field (printed by scripts/inspect_fields.py in CI):
+#   C6-014A Villa Hermosa - Prado (new in ArcGIS, also on SAO6's site)
+#   C6-015A Villa de Guadalupe - Estación Hospital
+#   C6-016A Granizal - Estación Hospital
+# Other sources number these differently (SAO6's site: Villa de Guadalupe
+# = "C6-015"; the Metro's list: Granizal = "C6-015"); the ArcGIS codes are
+# used here because they are the join key for geometry and stops.
 #
 # Next real gap to close: schedule data for both operators. SAO6's own
 # website is a confirmed dead end (checked their /rutas listing AND an
@@ -1042,14 +1046,41 @@ routes:
           - ["05:00:00", "06:00:00", 30]
           - ["06:00:00", "20:00:00", 12]
           - ["20:00:00", "22:00:00", 30]
-  # C6-015A / C6-016A: confirmed to exist in ArcGIS but don't match SAO6's
-  # site (which instead lists "C6-014A"/"C6-015" - codes ArcGIS doesn't
-  # have). Names below are UNVERIFIED guesses; check ArcGIS's own
-  # 'linea'/'itinerario' text for these two codes before trusting.
+  - route_id: "C6-014A"
+    operator: sao6
+    route_short_name: "014A"
+    route_long_name: "Villa Hermosa - Prado"
+    route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
+    day_types:
+      laborable:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 10]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      sabado:
+        first_departure: "04:30:00"
+        last_departure: "23:00:00"
+        windows:
+          - ["04:30:00", "06:00:00", 30]
+          - ["06:00:00", "08:00:00", 6]
+          - ["08:00:00", "16:00:00", 12]
+          - ["16:00:00", "20:00:00", 6]
+          - ["20:00:00", "23:00:00", 30]
+      domingo_festivo:
+        first_departure: "05:00:00"
+        last_departure: "22:00:00"
+        windows:
+          - ["05:00:00", "06:00:00", 30]
+          - ["06:00:00", "20:00:00", 12]
+          - ["20:00:00", "22:00:00", 30]
   - route_id: "C6-015A"
     operator: sao6
     route_short_name: "015A"
-    route_long_name: "UNVERIFIED - possibly 'Villa Hermosa - Estación Prado' (SAO6 site calls this C6-014A)"
+    route_long_name: "Villa de Guadalupe - Estación Hospital"
     route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:
@@ -1111,7 +1142,7 @@ routes:
   - route_id: "C6-016A"
     operator: sao6
     route_short_name: "016A"
-    route_long_name: "UNVERIFIED - possibly 'Villa de Guadalupe - Estación Hospital' (SAO6 site calls this C6-015)"
+    route_long_name: "Granizal - Estación Hospital"
     route_desc: "Intervalos = máximos AMVA Res. MO-249/2017 para alimentadores (no horario real por ruta). Horario de servicio ASUMIDO = horario Metro (L-S 04:30-23:00, D/F 05:00-22:00)."
     day_types:
       laborable:

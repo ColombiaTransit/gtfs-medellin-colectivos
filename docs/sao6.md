@@ -3,7 +3,7 @@
 Builder: `scripts/build_gtfs.py` (shared with MDO) · Output:
 `gtfs-medellin-colectivos.zip`
 
-**31/31 routes with real geometry. Frequencies are the official AMVA
+**32/32 routes with real geometry. Frequencies are the official AMVA
 maximum intervals for feeder services, not a per-route timetable.**
 No per-route schedule is published anywhere: under the SITVA parameters
 the Metro builds its own Programa de Servicios de Operación (PSO) and only
@@ -55,14 +55,13 @@ item 8 — this file is a short pointer, not a duplicate.
   "Mapa del Recorrido" tab (Google MyMaps embed) and a "Video del
   Trayecto" tab, plus a one-sentence description. **No headway/timetable
   data exists on the site at all**, confirmed by checking, not assumed.
-- One unresolved route-code mismatch: SAO6's own `/rutas` page lists
-  `C6-014A`/`C6-015`; the ArcGIS layer instead has `C6-015A`/`C6-016A`
-  for that same numeric neighborhood — flagged in
-  `data/operators.yml.example` with a guess at the correspondence, not
-  verified.
+- Route codes (resolved Dec 2026 from the ArcGIS `linea` field): C6-014A
+  Villa Hermosa – Prado (added to ArcGIS later, now in the feed), C6-015A
+  Villa de Guadalupe – Estación Hospital, C6-016A Granizal – Estación
+  Hospital. SAO6's site and the Metro's list number some of these
+  differently; the feed follows ArcGIS, the join key for geometry.
 
 ## Known gaps / next steps
 - Per-route schedules: request the Metro's PSO (derecho de petición);
   SAO6's website has no timetables.
 - Service span per route is assumed (Metro hours) except C6-010.
-- The `C6-014A`/`C6-015` vs. `C6-015A`/`C6-016A` naming mismatch.
