@@ -16,6 +16,28 @@ LATER_OPERATING_ACT_REVIEW_REQUIRED, and the other routes only have Moovit data
 ArcGIS route. So: stops + shapes only, until the later acts are checked.
 ```
 
+### Later acts checked (9 December 2026)
+
+Conducciones América appears in only two current acts, both for **joint routes
+already built in other feeds**:
+
+| Act | Route | Built in |
+|---|---|---|
+| Res. 202550051387/2025 (Gaceta 5627) | 302 Circular Izquierda (with Poblado Laureles and La Mayoritaria) | `gtfs-pobladolaureles` |
+| Res. 202650039611/2026 (Gaceta 5830) | 229i Barrio Nuevo (with Tax Maya and Metrosán) | `gtfs-metrosan` |
+
+No act was found for the operator's **own 16 routes**:
+
+- The Gaceta historic archive (to 28 Aug 2026) was searched for "Conducciones",
+  "8A", "San Javier", "Floresta", "Corazón" and "reestructuran oficiosamente".
+  The only 8A restructuring is Res. 202650051889/2026, which is for Poblado
+  Laureles only.
+- The new Gaceta portal (`/gacetas/consulta-publica`, Gacetas 5915–6002, from 28
+  Aug 2026) was scanned act by act. It has no route restructuring.
+
+The 16 routes stay spatial-only. The next step is a derecho de petición, or the
+2015 fichas (Gaceta 4325) if their use as historical values is wanted.
+
 ## Routes
 
 | ArcGIS | Source | Hours and interval values (raw) | Match |
