@@ -346,3 +346,65 @@ routes:
   - id_ruta: 90133
     codigo: "Anillo F2 Carrera 65"
     route_desc: "Ruta trasladada al Área Metropolitana: Res. 202550076162/2025 (Medellín) dispuso el traslado y la Res. Metropolitana 3173/2025 (AMVA, 4 nov 2025) le otorgó carácter metropolitano como ruta 270, ID 2108 'Troncal Gratamira - Cafetal' (27,7 km), extendida a Cafetal / Nueva Jerusalén (Bello), operada por la Unión Temporal TMC-THV. El trazado ArcGIS es el anillo urbano anterior (21,27 km). Sin viajes: sin intervalos publicados para el nuevo recorrido."
+
+  # 254 integrated routes: Res. 202550076162/2025 extended/changed 254i (254IA) and
+  # 254IB (considerando 1.4) and created 254-1i (10.71 km) and 254-2i (11.68 km),
+  # both "Estación Hospital Integrada". PROVISIONAL mapping by order and length:
+  # 254i/254IA (90105, 12.1 km in ArcGIS) -> 254-1i; 254iB TV 73 (90106, 13.0 km) -> 254-2i.
+  # The ArcGIS geometry predates the 2025 change.
+  - id_ruta: 90105
+    codigo: "254i"
+    legal_route_code: "254-1i"
+    legal_route_name: "Estación Hospital Integrada"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    source_ref: "Res. 202550076162/2025 ruta 254-1i (GTPC 236010)"
+    route_desc: "PROVISIONAL: Res. 202550076162/2025, ruta 254-1i Estación Hospital Integrada (10,71 km). La resolución amplía o cambia el recorrido de la 254i Pilarica Integrada (considerando 1.4); asignación a este registro por orden (254IA -> 254-1i) y longitud, no por nombre. Trazado ArcGIS anterior al cambio de 2025. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:30-22:30 PP/PVE/PVM 10/15/12"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 12}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 15}
+      sabado:
+        raw: "04:30-22:20 PP/PVE/PVM 12/18/14"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 14}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 18}
+      domingo:
+        raw: "04:45-22:10 PP/PVE/PVM 15/20/20"
+        windows:
+          - {horario_inicio: "04:45:00", horario_fin: "20:30:00", headway_min: 20}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 20}
+
+  - id_ruta: 90106
+    codigo: "254iB_TV 73"
+    legal_route_code: "254-2i"
+    legal_route_name: "Estación Hospital Integrada"
+    match_confidence: provisional
+    source_url: "https://www.medellin.gov.co/normograma/docs/astrea/docs/r_smmed_76162_2025.htm"
+    source_ref: "Res. 202550076162/2025 ruta 254-2i (GTPC 236020)"
+    route_desc: "PROVISIONAL: Res. 202550076162/2025, ruta 254-2i Estación Hospital Integrada (11,68 km). La resolución reestructura la 254IB Pilarica (considerandos 1.4 y 5) y elimina la variante 254IB TV 75; asignación a este registro (254iB TV 73) por orden (254IB -> 254-2i) y longitud, no por nombre. Trazado ArcGIS anterior al cambio de 2025. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada."
+    schedule:
+      dia_normal:
+        raw: "04:30-22:20 PP/PVE/PVM 10/20/15"
+        windows:
+          - {horario_inicio: "04:30:00", horario_fin: "20:30:00", headway_min: 15}
+          - {horario_inicio: "20:30:00", horario_fin: "22:20:00", headway_min: 20}
+      sabado:
+        raw: "04:40-22:30 PP/PVE/PVM 12/18/14"
+        windows:
+          - {horario_inicio: "04:40:00", horario_fin: "20:30:00", headway_min: 14}
+          - {horario_inicio: "20:30:00", horario_fin: "22:30:00", headway_min: 18}
+      domingo:
+        raw: "04:50-22:10 PP/PVE/PVM 15/20/20"
+        windows:
+          - {horario_inicio: "04:50:00", horario_fin: "20:30:00", headway_min: 20}
+          - {horario_inicio: "20:30:00", horario_fin: "22:10:00", headway_min: 20}
+
+  # Eliminated by Res. 202550076162/2025, considerando 5 (Castilla and Conaltracoop
+  # could not serve them): left out of the feed.
+  - {id_ruta: 90117, codigo: "280", status: eliminated, source_ref: "eliminated by Res 202550076162/2025 considerando 5"}
+  - {id_ruta: 90118, codigo: "280 Directa", status: eliminated, source_ref: "eliminated by Res 202550076162/2025 considerando 5"}
+  - {id_ruta: 90371, codigo: "254iB_TV 75", status: eliminated, source_ref: "eliminated by Res 202550076162/2025 considerando 5"}
+  - {id_ruta: 90114, codigo: "263ii", status: eliminated, source_ref: "eliminated by Res 202550076162/2025 considerando 5"}

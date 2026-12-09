@@ -17,7 +17,7 @@ it rather than duplicates.
 | [Tax Maya](taxmaya.md) | Regular GTFS | 11 routes, all frequency-based (195ii corrected to 14/14/26 min, Dec 2026) |
 | [Metrosán](metrosan.md) | Regular GTFS | 11 routes, all frequency-based: 8 from 2025 act, 229i from 2026 act, 2 from Gaceta 4325 |
 | [Transacoop](transacoop.md) | Regular GTFS | 9 routes, 8 frequency-based (provisional number-order match), 1 spatial-only |
-| [Transporte Medellín Castilla](castilla.md) | Regular GTFS | 34 routes, 11 frequency-based from 2025 act (Res. 202550076162), 23 spatial-only |
+| [Transporte Medellín Castilla](castilla.md) | Regular GTFS | 34 ArcGIS routes, 4 eliminated by the 2025 act; 30 built: 13 frequency-based from Res. 202550076162 (2 provisional 254 integradas), 17 spatial-only |
 | [Expreso Campo Valdés](campovaldes.md) | Regular GTFS | 7 routes, 5 frequency-based from Gaceta (2 provisional), 2 spatial-only; hours assumed 03:00–22:00 (marked) |
 | [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, Res. 202650052363/2026 (system 6B) maximum intervals (2 provisional) |
 | [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
@@ -93,13 +93,13 @@ source kind and the match confidence. Status in December 2026:
 
 | Source kind | Routes |
 |---|---|
-| Official act 2025/2026 | 64 |
+| Official act 2025/2026 | 66 |
 | Official 2015 ficha | 53 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 4 |
 | Operator / public source (website, photos, PDF, press release) | 19 |
 | Assumed frequency | 1 |
-| Stops and shapes only | 97 |
-| Eliminated by a later act (excluded) | 4 |
+| Stops and shapes only | 91 |
+| Eliminated by a later act (excluded) | 8 |
 | Not built | 3 |
 

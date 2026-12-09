@@ -2,9 +2,10 @@
 
 Builder: `scripts/build_gtfs_arcgis.py data/castilla_route_mapping.yml` · Output: `gtfs-castilla.zip`
 
-**34 routes**, every Castilla route in the ArcGIS routes layer. **11 routes have
-frequency-based trips** from the 2025 official act; the other 23 are spatial-only.
-The feed has 1,251 stops, 66 trips and 168 frequency windows.
+**34 routes** in the ArcGIS routes layer. **4 were eliminated** by the 2025 act and
+are left out, so the feed has **30 routes**: **13 with frequency-based trips** from
+the 2025 official act, and 17 spatial-only. The feed has 78 trips and 192
+frequency windows.
 
 This is the largest operator in the ArcGIS layer. It runs the Castilla, 12 de
 Octubre, Pilarica, Florencia and Santander routes in the northwest (comuna 5/6)
@@ -32,6 +33,8 @@ and the 14 "Anillo" circulars on the Carrera 65 and Carrera 73 corridors.
 | 263i (90113) | 263-1i Estación Tricentenario | 04:00-22:50 PP/PVE/PVM 5/10/7 | 04:30-22:20 PP/PVE/PVM 10/14/12 | provisional |
 | 306A (90125) | 306-2i Circular Noroccidental Antihorario | 03:30-22:50 PP/PVE/PVM 8/10/15 | 03:40-22:30 PP/PVE/PVM 13/15/20 | provisional |
 | 306B (90126) | 306-1i Circular Noroccidental Horario | 03:30-23:15 PP/PVE/PVM 10/12/8 | 03:40-22:30 PP/PVE/PVM 16/16/20 | provisional |
+| 254i (90105) | 254-1i Estación Hospital Integrada | 04:30-22:30 PP/PVE/PVM 10/15/12 | 04:45-22:10 PP/PVE/PVM 15/20/20 | provisional |
+| 254iB TV 73 (90106) | 254-2i Estación Hospital Integrada | 04:30-22:20 PP/PVE/PVM 10/20/15 | 04:50-22:10 PP/PVE/PVM 15/20/20 | provisional |
 
 Match levels: **confirmed** means the same code and name. **probable** means a
 name match with a renumbered code. **provisional** means a name-only match, a
@@ -40,9 +43,22 @@ assumed direction (306A Izquierda = antihorario, 306B Derecha = horario). Source
 `data/resolutions/2025_official_service_windows_and_headways_by_day.csv` and
 `2025_castilla_34_legacy_arcgis_reverse_review.csv`.
 
+**254-1i / 254-2i (provisional, 9 Dec 2026).** The act extends or changes 254i
+Pilarica Integrada (254IA) and 254IB Pilarica (considerando 1.4). It eliminates
+254IB TV 75 and creates 254-1i (10.71 km) and 254-2i (11.68 km), both called
+"Estación Hospital Integrada". They are assigned by order and length: 254i (90105,
+12.1 km in ArcGIS) gets 254-1i, and 254iB TV 73 (90106, 13.0 km) gets 254-2i. The
+ArcGIS geometry predates the change.
+
+**Eliminated (considerando 5).** Castilla and Conaltracoop said they could not
+serve 280 Santander – Carrera 73 (90117), 280 Directa (90118), 254IB TV 75
+(90371) and 263II 12 de Octubre – Estación Tricentenario (90114). The act
+approves their elimination, so they are listed with `status: eliminated` and
+left out of the feed.
+
 Spatial-only routes: the 14 Anillo routes (TRONCAL 4–13 have no values in the
-act, and TRONCAL 65/73 have no defensible 1:1 ArcGIS match), plus 254i, 254iB
-TV 73/75, 261i Der/Izq, 261ii, 263ii, 265, 280 and 280 Directa, which have no
+act, and TRONCAL 65/73 have no defensible 1:1 ArcGIS match; Anillo F2 is now
+metropolitan, see below), plus 261i Der/Izq, 261ii and 265, which have no
 defensible 2025 match.
 
 ## Route 254 IP (operator flyer, not built)
@@ -56,9 +72,9 @@ Antioquia, the Hospital Pablo Tobón Uribe and CC Florida.
 
 - It is not built. No ArcGIS layer has it, the flyer map is schematic, and the
   flyer gives no frequency.
-- The three ArcGIS 254 integrated records are different routes. 254i (90105),
-  254iB TV 73 (90106) and 254iB TV 75 (90371) all run between Estación Hospital
-  and Robledo/Pilarica (6.277 N), and none of them reaches López de Mesa.
+- 254 IP is different from the ArcGIS 254 integrated records. 254i (90105),
+  254iB TV 73 (90106) and the eliminated TV 75 (90371) all run between Estación
+  Hospital and Robledo/Pilarica (6.277 N), and none of them reaches López de Mesa.
 - Res. 202550076162/2025 has two integrated 254 routes, **254-1i** and
   **254-2i**, both called "Estación Hospital Integrada":
 
@@ -67,8 +83,8 @@ Antioquia, the Hospital Pablo Tobón Uribe and CC Florida.
   | 254-1i | 04:30–22:30 | 04:30–22:20 | 04:45–22:10 | 10/15/12 |
   | 254-2i | 04:30–22:20 | 04:40–22:30 | 04:50–22:10 | 10/20/15 |
 
-  There are three ArcGIS records but only two legal routes, so no 1:1 match has
-  been made. 254 IP has hours different from both and may be later than the act.
+  They are applied provisionally to 90105 and 90106 (see above). 254 IP has
+  hours different from both and may be later than the act.
 
 ## Anillo F2 is now a metropolitan route
 
@@ -148,8 +164,7 @@ These were superseded by the 2025 act.
   quirk exists for Coopetransa and Transporte Aranjuez Santa Cruz. None of the
   operators built so far was affected.
 - **Each route is built separately.** `Anillo 3H Carrera 65 Horario Esp`
-  (90131), `280 Directa` (90118), `254iB_TV 73` (90106) and `254iB_TV 75`
-  (90371) are separate `id_ruta`s with their own geometry, so they are separate
+  (90131) and `254iB_TV 73` (90106) are separate `id_ruta`s with their own geometry, so they are separate
   GTFS routes. They are not merged with their base routes.
 - **Stop IDs** are per route and direction (`castilla_<id_ruta>_<OD|DO>_<nro_parada>_<objectid>`),
   the same scheme used for the other ArcGIS-based operators.

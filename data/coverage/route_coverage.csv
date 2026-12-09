@@ -218,9 +218,9 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90207,24,Playón de los Comuneros - Oriental,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,confirmed,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
 90211,42,Aranjuez intermedia,Transporte Aranjuez Santa Cruz,6B,aranjuez,yes,official_2025_2026,confirmed,"Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B"
 90080,254,Picacho,Transporte Medellín Castilla,2A,castilla,yes,official_2025_2026,confirmed,254
-90105,254i,Pilarica integrada,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
-90106,254iB_TV 73,Pilarica,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
-90371,254iB_TV 75,Pilarica,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90105,254i,Pilarica integrada,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,Res. 202550076162/2025 ruta 254-1i (GTPC 236010)
+90106,254iB_TV 73,Pilarica,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,Res. 202550076162/2025 ruta 254-2i (GTPC 236020)
+90371,254iB_TV 75,Pilarica,Transporte Medellín Castilla,2B,castilla,no,eliminated,,eliminated by Res 202550076162/2025 considerando 5
 90107,261,Alfonso López Calle 94,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,probable,261-1
 90104,261A,Alfonso López - Viejo Terminal,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,261-2
 90108,261i Der,Derecha Castilla - Estación Universidad,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
@@ -228,11 +228,11 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90110,261ii,Estación Tricentenario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
 90111,263,12 de Octubre - Calle 90,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,confirmed,263
 90113,263i,12 de Octubre - Estación Tricentenario,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,263-1i
-90114,263ii,12 de Octubre - Estación Tricentenario,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90114,263ii,12 de Octubre - Estación Tricentenario,Transporte Medellín Castilla,2B,castilla,no,eliminated,,eliminated by Res 202550076162/2025 considerando 5
 90115,265,Castillita,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
 90116,270i,Gratamira-Estación Acevedo,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,probable,270-i
-90117,280,Santander - Carrera 73,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
-90118,280 Directa,Santander - Carrera 73,Transporte Medellín Castilla,2B,castilla,no,spatial_only,,
+90117,280,Santander - Carrera 73,Transporte Medellín Castilla,2B,castilla,no,eliminated,,eliminated by Res 202550076162/2025 considerando 5
+90118,280 Directa,Santander - Carrera 73,Transporte Medellín Castilla,2B,castilla,no,eliminated,,eliminated by Res 202550076162/2025 considerando 5
 90119,281,Florencia,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,confirmed,281
 90122,283i,Florencia-estación Acevedo,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,probable,283-i
 90124,289,Pilarica Calle 96,Transporte Medellín Castilla,2B,castilla,yes,official_2025_2026,provisional,289
