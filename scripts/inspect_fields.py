@@ -60,9 +60,18 @@ def _dump_route_coverage(routes_path: Path):
         for f in features
     })
 
+    names = {}
+    for f in features:
+        p = f["properties"]
+        names.setdefault(p.get("ruta"), set()).add(
+            f"sentido {p.get('sentido')}: {p.get('itinerario')} | linea: {p.get('linea')} "
+            f"| {round((p.get('SHAPE__Length') or 0) / 1000, 2)} km")
+
     print(f"\n=== Full route list ({len(all_routes)} distinct 'ruta' values) ===")
     for ruta, cuenca in all_routes:
         print(f"  {ruta}  (cuenca {cuenca})")
+        for n in sorted(names.get(ruta, [])):
+            print(f"      {n}")
 
     cuenca_counts = {}
     for _, cuenca in all_routes:
