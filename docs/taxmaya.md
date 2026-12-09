@@ -9,15 +9,15 @@ family (3 routes). 738 real stops, 66 trips, all `frequencies.txt`-based.
 
 | Source | What it gives us | Where |
 |---|---|---|
-| `taxmaya.com` (scraped) | Route names/descriptions, first/last-departure hours for `C23`/`C23i` only | `scripts/scrape_taxmaya.py` |
+| `taxmaya.com` (scraped once) | Route names/descriptions, first/last-departure hours for `C23`/`C23i` only | values kept in `data/taxmaya_route_mapping.yml`; the scraper `scripts/scrape_taxmaya.py` was removed on 9 Dec 2026 (in git history) |
 | Medellín ArcGIS transport layers (`VC_Transporte`) | Current official route geometry (per-direction) + stops (per-direction) for all 13 known Tax Maya `id_ruta`s | `scripts/download_medellin_transporte_layers.py`, `raw/medellin_raw/` |
 | Gaceta Oficial N°4325 (Resolución 1155 de 2015) | Real official headway/schedule data for 9 of the 11 built routes | `data/taxmaya_route_mapping.yml` |
 | Real schedule-board photos (shared directly) | Richer real per-day-type hours (not just headway) for `195`/`195i` specifically | `data/taxmaya_route_mapping.yml` |
 
 Unlike `trscsas.com`, `taxmaya.com`'s real content is present in the plain
 server-rendered HTML (a Google Sites page) — confirmed directly by
-comparing real page source against what a plain HTTP client receives, so
-`scrape_taxmaya.py` doesn't need a browser-rendering workaround. Its route
+comparing real page source against what a plain HTTP client receives (the
+former `scrape_taxmaya.py` needed no browser-rendering workaround). Its route
 map "images" on the Horarios page are static screenshots, not interactive
 Google My Maps embeds — there's no KML export path for this operator at
 all, which is part of why ArcGIS is the only real geometry source here.
