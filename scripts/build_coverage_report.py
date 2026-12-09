@@ -41,6 +41,8 @@ OLD_FEEDS = {
     "trsc": ("Rápido San Cristóbal", "operator_or_public", None),
     "cootransmallat": ("Cootransmallat", "assumed", None),
 }
+TRSC_CFG = {r["id_ruta"]: r for r in
+            yaml.safe_load(Path("data/trsc_route_mapping.yml").read_text(encoding="utf-8"))["routes"]}
 TAXMAYA_PHOTO = {"90288", "90289"}           # 2026 schedule-board photos
 TRANSACOOP_ASSUMED = {"90264"}                # Directa 8, hourly on request
 
@@ -57,7 +59,7 @@ COONATRA = {
 
 KIND_ORDER = ["official_2025_2026", "official_2015", "official_2015_hours_assumed",
               "official_counts_derived", "operator_or_public", "assumed",
-              "spatial_only", "not_built"]
+              "spatial_only", "eliminated", "not_built"]
 
 
 def classify_generic(r):
@@ -133,10 +135,21 @@ def main():
                     k, note = "operator_or_public", "2026 schedule-board photo"
                 if key == "transacoop" and rid in TRANSACOOP_ASSUMED:
                     k, note = "assumed", "hourly on request"
+                if key == "trsc" and rid in TRSC_CFG:
+                    c = TRSC_CFG[rid]
+                    if c.get("legal_2025_schedule"):
+                        k, note = "official_2025_2026", f"Res 202550079865 {c['legal_2025_code']} (max intervals)"
+                    else:
+                        note = f"schedule photo {c.get('schedule_photo')}"
                 conf = "provisional" if key == "transacoop" else ""
+                if key == "trsc" and rid in TRSC_CFG:
+                    conf = TRSC_CFG[rid].get("legal_2025_match", "") if k == "official_2025_2026" \
+                        else TRSC_CFG[rid].get("schedule_confidence", "")
                 status[rid] = (key, "yes", k, conf, note)
             elif rid in ids:
                 status[rid] = (key, "no", "spatial_only", "", "")
+            elif key == "trsc" and TRSC_CFG.get(rid, {}).get("status") == "eliminated":
+                status[rid] = (key, "no", "eliminated", "", "eliminated by Res 202550079865/2025")
 
     for rid, (kind, conf, note) in COONATRA.items():
         status[rid] = ("coonatra", "yes", kind, conf, note)

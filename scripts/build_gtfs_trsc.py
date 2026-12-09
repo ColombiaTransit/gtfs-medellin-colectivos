@@ -39,7 +39,15 @@ independent confirmation. This script writes PROVISIONAL_DATA_WARNING.
 txt alongside the feed listing exactly which routes carry that caveat,
 rather than embedding it silently in the GTFS files themselves.
 
-TRIPS ARE ONLY BUILT for routes whose assigned schedule photo has
+2025 UPDATE: Res 202550079865/2025 restructured and renumbered every TRSC
+service. data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv links the
+new legal codes to the (older) ArcGIS records. Routes with
+`status: eliminated` are skipped. Routes with a `legal_2025_schedule` get
+frequency trips (frequencies.txt) per day type from the legal maximum
+dispatch intervals - a maximum, not an observed headway. Photo trips run
+on "Diario" unless `photo_service_days` restricts them.
+
+PHOTO TRIPS ARE ONLY BUILT for routes whose assigned schedule photo has
 "transcribed": true in data/trsc_schedule_photos.json. Several
 routes have a schedule_photo assigned but it points at a photo that
 was deliberately left untranscribed (COLORED_GRID_CARCEL,
@@ -67,6 +75,7 @@ Output: gtfs-trsc.zip
 
 import csv
 import json
+import shutil
 import sys
 import unicodedata
 import zipfile
@@ -87,6 +96,8 @@ WARNING_PATH = Path("PROVISIONAL_DATA_WARNING.txt")
 
 AVERAGE_SPEED_KMH = 18  # ASSUMED, same figure used elsewhere in this project
 SUSPICIOUS_SNAP_DIST_M = 150  # same threshold used for Coonatra
+
+DAY_SERVICE_MAP = [("dia_normal", "DiaHabil"), ("sabado", "Sabado"), ("domingo", "Domingo")]
 
 CRS_TRANSFORMER = Transformer.from_crs("EPSG:9377", "EPSG:4326", always_xy=True)
 
@@ -192,11 +203,15 @@ def main():
         "agency_url": "https://trscsas.com", "agency_timezone": "America/Bogota",
         "agency_lang": "es",
     }]
-    calendar_rows = [{
-        "service_id": "Diario", "monday": 1, "tuesday": 1, "wednesday": 1,
-        "thursday": 1, "friday": 1, "saturday": 1, "sunday": 1,
-        "start_date": "20260101", "end_date": "20271231",
-    }]
+    all_calendar_rows = {
+        sid: {"service_id": sid, **dict(zip(
+            ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"], days)),
+            "start_date": "20260101", "end_date": "20271231"}
+        for sid, days in [("Diario", [1] * 7), ("DiaHabil", [1] * 5 + [0, 0]),
+                          ("Sabado", [0] * 5 + [1, 0]), ("Domingo", [0] * 6 + [1])]
+    }
+    used_services = set()
+    frequency_rows = []
 
     route_rows, stop_rows, trip_rows, shape_rows, stop_time_rows = [], [], [], [], []
     provisional_notes = []
@@ -209,13 +224,33 @@ def main():
         nombre = route_cfg["nombre"]
         route_id = f"trsc_{id_ruta}"
 
+        if route_cfg.get("status") == "eliminated":
+            provisional_notes.append(f"EXCLUDED: {codigo} ({nombre}, id_ruta={id_ruta}) - "
+                                      f"service eliminated by Res 202550079865/2025")
+            continue
+
+        legal_code = route_cfg.get("legal_2025_code")
+        legal_schedule = route_cfg.get("legal_2025_schedule")
+        desc = []
+        if legal_code:
+            desc.append(f"Res 202550079865/2025 code {legal_code} "
+                        f"(match {route_cfg.get('legal_2025_match', '?')}, ArcGIS geometry predates the act)")
+        if legal_schedule:
+            desc.append("Frequencies = legal maximum dispatch intervals, not observed headways")
+
         if route_cfg.get("identity_confidence") == "provisional":
             provisional_notes.append(f"ROUTE IDENTITY provisional: {codigo} ({nombre}, "
                                       f"id_ruta={id_ruta}) - see data/trsc_route_mapping.yml")
 
+        if legal_schedule:
+            provisional_notes.append(f"LEGAL 2025 FREQUENCIES: {codigo} ({nombre}, id_ruta={id_ruta}) "
+                                      f"runs at the maximum intervals of legal route {legal_code} "
+                                      f"(match {route_cfg.get('legal_2025_match')}) - see "
+                                      f"data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv")
         route_rows.append({
             "route_id": route_id, "agency_id": "trsc",
             "route_short_name": codigo, "route_long_name": nombre, "route_type": 3,
+            "route_desc": ". ".join(desc),
         })
 
         schedule_key = route_cfg.get("schedule_photo")
@@ -228,7 +263,7 @@ def main():
                     provisional_notes.append(f"SCHEDULE provisional: {codigo} ({nombre}, "
                                               f"id_ruta={id_ruta}) uses {schedule_key} - "
                                               f"see data/trsc_route_mapping.yml")
-            else:
+            elif not legal_schedule:
                 provisional_notes.append(f"SCHEDULE NOT BUILT: {codigo} ({nombre}, "
                                           f"id_ruta={id_ruta}) references {schedule_key}, "
                                           f"which was never transcribed (see "
@@ -293,11 +328,38 @@ def main():
                 stop_rows.append({"stop_id": s["stop_id"], "stop_name": s["name"],
                                    "stop_lat": s["lat"], "stop_lon": s["lon"]})
 
+            if legal_schedule:
+                any_trips_for_route = True
+                for day_key, service_id in DAY_SERVICE_MAP:
+                    w = legal_schedule.get(day_key)
+                    if not w:
+                        continue
+                    used_services.add(service_id)
+                    trip_id = f"{shape_id}_{service_id}"
+                    trip_rows.append({"route_id": route_id, "service_id": service_id,
+                                       "trip_id": trip_id, "shape_id": shape_id})
+                    for seq, s in enumerate(ordered_stops):
+                        fraction = s["dist_along"] / total_len_m if total_len_m > 0 else 0
+                        t = add_seconds(w["horario_inicio"], running_time_s * fraction)
+                        stop_time_rows.append({
+                            "trip_id": trip_id, "stop_id": s["stop_id"], "stop_sequence": seq,
+                            "arrival_time": t, "departure_time": t,
+                        })
+                    frequency_rows.append({"trip_id": trip_id, "start_time": w["horario_inicio"],
+                                           "end_time": w["horario_fin"],
+                                           "headway_secs": w["headway_min"] * 60})
+
+            photo_services = ([sid for key, sid in DAY_SERVICE_MAP
+                               if key in route_cfg.get("photo_service_days", [])]
+                              or ["Diario"])
             if times:
                 any_trips_for_route = True
-                for trip_idx, dep_time in enumerate(times):
-                    trip_id = f"{shape_id}_{trip_idx}"
-                    trip_rows.append({"route_id": route_id, "service_id": "Diario",
+                for (trip_idx, dep_time), service_id in (
+                        (x, sid) for sid in photo_services for x in enumerate(times)):
+                    used_services.add(service_id)
+                    trip_id = (f"{shape_id}_{trip_idx}" if service_id == "Diario"
+                               else f"{shape_id}_{service_id}_{trip_idx}")
+                    trip_rows.append({"route_id": route_id, "service_id": service_id,
                                        "trip_id": trip_id, "shape_id": shape_id})
                     for seq, s in enumerate(ordered_stops):
                         fraction = s["dist_along"] / total_len_m if total_len_m > 0 else 0
@@ -325,11 +387,13 @@ def main():
 
     # Deduplicate stops (same stop_id can appear once per direction built,
     # never truly duplicated since stop_id includes dir_suffix + nro_parada)
-    OUT_DIR.mkdir(exist_ok=True)
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)
+    OUT_DIR.mkdir()
     write_csv(OUT_DIR / "agency.txt", ["agency_id", "agency_name", "agency_url",
               "agency_timezone", "agency_lang"], agency_rows)
     write_csv(OUT_DIR / "routes.txt", ["route_id", "agency_id", "route_short_name",
-              "route_long_name", "route_type"], route_rows)
+              "route_long_name", "route_desc", "route_type"], route_rows)
     write_csv(OUT_DIR / "stops.txt", ["stop_id", "stop_name", "stop_lat", "stop_lon"], stop_rows)
     write_csv(OUT_DIR / "trips.txt", ["route_id", "service_id", "trip_id", "shape_id"], trip_rows)
     write_csv(OUT_DIR / "shapes.txt", ["shape_id", "shape_pt_lat", "shape_pt_lon",
@@ -337,7 +401,11 @@ def main():
     write_csv(OUT_DIR / "stop_times.txt", ["trip_id", "stop_id", "stop_sequence",
               "arrival_time", "departure_time"], stop_time_rows)
     write_csv(OUT_DIR / "calendar.txt", ["service_id", "monday", "tuesday", "wednesday",
-              "thursday", "friday", "saturday", "sunday", "start_date", "end_date"], calendar_rows)
+              "thursday", "friday", "saturday", "sunday", "start_date", "end_date"],
+              [all_calendar_rows[sid] for sid in all_calendar_rows if sid in used_services])
+    if frequency_rows:
+        write_csv(OUT_DIR / "frequencies.txt", ["trip_id", "start_time", "end_time",
+                  "headway_secs"], frequency_rows)
 
     with (OUT_DIR / "feed_info.txt").open("w", newline="") as fh:
         fh.write("feed_publisher_name,feed_publisher_url,feed_lang\n")

@@ -38,9 +38,22 @@
 # photo, which is NOT the same Roblemar) are recorded in
 # data/trsc_schedule_photos.json but are not attached to any route here.
 
+# 2025 UPDATE (Res 202550079865/2025, Gaceta 5671): all TRSC services were
+# restructured and renumbered (GTPC 23701-23728, codes 255-1 ... 256-1v).
+# The ArcGIS geometry (fecha_actualizacion 2025-08-14) predates the act and
+# still carries the old codes. Crosswalk + photo QA:
+# data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv
+#   status: eliminated      -> route excluded from the feed
+#   legal_2025_schedule     -> frequency trips from the legal maximum
+#                              intervals (DiaHabil/Sabado/Domingo)
+#   photo_service_days      -> photo departures only on those day types
+# Photo trips without photo_service_days keep the old "Diario" service.
+
 routes:
   # --- Confirmed identity (website name matches exactly or near-exactly) ---
   - id_ruta: "90081"
+    legal_2025_code: "255-6"
+    legal_2025_match: weak
     codigo: "255A"
     nombre: "Nuevo Occidente-Las Flores"
     tipo: "Directa Centro"
@@ -49,6 +62,8 @@ routes:
     schedule_photo: null
 
   - id_ruta: "90082"
+    legal_2025_code: "255-9"
+    legal_2025_match: medium
     codigo: "255D"
     nombre: "San Cristóbal -Conexión vial"
     tipo: "Directa Centro"
@@ -61,6 +76,12 @@ routes:
       # hours matched this photo's time range) + VEH grid's unmarked rows
 
   - id_ruta: "90083"
+    legal_2025_code: "255-1"
+    legal_2025_match: probable  # exact name; geometry predates the shortening
+    legal_2025_schedule:  # Res 202550079865/2025 (Gaceta 5671), see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv; 04:30-20:30 = PVM maximum
+      dia_normal: {horario_inicio: "08:00:00", horario_fin: "19:40:00", headway_min: 12}
+      sabado: {horario_inicio: "08:00:00", horario_fin: "19:40:00", headway_min: 16}
+      # domingo: intervals published but no service hours ("-") - no trips
     codigo: "255"
     nombre: "San Cristóbal - Doña María"
     tipo: "Directa Centro"
@@ -71,6 +92,8 @@ routes:
       # itinerary siblings (see below), not this base route
 
   - id_ruta: "90084"
+    legal_2025_code: "255-1i"
+    legal_2025_match: strong  # legal PVM is 0 - no daytime interval, no trips
     codigo: "255i"
     nombre: "Metrocable Aurora-Cárcel"
     tipo: "Integrada"
@@ -83,6 +106,8 @@ routes:
       # weaker "share REGINA across all four Aurora branches" idea
 
   - id_ruta: "90085"
+    legal_2025_code: "255-2i"
+    legal_2025_match: medium
     codigo: "255iD"
     nombre: "Metrocable La Aurora"
     tipo: "Integrada"
@@ -93,7 +118,7 @@ routes:
     identity_confidence: provisional  # stop addresses (CR 99-131, CL 62-72)
       # are geographically consistent with the far-west Pajarito corridor;
       # not independently confirmed
-    schedule_photo: "HUECO_PAJARITO"
+    schedule_photo: null  # was HUECO_PAJARITO: its 03:45-19:00 window is legal 255-4 (no ArcGIS record), not 255-2i (08:00-15:00)
     schedule_confidence: provisional  # two candidates existed
       # (HUECO_PAJARITO, or the PARQUE_METRO_PAJARITO column in the 5-route
       # spreadsheet) - HUECO_PAJARITO chosen as the dedicated single-route
@@ -108,16 +133,22 @@ routes:
       # resolved entirely through the official ArcGIS data and the
       # otherwise-orphaned "255 PALMITAS" schedule photo
     identity_confidence: confirmed
-    schedule_photo: "255_PALMITAS"
+    schedule_photo: null  # was 255_PALMITAS: 255P replaced by the 256 family (Res 202550079865); photo matches no 256 departure list
     schedule_confidence: confirmed
 
   - id_ruta: "90087"
+    legal_2025_code: "255-1v"
+    legal_2025_match: strong
+    legal_2025_schedule:  # Res 202550079865/2025 (Gaceta 5671), see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv; 04:30-20:30 = PVM maximum
+      dia_normal: {horario_inicio: "05:45:00", horario_fin: "19:20:00", headway_min: 25}
+      sabado: {horario_inicio: "05:45:00", horario_fin: "19:20:00", headway_min: 25}
+      domingo: {horario_inicio: "05:45:00", horario_fin: "19:20:00", headway_min: 30}
     codigo: "255V1"
     nombre: "Vereda El Llano - Parque San Cristóbal"
     tipo: "Directa No Centro"
     website_match: "Ruta 255 V1 El Llano"
     identity_confidence: confirmed
-    schedule_photo: "255_LLANO"
+    schedule_photo: null  # was 255_LLANO: 10 departures with gaps up to 170 min cannot be 255-1v (max 25); moved to 90088
     schedule_confidence: provisional  # shared across this route AND 90351
       # (a structurally different Integrada route with the official name
       # "El Llano" itself) AND three website-only itinerary variants
@@ -125,14 +156,22 @@ routes:
       # widest shared-schedule assumption in this whole file
 
   - id_ruta: "90088"
+    legal_2025_code: "255-5v"
+    legal_2025_match: strong
+    photo_service_days: [dia_normal, sabado]  # 255_LLANO has 10 departures from
+      # 04:20 = legal 255-5v: 10 services/day Mon-Sat from 04:20. Sunday has
+      # 2 legal services with no times - no Sunday trips.
     codigo: "255V1D"
     nombre: "Vereda El Llano - Centro"
     tipo: "Directa Centro"
     website_match: "Ruta 255 V1D"
     identity_confidence: confirmed
-    schedule_photo: null
+    schedule_photo: "255_LLANO"
+    schedule_confidence: probable  # count (10) and first departure (04:20) equal legal 255-5v
 
   - id_ruta: "90089"
+    legal_2025_code: "255-6v"
+    legal_2025_match: strong  # legal counts only, no times - no trips
     codigo: "255V2"
     nombre: "Vereda Yolombó - Parque San Cristóbal"
     tipo: "Directa No Centro"
@@ -141,6 +180,8 @@ routes:
     schedule_photo: null
 
   - id_ruta: "90090"
+    legal_2025_code: "255-7v"
+    legal_2025_match: strong  # legal counts only, no times - no trips
     codigo: "255V3"
     nombre: "Derecha Vereda Boquerón - Parque San Cristóbal"
     tipo: "Directa No Centro"
@@ -150,6 +191,7 @@ routes:
     schedule_photo: null
 
   - id_ruta: "90091"
+    status: eliminated  # Res 202550079865/2025 considerando 2 - excluded from the feed
     codigo: "255V3"
     nombre: "Izquierda Vereda Boquerón - Parque San Cristóbal"
     tipo: "Directa No Centro"
@@ -158,6 +200,12 @@ routes:
     schedule_photo: null
 
   - id_ruta: "90092"
+    legal_2025_code: "255-5"
+    legal_2025_match: strong  # 34.6 km in the resolution = 34.6 km in ArcGIS
+    legal_2025_schedule:  # Res 202550079865/2025 (Gaceta 5671), see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv; 04:30-20:30 = PVM maximum
+      dia_normal: {horario_inicio: "05:00:00", horario_fin: "19:40:00", headway_min: 60}
+      sabado: {horario_inicio: "05:00:00", horario_fin: "19:40:00", headway_min: 25}
+      # domingo: no service hours published - no trips
     codigo: "255A"
     nombre: "Nuevo Occidente El Tirol"
     tipo: "Directa Centro"
@@ -166,10 +214,12 @@ routes:
       # this route's real map against 90093's on trscsas.com and judged
       # them to share the same website listing despite different routes/
       # different official names
-    schedule_photo: "255_A_MORAVIA"
+    schedule_photo: null  # was 255_A_MORAVIA (shared); now legal 255-5 intervals
     schedule_confidence: provisional  # shared with 90093 on the same basis
 
   - id_ruta: "90093"
+    legal_2025_code: "255-7 or 255-8"
+    legal_2025_match: weak
     codigo: "255A"
     nombre: "Las Flores-Moravia-Centro"
     tipo: "Directa Centro"
@@ -185,7 +235,7 @@ routes:
     website_match: null
     identity_confidence: provisional  # assumed to be a "255" family variant;
       # no independent confirmation
-    schedule_photo: "255_COMBINADO"
+    schedule_photo: null  # was 255_COMBINADO: evening window 19:12-22:00 matches legal 255-3 Combinado, not Palmitas
     schedule_confidence: provisional  # the loosest schedule assignment in
       # this file - 255_COMBINADO is confirmed for a specific Doña Maria
       # itinerary, then separately assumed to also cover this structurally
@@ -197,10 +247,11 @@ routes:
     tipo: "Directa No Centro"
     website_match: null
     identity_confidence: provisional  # see 90102 - same reasoning
-    schedule_photo: "255_COMBINADO"
+    schedule_photo: null  # was 255_COMBINADO, see 90102
     schedule_confidence: provisional  # see 90102 - same caveat
 
   - id_ruta: "90347"
+    status: eliminated  # Res 202550079865/2025 considerando 2 - excluded from the feed
     codigo: "255V4"
     nombre: "Las Playas"
     tipo: "Directa No Centro"
@@ -209,6 +260,8 @@ routes:
     schedule_photo: null
 
   - id_ruta: "90349"
+    legal_2025_code: "255-8v"
+    legal_2025_match: strong  # legal counts only, no times - no trips
     codigo: "255V5"
     nombre: "La Cuchilla"
     tipo: "Directa No Centro"
@@ -217,6 +270,7 @@ routes:
     schedule_photo: null
 
   - id_ruta: "90351"
+    status: eliminated  # Res 202550079865/2025 considerando 2 - excluded from the feed
     codigo: "255i"
     nombre: "El Llano"
     tipo: "Integrada"
@@ -224,10 +278,11 @@ routes:
       # is the Integrada/Metrocable-connected route, confirmed structurally
       # distinct from the V1/Cumbre/Alto/Naranjal group
     identity_confidence: provisional
-    schedule_photo: "255_LLANO"
+    schedule_photo: null  # eliminated
     schedule_confidence: provisional  # see 90087's note - shared assumption
 
   - id_ruta: "90353"
+    status: eliminated  # Res 202550079865/2025 considerando 2 - excluded from the feed
     codigo: "255 V3 HOR ESP"
     nombre: "Boqueron Centro Horario Especial"
     tipo: "Directa Centro"
@@ -240,6 +295,12 @@ routes:
       # do not confuse the two
 
   - id_ruta: "90372"
+    legal_2025_code: "255-6i"
+    legal_2025_match: strong  # "255iD Nuevo Occidente Estadio" in considerando 1.4
+    legal_2025_schedule:  # Res 202550079865/2025 (Gaceta 5671), see data/resolutions/trsc_2025_legal_to_arcgis_crosswalk.csv; PVE (before 04:30) and PVM are equal here
+      dia_normal: {horario_inicio: "04:20:00", horario_fin: "19:45:00", headway_min: 25}
+      sabado: {horario_inicio: "04:20:00", horario_fin: "19:45:00", headway_min: 25}
+      domingo: {horario_inicio: "04:20:00", horario_fin: "19:45:00", headway_min: 30}
     codigo: "255iD Estacion Estadio"
     nombre: "Metrocable La Aurora Estacion Estadio"
     tipo: "Directa Centro"
@@ -250,6 +311,8 @@ routes:
     schedule_confidence: confirmed
 
   - id_ruta: "90373"
+    legal_2025_code: "255-5i"
+    legal_2025_match: medium
     codigo: "255i Estacion Estadio"
     nombre: "Metrocable La Aurora Estacion Estadio"
     tipo: "Directa Centro"

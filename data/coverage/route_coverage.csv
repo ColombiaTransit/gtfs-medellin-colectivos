@@ -164,27 +164,27 @@ id_ruta,codigo,nombre,operator,sistema,feed,has_trips,source_kind,match_confiden
 90098,260T,Torres,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,260-1
 90096,260i,Seminario integrada,Palenque Robledal,2A,palenque,yes,official_2025_2026,provisional,260-i
 90099,267,Éxito,Palenque Robledal,2A,palenque,yes,official_2025_2026,probable,267
-90083,255,San Cristóbal - Doña María,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90353,255 V3 HOR ESP,Boqueron Centro Horario Especial,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90083,255,San Cristóbal - Doña María,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,probable,Res 202550079865 255-1 (max intervals)
+90353,255 V3 HOR ESP,Boqueron Centro Horario Especial,Rápido San Cristóbal,2A,trsc,no,eliminated,,eliminated by Res 202550079865/2025
 90081,255A,Nuevo Occidente-Las Flores,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90092,255A,Nuevo Occidente El Tirol,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90093,255A,Las Flores-Moravia-Centro,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90082,255D,San Cristóbal -Conexión vial,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90086,255P,Palmitas-Centro,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90102,255V,Vereda La Suiza-La Frisola-La Guayabala-La Volcana,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90103,255V,Vereda La Aldea,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90087,255V1,Vereda El Llano - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90088,255V1D,Vereda El Llano - Centro,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90092,255A,Nuevo Occidente El Tirol,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,strong,Res 202550079865 255-5 (max intervals)
+90093,255A,Las Flores-Moravia-Centro,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,confirmed,schedule photo 255_A_MORAVIA
+90082,255D,San Cristóbal -Conexión vial,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,provisional,schedule photo 255_D_DIRECTO
+90086,255P,Palmitas-Centro,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90102,255V,Vereda La Suiza-La Frisola-La Guayabala-La Volcana,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90103,255V,Vereda La Aldea,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90087,255V1,Vereda El Llano - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,strong,Res 202550079865 255-1v (max intervals)
+90088,255V1D,Vereda El Llano - Centro,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,probable,schedule photo 255_LLANO
 90089,255V2,Vereda Yolombó - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
 90090,255V3,Derecha Vereda Boquerón - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90091,255V3,Izquierda Vereda Boquerón - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90347,255V4,Las Playas,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90091,255V3,Izquierda Vereda Boquerón - Parque San Cristóbal,Rápido San Cristóbal,2A,trsc,no,eliminated,,eliminated by Res 202550079865/2025
+90347,255V4,Las Playas,Rápido San Cristóbal,2A,trsc,no,eliminated,,eliminated by Res 202550079865/2025
 90349,255V5,La Cuchilla,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
 90084,255i,Metrocable Aurora-Cárcel,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90351,255i,El Llano,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
+90351,255i,El Llano,Rápido San Cristóbal,2A,trsc,no,eliminated,,eliminated by Res 202550079865/2025
 90373,255i Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
-90085,255iD,Metrocable La Aurora,Rápido San Cristóbal,2A,trsc,yes,operator_or_public,,
-90372,255iD Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90085,255iD,Metrocable La Aurora,Rápido San Cristóbal,2A,trsc,no,spatial_only,,
+90372,255iD Estacion Estadio,Metrocable La Aurora Estacion Estadio,Rápido San Cristóbal,2A,trsc,yes,official_2025_2026,strong,Res 202550079865 255-6i (max intervals)
 90015,315,Circular 315,Santra,Circular 315 Y 316,,no,not_built,,
 90016,316,Circular 316,Santra,Circular 315 Y 316,,no,not_built,,
 90288,195,Simón Bolívar-Unicentro-Centro,Tax Maya,8A,taxmaya,yes,operator_or_public,,2026 schedule-board photo
