@@ -20,6 +20,9 @@ name: Scrape Coonatra Routes + Build GTFS
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write   # commits the snapshot to data/coonatra/
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -89,6 +92,18 @@ jobs:
           java -Xmx4G -jar gtfs-validator-cli.jar \
             -i gtfs-coonatra.zip \
             -o validation-report
+
+      - name: Commit snapshot to data/coonatra/ (used by the merged feed)
+        run: |
+          mkdir -p data/coonatra
+          rm -rf data/coonatra/coonatra_kml
+          cp raw/coonatra_routes.json raw/coonatra_kml_summary.json data/coonatra/
+          cp raw/coonatra_pdf_*.json data/coonatra/ 2>/dev/null || true
+          cp -r raw/coonatra_kml data/coonatra/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/coonatra
+          git diff --cached --quiet && echo "no changes" || { git commit -m "data/coonatra: scrape snapshot ($(date -u +%F))"; git push; }
 
       - name: Upload scraped data + PDFs + KML + GTFS feed + validation report
         uses: actions/upload-artifact@v4
