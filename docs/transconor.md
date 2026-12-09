@@ -1,28 +1,26 @@
-# Transconor
+# Transconor (system 6B)
 
 Builder: `scripts/build_gtfs_arcgis.py data/transconor_route_mapping.yml` · Output: `gtfs-transconor.zip`
 
-**1 route**, 90202 `6` La Francia (sistema 6B), frequency-based. The feed has
-69 stops and 6 trips.
+**1 route**, 006 La Francia, with official 2026 maximum intervals.
 
-## Data sources
+## Source
 
-| Source | What it gives us |
-|---|---|
-| Medellín ArcGIS `VC_Transporte/6` + `/5` | Geometry and stops |
-| Gaceta Oficial N°4325, **Resolución 1162 de 2015** (permits of Transconor), ficha técnica **006 LA FRANCIA**, p. 126 | Real hours per day type, trips per day and dispatch interval |
+**Res. 202650052363 of 23 June 2026** (Gaceta Oficial 5859), the system 6B
+restructuring. It replaces Res. 1162/2015 used before; see
+[aranjuez.md](aranjuez.md) for the repealed acts.
 
-| Item | Value |
-|---|---|
-| Length Gaceta / ArcGIS | 16.9 / 20.5 km (same code and name, **confirmed**) |
-| Weekdays and Saturdays | 04:00–22:00, every 4 min |
-| Sundays and holidays | 04:30–19:40, every 7 min |
+Frequencies are the legal **maximum** dispatch intervals: span start–04:30 and
+20:30–end use the extreme-valley maximum (PVE, defined in the act as before 04:30
+and after 20:30), 04:30–20:30 the midday-valley maximum (PVM). Peak (PP) is not
+modelled because the act gives no peak clock times. Values in the table are
+`hours PP/PVE/PVM`.
 
-Transconor is also a member of the 6C convenio (ATCEX C6), but ArcGIS assigns
-it no 6C route. The 6C fichas are therefore used for
-[Expreso Campo Valdés](campovaldes.md) and [Autocol](autocol.md). Only the
-"DÍA" interval is used.
+The ArcGIS geometry (2025-08-14) predates the act, which modifies several
+routes. Crosswalk: `data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv`.
 
-## Validation
+| ArcGIS | Legal 2026 | Weekday | Saturday | Sunday | Match |
+|---|---|---|---|---|---|
+| 90202 6 | 006 La Francia | 05:00-21:30 PP/PVE/PVM 5/7/7 | 05:00-21:30 PP/PVE/PVM 7/8/8 | 06:00-21:00 PP/PVE/PVM 8/10/10 | confirmed |
 
-gtfs-validator v8.0.1: **0 errors**.
+The act modifies the 006 route (considerando 1.2). Capacity: 22–26 vehicles.

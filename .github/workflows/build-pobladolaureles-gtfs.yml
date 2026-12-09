@@ -5,7 +5,7 @@ name: Build Autobuses Poblado Laureles GTFS
 #     vc_transporte_parada.json - Medellín's official ArcGIS route and
 #     stop data, committed by download-medellin-transporte-layers.yml
 #     (this workflow does NOT re-download it)
-#   - data/pobladolaureles_route_mapping.yml - 8 ArcGIS routes, 6 with Gaceta 4325 (8A) frequencies, 2 spatial-only
+#   - data/pobladolaureles_route_mapping.yml - 8 ArcGIS routes, 7 with Res. 202650051889/2026 maximum intervals, 302 spatial-only
 # Then validates the result with the MobilityData validator.
 # See docs/pobladolaureles.md for sources and decisions. Manual trigger only.
 
@@ -45,7 +45,7 @@ jobs:
           fi
 
       - name: Build GTFS feed
-        run: python scripts/build_gtfs_pobladolaureles.py
+        run: python scripts/build_gtfs_arcgis.py data/pobladolaureles_route_mapping.yml
 
       - name: Add Colombian holidays (calendar_dates.txt)
         run: python scripts/gtfs_holidays.py gtfs-pobladolaureles.zip

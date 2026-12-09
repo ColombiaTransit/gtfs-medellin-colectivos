@@ -19,10 +19,10 @@ it rather than duplicates.
 | [Transacoop](transacoop.md) | Regular GTFS | 9 routes, 8 frequency-based (provisional number-order match), 1 spatial-only |
 | [Transporte Medellín Castilla](castilla.md) | Regular GTFS | 34 routes, 11 frequency-based from 2025 act (Res. 202550076162), 23 spatial-only |
 | [Expreso Campo Valdés](campovaldes.md) | Regular GTFS | 7 routes, 5 frequency-based from Gaceta (2 provisional), 2 spatial-only; hours assumed 03:00–22:00 (marked) |
-| [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, all frequency-based from Gaceta with real hours (3 provisional variants) |
+| [Transporte Aranjuez Santa Cruz](aranjuez.md) | Regular GTFS | 7 routes, Res. 202650052363/2026 (system 6B) maximum intervals (2 provisional) |
 | [Autocol](autocol.md) | Regular GTFS | 3 routes, 2 frequency-based (1 probable, 1 provisional), 1 spatial-only; hours assumed 03:00–22:00 |
-| [Transconor](transconor.md) | Regular GTFS | 1 route, frequency-based from Gaceta with real hours |
-| [Autobuses Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 routes, 6 frequency-based from Gaceta (2 provisional), 2 spatial-only |
+| [Transconor](transconor.md) | Regular GTFS | 1 route, Res. 202650052363/2026 (system 6B) maximum intervals |
+| [Autobuses Poblado Laureles](pobladolaureles.md) | Regular GTFS | 8 routes, 7 with Res. 202650051889/2026 maximum intervals, 302 spatial-only |
 | [Cootransmallat](cootransmallat.md) | Regular GTFS | 2 routes / 7 trip patterns; real hours, **assumed 15-min headway** |
 | [Coopcerquin](coopcerquin.md) | Regular GTFS | 2 routes, 1 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
 | [Cootranscataluña](cootranscataluna.md) | Regular GTFS | 3 routes, 2 frequency-based (Gaceta 4327, 6A), 1 spatial-only |
@@ -86,13 +86,13 @@ source kind and the match confidence. Status in December 2026:
 
 | Source kind | Routes |
 |---|---|
-| Official act 2025/2026 | 47 |
-| Official 2015 ficha | 43 |
+| Official act 2025/2026 | 62 |
+| Official 2015 ficha | 29 |
 | Official 2015 ficha, hours assumed (6C) | 7 |
 | Official counts, interval derived | 1 |
 | Operator / public source (website, photos, PDF, press release) | 19 |
 | Assumed frequency | 8 |
-| Stops and shapes only | 102 |
+| Stops and shapes only | 101 |
 | Eliminated by a later act (excluded) | 4 |
 | Not built | 21 |
 

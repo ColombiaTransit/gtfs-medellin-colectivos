@@ -1,125 +1,290 @@
-# Transporte Aranjuez Santa Cruz - route mapping + Gaceta frequencies
+# Transporte Aranjuez Santa Cruz - Sistema de Rutas 6B
 # Build: python scripts/build_gtfs_arcgis.py data/aranjuez_route_mapping.yml
 #
-# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (7 routes, sistema 6B).
-# NOTE: in the stop layer this operator appears both as "Transporte Aranjuez
-# Santa Cruz" and with a trailing space; the builder strips whitespace.
+# Source: Res. 202650052363 of 23 June 2026 (Gaceta Oficial 5859, 3 July 2026;
+# republished in Gaceta 5871), ex-officio restructuring of system 6B (Aranjuez
+# Santa Cruz, Transconor, Combuses). It repeals Res. 1161 and 1163/2015, 391/2017,
+# 20170006872, 202050037299, 202050065694, 202150040743, 202350097300 and
+# 202450094965. Replaces the 2015 fichas (Res. 1160/1162/2015) used before.
 #
-# Frequencies: Gaceta Oficial N°4325, Resolución 1160 de 2015 (4 Sept 2015) -
-# permits of TRANSPORTES ARANJUEZ SANTA CRUZ S.A. - Fichas Técnicas on PDF pages
-# 58-70. Sistema de Rutas 6B is run by the union temporal "SISTEMA 6B UT":
-# TRANSPORTE ARANJUEZ SANTA CRUZ - COMBUSES - TRANSCONOR. The same fichas are
-# repeated under Res. 1161 (Combuses, pp. 78-90) and Res. 1162 (Transconor,
-# pp. 124-136).
+# Art. 3 hours per day type, Art. 4 maximum intervals (PP/PVE/PVM). Model:
+#   span start - 04:30 -> PVE, 04:30 - 20:30 -> PVM, 20:30 - end -> PVE.
+# PVE is defined in the act as before 04:30 and after 20:30. Peak not modelled.
+# Geometry: ArcGIS (2025-08-14) predates the act; the act modifies the routes
+# of 006, 022, 023, 024, 024O, 041A and 042 (considerandos 1.1-1.4).
+# Crosswalk: data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv
 #
-# Unlike Sistema 6C, the 6B fichas give real per-day-type service hours
-# (weekday / Saturday / Sunday+festivo), so no hours are assumed here.
-# Only the "DÍA" dispatch interval is used (not HMD = peak). Festivo = Domingo.
-#
-# Gaceta length is the full loop; compared with ArcGIS OD + DO.
-# match_confidence:
-#   confirmed   - same code and name; length within ~20%
-#   provisional - ArcGIS has split / varied the 2015 route; the ficha is
-#                 applied to each variant (may overstate service)
-#
-# Not used: fichas 002 SANTA RITA - ZAMORA and 006 LA FRANCIA (006 is
-# Transconor in ArcGIS; 002 has no ArcGIS route under this operator).
+# Not in ArcGIS (no trips): 024-3 Playón / Madre Laura (candidate: ArcGIS 90375
+# '024 Barrial', no operator, 10.2 vs 8.1 km - unconfirmed), 024-4 Playón
+# Combinada (18:50-22:30 only), 041-2 Guadalupe / San Antonio (see 041D/041I).
+# 041-1 and 041-2 are operated jointly with Combuses.
 
 operator:
-  empresa: "Transporte Aranjuez Santa Cruz"
-  agency_id: "aranjuez"
-  agency_name: "Transportes Aranjuez Santa Cruz"
-  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
-  output: "gtfs-aranjuez"
-
+  empresa: Transporte Aranjuez Santa Cruz
+  agency_id: aranjuez
+  agency_name: Transportes Aranjuez Santa Cruz
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-aranjuez
 routes:
-  - id_ruta: 90203
-    codigo: "22"
-    gaceta_codigo: "022"
-    gaceta_nombre: "SANTA CRUZ - TERMINAL"
-    gaceta_page: 62
-    length_km: {gaceta: 22.3, arcgis_od_do: 19.6}
-    match_confidence: confirmed
-    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 022."
-    schedule:
-      dia_normal: {horario_inicio: "03:25:00", horario_fin: "21:04:00", headway_min: 5}
-      sabado:     {horario_inicio: "03:25:00", horario_fin: "21:04:00", headway_min: 5}
-      domingo:    {horario_inicio: "04:20:00", horario_fin: "20:30:00", headway_min: 9}
-
-  - id_ruta: 90205
-    codigo: "23"
-    gaceta_codigo: "023"
-    gaceta_nombre: "POPULAR No. 1"
-    gaceta_page: 64
-    length_km: {gaceta: 18.5, arcgis_od_do: 21.9}
-    match_confidence: confirmed
-    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 023."
-    schedule:
-      dia_normal: {horario_inicio: "04:20:00", horario_fin: "22:00:00", headway_min: 4}
-      sabado:     {horario_inicio: "04:20:00", horario_fin: "22:00:00", headway_min: 4}
-      domingo:    {horario_inicio: "05:26:00", horario_fin: "20:30:00", headway_min: 8}
-
-  - id_ruta: 90206
-    codigo: "24"
-    gaceta_codigo: "024"
-    gaceta_nombre: "PLAYÓN DE LOS COMUNEROS"
-    gaceta_page: 66
-    length_km: {gaceta: 19.3, arcgis_od_do: 23.5}
-    match_confidence: confirmed
-    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 024."
-    schedule:
-      dia_normal: {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
-      sabado:     {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
-      domingo:    {horario_inicio: "05:00:00", horario_fin: "20:04:00", headway_min: 8}
-
-  - id_ruta: 90207
-    codigo: "24"
-    gaceta_codigo: "024"
-    gaceta_nombre: "PLAYÓN DE LOS COMUNEROS"
-    gaceta_page: 66
-    length_km: {gaceta: 19.3, arcgis_od_do: 22.7}
-    match_confidence: provisional
-    route_desc: "PROVISIONAL: variante Oriental de la ruta 24; se aplica la ficha 024 (Gaceta 4325, 2015) que no distingue variantes. Puede sobrestimar el servicio."
-    schedule:
-      dia_normal: {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
-      sabado:     {horario_inicio: "03:50:00", horario_fin: "21:00:00", headway_min: 4}
-      domingo:    {horario_inicio: "05:00:00", horario_fin: "20:04:00", headway_min: 8}
-
-  - id_ruta: 90209
-    codigo: "041D"
-    gaceta_codigo: "041A"
-    gaceta_nombre: "ARANJUEZ ANILLO"
-    gaceta_page: 68
-    length_km: {gaceta: 16.4, arcgis_od_do: 15.9}
-    match_confidence: provisional
-    route_desc: "PROVISIONAL: anillo derecha; se aplica la ficha 041A ARANJUEZ ANILLO (Gaceta 4325, 2015), que es un solo anillo. Puede sobrestimar el servicio."
-    schedule:
-      dia_normal: {horario_inicio: "03:55:00", horario_fin: "22:04:00", headway_min: 6}
-      sabado:     {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 6}
-      domingo:    {horario_inicio: "04:40:00", horario_fin: "21:40:00", headway_min: 11}
-
-  - id_ruta: 90210
-    codigo: "041I"
-    gaceta_codigo: "041A"
-    gaceta_nombre: "ARANJUEZ ANILLO"
-    gaceta_page: 68
-    length_km: {gaceta: 16.4, arcgis_od_do: 15.3}
-    match_confidence: provisional
-    route_desc: "PROVISIONAL: anillo izquierda; se aplica la ficha 041A ARANJUEZ ANILLO (Gaceta 4325, 2015), que es un solo anillo. Puede sobrestimar el servicio."
-    schedule:
-      dia_normal: {horario_inicio: "03:55:00", horario_fin: "22:04:00", headway_min: 6}
-      sabado:     {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 6}
-      domingo:    {horario_inicio: "04:40:00", horario_fin: "21:40:00", headway_min: 11}
-
-  - id_ruta: 90211
-    codigo: "42"
-    gaceta_codigo: "042"
-    gaceta_nombre: "ARANJUEZ INTERMEDIA"
-    gaceta_page: 70
-    length_km: {gaceta: 19.9, arcgis_od_do: 22.6}
-    match_confidence: confirmed
-    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1160/2015), ficha 042."
-    schedule:
-      dia_normal: {horario_inicio: "04:30:00", horario_fin: "21:50:00", headway_min: 6}
-      sabado:     {horario_inicio: "04:30:00", horario_fin: "21:50:00", headway_min: 5}
-      domingo:    {horario_inicio: "05:00:00", horario_fin: "21:00:00", headway_min: 10}
+- id_ruta: 90203
+  codigo: '22'
+  legal_route_code: '022'
+  legal_route_name: Santa Cruz / Terminal
+  match_confidence: confirmed
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 022 Santa Cruz / Terminal: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30,
+    valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 03:45-22:30 PP/PVE/PVM 5/8/6
+      windows:
+      - horario_inicio: 03:45:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 6
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    sabado:
+      raw: 03:45-22:30 PP/PVE/PVM 5/8/6
+      windows:
+      - horario_inicio: 03:45:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 6
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    domingo:
+      raw: 04:20-20:00 PP/PVE/PVM 10/10/10
+      windows:
+      - horario_inicio: 04:20:00
+        horario_fin: 04:30:00
+        headway_min: 10
+      - horario_inicio: 04:30:00
+        horario_fin: '20:00:00'
+        headway_min: 10
+- id_ruta: 90205
+  codigo: '23'
+  legal_route_code: '023'
+  legal_route_name: Popular
+  match_confidence: confirmed
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 023 Popular: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio
+    04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 04:20-22:30 PP/PVE/PVM 4/8/5
+      windows:
+      - horario_inicio: 04:20:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 5
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    sabado:
+      raw: 04:20-22:30 PP/PVE/PVM 4/8/5
+      windows:
+      - horario_inicio: 04:20:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 5
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    domingo:
+      raw: 04:20-20:00 PP/PVE/PVM 10/10/10
+      windows:
+      - horario_inicio: 04:20:00
+        horario_fin: 04:30:00
+        headway_min: 10
+      - horario_inicio: 04:30:00
+        horario_fin: '20:00:00'
+        headway_min: 10
+- id_ruta: 90206
+  codigo: '24'
+  legal_route_code: 024-1
+  legal_route_name: Playón / Hueco
+  match_confidence: probable
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 024-1 Playón / Hueco: 024 Playón de los Comuneros → 024-1 Playón / Hueco (recodificación). Intervalos máximos legales (valle
+    extremo antes 04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 03:45-19:30 PP/PVE/PVM 8/12/12
+      windows:
+      - horario_inicio: 03:45:00
+        horario_fin: 04:30:00
+        headway_min: 12
+      - horario_inicio: 04:30:00
+        horario_fin: '19:30:00'
+        headway_min: 12
+    sabado:
+      raw: 03:45-19:30 PP/PVE/PVM 8/12/12
+      windows:
+      - horario_inicio: 03:45:00
+        horario_fin: 04:30:00
+        headway_min: 12
+      - horario_inicio: 04:30:00
+        horario_fin: '19:30:00'
+        headway_min: 12
+    domingo:
+      raw: 05:00-18:00 PP/PVE/PVM 10/10/10
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '18:00:00'
+        headway_min: 10
+- id_ruta: 90207
+  codigo: '24'
+  legal_route_code: 024-2
+  legal_route_name: Playón / Oriental
+  match_confidence: confirmed
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 024-2 Playón / Oriental: 024O Playón - Oriental → 024-2 Playón / Oriental. Intervalos máximos legales (valle extremo antes
+    04:30/después 20:30, valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 03:50-19:30 PP/PVE/PVM 8/12/12
+      windows:
+      - horario_inicio: 03:50:00
+        horario_fin: 04:30:00
+        headway_min: 12
+      - horario_inicio: 04:30:00
+        horario_fin: '19:30:00'
+        headway_min: 12
+    sabado:
+      raw: 03:50-19:30 PP/PVE/PVM 8/12/12
+      windows:
+      - horario_inicio: 03:50:00
+        horario_fin: 04:30:00
+        headway_min: 12
+      - horario_inicio: 04:30:00
+        horario_fin: '19:30:00'
+        headway_min: 12
+    domingo:
+      raw: 05:08-18:30 PP/PVE/PVM 10/10/10
+      windows:
+      - horario_inicio: 05:08:00
+        horario_fin: '18:30:00'
+        headway_min: 10
+- id_ruta: 90209
+  codigo: 041D
+  legal_route_code: 041-1
+  legal_route_name: Aranjuez Anillo
+  match_confidence: provisional
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 041-1 Aranjuez Anillo: anillo derecha; la resolución convierte las dos variantes 041A (horario/antihorario) en 041-1 Aranjuez
+    Anillo y 041-2 Guadalupe / San Antonio sin indicar cuál es cuál; se aplican los valores de 041-1 (041-2 casi idénticos). Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio
+    04:30-20:30); punta no modelada. PROVISIONAL.'
+  schedule:
+    dia_normal:
+      raw: 03:50-22:30 PP/PVE/PVM 5/8/6
+      windows:
+      - horario_inicio: 03:50:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 6
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    sabado:
+      raw: 03:50-22:30 PP/PVE/PVM 5/8/6
+      windows:
+      - horario_inicio: 03:50:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 6
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    domingo:
+      raw: 04:40-20:00 PP/PVE/PVM 14/14/14
+      windows:
+      - horario_inicio: 04:40:00
+        horario_fin: '20:00:00'
+        headway_min: 14
+- id_ruta: 90210
+  codigo: 041I
+  legal_route_code: 041-1
+  legal_route_name: Aranjuez Anillo
+  match_confidence: provisional
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 041-1 Aranjuez Anillo: anillo izquierda; ver 041D. Intervalos máximos legales (valle extremo antes 04:30/después 20:30,
+    valle medio 04:30-20:30); punta no modelada. PROVISIONAL.'
+  schedule:
+    dia_normal:
+      raw: 03:50-22:30 PP/PVE/PVM 5/8/6
+      windows:
+      - horario_inicio: 03:50:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 6
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    sabado:
+      raw: 03:50-22:30 PP/PVE/PVM 5/8/6
+      windows:
+      - horario_inicio: 03:50:00
+        horario_fin: 04:30:00
+        headway_min: 8
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 6
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 8
+    domingo:
+      raw: 04:40-20:00 PP/PVE/PVM 14/14/14
+      windows:
+      - horario_inicio: 04:40:00
+        horario_fin: '20:00:00'
+        headway_min: 14
+- id_ruta: 90211
+  codigo: '42'
+  legal_route_code: '042'
+  legal_route_name: Aranjuez Intermedia
+  match_confidence: confirmed
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 042 Aranjuez Intermedia: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30,
+    valle medio 04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 04:30-22:30 PP/PVE/PVM 5/7/7
+      windows:
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 7
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 7
+    sabado:
+      raw: 04:30-22:30 PP/PVE/PVM 5/7/7
+      windows:
+      - horario_inicio: 04:30:00
+        horario_fin: '20:30:00'
+        headway_min: 7
+      - horario_inicio: '20:30:00'
+        horario_fin: '22:30:00'
+        headway_min: 7
+    domingo:
+      raw: 05:00-20:00 PP/PVE/PVM 12/12/12
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:00:00'
+        headway_min: 12

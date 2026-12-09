@@ -47,7 +47,7 @@ jobs:
 
       - name: Build older per-operator feeds
         run: |
-          for k in pobladolaureles cootransmallat transacoop taxmaya trsc; do
+          for k in cootransmallat transacoop taxmaya trsc; do
             echo "::group::$k"
             python scripts/build_gtfs_$k.py
             python scripts/gtfs_holidays.py gtfs-$k.zip

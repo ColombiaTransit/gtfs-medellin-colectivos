@@ -35,7 +35,6 @@ OUT = Path("data/coverage/route_coverage.csv")
 
 # Older builders: operator-level source kind for routes that have trips.
 OLD_FEEDS = {
-    "pobladolaureles": ("Autobuses Poblado Laureles", "official_2015", "data/pobladolaureles_route_mapping.yml"),
     "taxmaya": ("Tax Maya", "official_2015", "data/taxmaya_route_mapping.yml"),
     "transacoop": ("Transacoop", "operator_or_public", "data/transacoop_route_mapping.yml"),
     "trsc": ("Rápido San Cristóbal", "operator_or_public", None),

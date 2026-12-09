@@ -1,36 +1,60 @@
-# Transconor - route mapping + Gaceta frequencies
+# Transconor - Sistema de Rutas 6B
 # Build: python scripts/build_gtfs_arcgis.py data/transconor_route_mapping.yml
 #
-# Geometry + stops: ArcGIS VC_Transporte/6 + /5 (1 route: 90202 "6" La Francia,
-# sistema 6B).
+# Source: Res. 202650052363 of 23 June 2026 (Gaceta Oficial 5859, 3 July 2026;
+# republished in Gaceta 5871), ex-officio restructuring of system 6B (Aranjuez
+# Santa Cruz, Transconor, Combuses). It repeals Res. 1161 and 1163/2015, 391/2017,
+# 20170006872, 202050037299, 202050065694, 202150040743, 202350097300 and
+# 202450094965. Replaces the 2015 fichas (Res. 1160/1162/2015) used before.
 #
-# Frequencies: Gaceta Oficial N°4325, Resolución 1162 de 2015 (4 Sept 2015) -
-# permits of COOPERATIVA MULTIACTIVA DE TRANSPORTE COLECTIVO NORORIENTAL -
-# TRANSCONOR - ficha técnica 006 LA FRANCIA, PDF page 126 (Sistema 6B UT:
-# Aranjuez Santa Cruz - Combuses - Transconor). The 6B fichas give real
-# per-day-type hours, so nothing is assumed.
+# Art. 3 hours per day type, Art. 4 maximum intervals (PP/PVE/PVM). Model:
+#   span start - 04:30 -> PVE, 04:30 - 20:30 -> PVM, 20:30 - end -> PVE.
+# PVE is defined in the act as before 04:30 and after 20:30. Peak not modelled.
+# Geometry: ArcGIS (2025-08-14) predates the act; the act modifies the routes
+# of 006, 022, 023, 024, 024O, 041A and 042 (considerandos 1.1-1.4).
+# Crosswalk: data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv
 #
-# Transconor is also a member of the 6C convenio (ATCEX C6), but ArcGIS assigns
-# no 6C route to Transconor, so no 6C ficha is used here.
-# Only the "DÍA" interval is used. Festivo = Domingo.
 
 operator:
-  empresa: "Transconor"
-  agency_id: "transconor"
-  agency_name: "Transconor"
-  agency_url: "https://www.medellin.gov.co/es/secretaria-de-movilidad/"
-  output: "gtfs-transconor"
-
+  empresa: Transconor
+  agency_id: transconor
+  agency_name: Transconor
+  agency_url: https://www.medellin.gov.co/es/secretaria-de-movilidad/
+  output: gtfs-transconor
 routes:
-  - id_ruta: 90202
-    codigo: "6"
-    gaceta_codigo: "006"
-    gaceta_nombre: "LA FRANCIA"
-    gaceta_page: 126
-    length_km: {gaceta: 16.9, arcgis_od_do: 20.5}
-    match_confidence: confirmed
-    route_desc: "Frecuencia y horario: Gaceta Oficial 4325 (Res. 1162/2015), ficha 006 LA FRANCIA."
-    schedule:
-      dia_normal: {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 4}
-      sabado:     {horario_inicio: "04:00:00", horario_fin: "22:00:00", headway_min: 4}
-      domingo:    {horario_inicio: "04:30:00", horario_fin: "19:40:00", headway_min: 7}
+- id_ruta: 90202
+  codigo: '6'
+  legal_route_code: '006'
+  legal_route_name: La Francia
+  match_confidence: confirmed
+  source_ref: Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B
+  route_desc: 'Res. 202650052363/2026 (Gaceta 5859, 3 jul 2026), sistema 6B, ruta 006 La Francia: código y nombre idénticos. Intervalos máximos legales (valle extremo antes 04:30/después 20:30, valle medio
+    04:30-20:30); punta no modelada.'
+  schedule:
+    dia_normal:
+      raw: 05:00-21:30 PP/PVE/PVM 5/7/7
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 7
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 7
+    sabado:
+      raw: 05:00-21:30 PP/PVE/PVM 7/8/8
+      windows:
+      - horario_inicio: 05:00:00
+        horario_fin: '20:30:00'
+        headway_min: 8
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:30:00'
+        headway_min: 8
+    domingo:
+      raw: 06:00-21:00 PP/PVE/PVM 8/10/10
+      windows:
+      - horario_inicio: 06:00:00
+        horario_fin: '20:30:00'
+        headway_min: 10
+      - horario_inicio: '20:30:00'
+        horario_fin: '21:00:00'
+        headway_min: 10

@@ -1,39 +1,42 @@
-# Autobuses Poblado Laureles
+# Autobuses El Poblado Laureles
 
-Builder: `scripts/build_gtfs_pobladolaureles.py` · Output: `gtfs-pobladolaureles.zip`
+Builder: `scripts/build_gtfs_arcgis.py data/pobladolaureles_route_mapping.yml` · Output: `gtfs-pobladolaureles.zip`
 
-**8 routes**, all of this operator's routes in ArcGIS: 6 frequency-based
-(Gaceta) and 2 spatial-only. The feed has 376 stops and 36 trips.
+**8 routes**: 7 with official 2026 maximum intervals, 302 Circular spatial-only.
 
-## Data sources
+## Source
 
-| Source | What it gives us |
-|---|---|
-| Medellín ArcGIS `VC_Transporte/6` + `/5` (`empresa` = "Autobuses Poblado Laureles") | Current per-direction geometry and stops |
-| Gaceta Oficial N°4325, Sistema 8A Corredor San Juan – Carrera 92, fichas técnicas | Hours and DÍA dispatch interval for 6 routes |
+**Res. 202650051889 of 19 June 2026** (Gaceta Oficial 5859, 3 July 2026;
+republished in Gaceta 5871): ex-officio restructuring of systems 5A (287) and
+8A (190–193-3i). It repeals Res. 220 and 301/2017, 202050028597, 202150064544,
+202150129293 and 202550044132, and with them the 2015 fichas (Gaceta 4325,
+Res. 1042/2015) this feed used before.
 
-| Route | id_ruta | Hours | Interval day/Sat/Sun (min) | Match |
-|---|---|---|---|---|
-| 190 Laureles Parque | 90282 | 05:00–22:00 | 6 / 6 / 11 | confirmed |
-| 191 Laureles Éxito | 90283 | 04:00–22:00 | 6 / 6 / 11 | confirmed |
-| 192 Laureles Nogal #1 | 90284 | 05:00–22:00 | 5 / 5 / 10 | confirmed |
-| 193 Laureles Nogal #2 | 90285 | 05:00–21:00 | 8 / 8 / 15 | confirmed |
-| 193i Estadio–Bolivariana–Laureles | 90286 | 04:00–23:00 | 7 / 7 / 13 | provisional |
-| 193ii Estadio–Laureles Santa Teresita | 90287 | 04:00–23:00 | 13 / 13 / 24 | provisional |
-| 302 Circular Antihorario | 90003 | – | – | spatial-only (not in Gaceta) |
-| 287 Terminal de Transporte Norte | 90172 | – | – | spatial-only (not in Gaceta) |
+Frequencies are the legal **maximum** dispatch intervals: span start–04:30 and
+20:30–end use the extreme-valley maximum (PVE, defined in the act as before 04:30
+and after 20:30), 04:30–20:30 the midday-valley maximum (PVM). Peak (PP) is not
+modelled because the act gives no peak clock times. Values in the table are
+`hours PP/PVE/PVM`.
 
-For each route's exact values see `data/pobladolaureles_route_mapping.yml`.
+The ArcGIS geometry (2025-08-14) predates the act, which modifies several
+routes. Crosswalk: `data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv`.
 
-## Open questions
+| ArcGIS | Legal 2026 | Weekday | Saturday | Sunday | Match |
+|---|---|---|---|---|---|
+| 90172 287 | 287 Terminal de Transporte Norte | 05:00-21:30 PP/PVE/PVM 10/20/14 | 05:00-21:30 PP/PVE/PVM 12/20/17 | 05:00-21:30 PP/PVE/PVM 16/30/22 | confirmed |
+| 90282 190 | 190 Laureles Parque | 05:00-22:00 PP/PVE/PVM 6/12/8 | 05:00-21:50 PP/PVE/PVM 7/14/10 | 05:00-21:30 PP/PVE/PVM 10/19/13 | confirmed |
+| 90283 191 | 191 Laureles Éxito | 05:00-21:30 PP/PVE/PVM 10/15/12 | 05:00-21:30 PP/PVE/PVM 12/18/14 | 05:00-21:30 PP/PVE/PVM 16/24/19 | confirmed |
+| 90284 192 | 192 Laureles Nogal - Avenida 33 | 05:00-22:00 PP/PVE/PVM 5/12/8 | 05:00-21:50 PP/PVE/PVM 6/14/10 | 05:00-21:30 PP/PVE/PVM 8/19/13 | confirmed |
+| 90285 193 | 193 Laureles - Carrera 65 - El Hueco | 05:00-21:00 PP/PVE/PVM 10/18/18 | 05:00-19:30 PP/PVE/PVM 12/20/20 | 05:00-20:30 PP/PVE/PVM 16/29/29 | confirmed |
+| 90286 193i | 193-1i Circular Laureles Avenida 33 - Calle 35 Integrada | 05:00-20:20 PP/PVE/PVM 10/20/16 | 05:00-20:20 PP/PVE/PVM 11/20/20 | 05:00-20:00 PP/PVE/PVM 15/30/26 | probable |
+| 90287 193ii | 193-2i Circular Laureles Calle 35 - Avenida 33 Integrada | 05:00-20:20 PP/PVE/PVM 10/20/16 | 05:00-20:20 PP/PVE/PVM 11/20/20 | 05:00-20:00 PP/PVE/PVM 15/30/26 | probable |
 
-- **Same company as "Autobuses El Poblado"?** autopobla.com.co ("Autobuses
-  El Poblado Laureles") lists about 35 routes (130, 130a, 132A, 133, …).
-  ArcGIS has 8 under this name, and the older El Poblado scrape had 11. This
-  feed and the separate GTFS-Flex feed ([elpoblado.md](elpoblado.md)) have not
-  been reconciled yet.
-- Only the "DÍA" interval is used, not HMD (peak). Festivo equals Domingo.
-
-## Validation
-
-gtfs-validator v8.0.1: **0 errors** (rebuilt on `raw/medellin_raw` from 2026-12-06).
+- 190, 191 and 193 have modified routes (considerandos 1.1–1.2); 193 is now
+  "Laureles – Carrera 65 – El Hueco". 192, 193i, 193ii and 287 are unchanged.
+- 193i/193ii became 193-1i/193-2i (circular, both directions). Which ArcGIS
+  record is which is not stated, but both have identical hours and intervals.
+- New route **193-3i Laureles Carrera 76 Integrada** (Mon–Sat, students) has
+  no ArcGIS record yet.
+- **302 Circular Izquierda** is not in this act. Res. 202550051387 (11 July
+  2025, Gaceta 5627) restructured it and has not been read yet.
+- Capacity: 63–71 urban + 18–22 integrated vehicles.

@@ -1,47 +1,44 @@
-# Transporte Aranjuez Santa Cruz
+# Transportes Aranjuez Santa Cruz (system 6B)
 
 Builder: `scripts/build_gtfs_arcgis.py data/aranjuez_route_mapping.yml` · Output: `gtfs-aranjuez.zip`
 
-**7 routes** (all of this operator's routes in ArcGIS, sistema 6B), all with
-frequency-based trips: 4 confirmed and 3 provisional. The feed has 454 stops and 42 trips.
+**7 routes**, all with official 2026 maximum intervals (2 provisional).
 
-## Data sources
+## Source
 
-| Source | What it gives us |
-|---|---|
-| Medellín ArcGIS `VC_Transporte/6` + `/5` | Current per-direction geometry and stops (`id_ruta` 90203–90211) |
-| Gaceta Oficial N°4325, **Resolución 1160 de 2015** (permits of Transportes Aranjuez Santa Cruz S.A.), fichas técnicas on pp. 58–70 | Service hours **per day type**, trips per day and dispatch interval |
+**Res. 202650052363 of 23 June 2026** (Gaceta Oficial 5859, 3 July 2026;
+republished in Gaceta 5871): ex-officio restructuring of system 6B for Aranjuez
+Santa Cruz, Transconor and Combuses. It repeals Res. 1161 and 1163/2015,
+391/2017, 20170006872, 202050037299, 202050065694, 202150040743, 202350097300
+and 202450094965, replacing the 2015 fichas (Res. 1160/2015) used before.
 
-Sistema 6B is run by the union temporal **SISTEMA 6B UT** (Aranjuez Santa
-Cruz, Combuses and Transconor). The same fichas are repeated under Res. 1161
-(Combuses) and Res. 1162 (Transconor). Unlike system 6C, the 6B fichas give
-**real hours** for weekdays, Saturdays and Sundays/holidays, so nothing is assumed.
+Frequencies are the legal **maximum** dispatch intervals: span start–04:30 and
+20:30–end use the extreme-valley maximum (PVE, defined in the act as before 04:30
+and after 20:30), 04:30–20:30 the midday-valley maximum (PVM). Peak (PP) is not
+modelled because the act gives no peak clock times. Values in the table are
+`hours PP/PVE/PVM`.
 
-## Matching
+The ArcGIS geometry (2025-08-14) predates the act, which modifies several
+routes. Crosswalk: `data/resolutions/2026_6b_8a_legal_to_arcgis_crosswalk.csv`.
 
-| ArcGIS | id_ruta | Ficha | Length Gaceta / ArcGIS (km) | Weekday hours | Sunday hours | Interval day/Sat/Sun (min) | Match |
-|---|---|---|---|---|---|---|---|
-| 22 Santa Cruz – Terminal | 90203 | 022 | 22.3 / 19.6 | 03:25–21:04 | 04:20–20:30 | 5 / 5 / 9 | confirmed |
-| 23 Popular N° 1 | 90205 | 023 | 18.5 / 21.9 | 04:20–22:00 | 05:26–20:30 | 4 / 4 / 8 | confirmed |
-| 24 Playón de los Comuneros | 90206 | 024 | 19.3 / 23.5 | 03:50–21:00 | 05:00–20:04 | 4 / 4 / 8 | confirmed |
-| 24 Playón de los Comuneros – Oriental | 90207 | 024 | 19.3 / 22.7 | same | same | 4 / 4 / 8 | **provisional** |
-| 041D Aranjuez anillo derecha | 90209 | 041A | 16.4 / 15.9 | 03:55–22:04 (Sat 04:00–22:00) | 04:40–21:40 | 6 / 6 / 11 | **provisional** |
-| 041I Aranjuez anillo izquierda | 90210 | 041A | 16.4 / 15.3 | same | same | 6 / 6 / 11 | **provisional** |
-| 42 Aranjuez intermedia | 90211 | 042 | 19.9 / 22.6 | 04:30–21:50 | 05:00–21:00 | 6 / 5 / 10 | confirmed |
+| ArcGIS | Legal 2026 | Weekday | Saturday | Sunday | Match |
+|---|---|---|---|---|---|
+| 90203 22 | 022 Santa Cruz / Terminal | 03:45-22:30 PP/PVE/PVM 5/8/6 | 03:45-22:30 PP/PVE/PVM 5/8/6 | 04:20-20:00 PP/PVE/PVM 10/10/10 | confirmed |
+| 90205 23 | 023 Popular | 04:20-22:30 PP/PVE/PVM 4/8/5 | 04:20-22:30 PP/PVE/PVM 4/8/5 | 04:20-20:00 PP/PVE/PVM 10/10/10 | confirmed |
+| 90206 24 | 024-1 Playón / Hueco | 03:45-19:30 PP/PVE/PVM 8/12/12 | 03:45-19:30 PP/PVE/PVM 8/12/12 | 05:00-18:00 PP/PVE/PVM 10/10/10 | probable |
+| 90207 24 | 024-2 Playón / Oriental | 03:50-19:30 PP/PVE/PVM 8/12/12 | 03:50-19:30 PP/PVE/PVM 8/12/12 | 05:08-18:30 PP/PVE/PVM 10/10/10 | confirmed |
+| 90209 041D | 041-1 Aranjuez Anillo | 03:50-22:30 PP/PVE/PVM 5/8/6 | 03:50-22:30 PP/PVE/PVM 5/8/6 | 04:40-20:00 PP/PVE/PVM 14/14/14 | provisional |
+| 90210 041I | 041-1 Aranjuez Anillo | 03:50-22:30 PP/PVE/PVM 5/8/6 | 03:50-22:30 PP/PVE/PVM 5/8/6 | 04:40-20:00 PP/PVE/PVM 14/14/14 | provisional |
+| 90211 42 | 042 Aranjuez Intermedia | 04:30-22:30 PP/PVE/PVM 5/7/7 | 04:30-22:30 PP/PVE/PVM 5/7/7 | 05:00-20:00 PP/PVE/PVM 12/12/12 | confirmed |
 
-- **"Confirmed"** means the same code and name, with a length difference of at
-  most about 20%. The ArcGIS geometry is trusted, per project policy.
-- **Variants:** in 2015 there was one ficha for 024 and one for the 041A ring.
-  ArcGIS now has two variants of each. The ficha is applied to **each** variant,
-  the same approach as Tax Maya C23i Izquierda/Derecha. This may overstate the
-  service, which `route_desc` says (PROVISIONAL).
-- Not used: ficha 002 Santa Rita – Zamora (no ArcGIS route for this operator)
-  and 006 La Francia (Transconor in ArcGIS, see [transconor.md](transconor.md)).
-- Only the "DÍA" interval is used, not HMD (peak). Festivo equals Domingo.
-- The stop layer also spells this operator with a trailing space. The builder strips whitespace.
-
-## Validation
-
-gtfs-validator v8.0.1: **0 errors**. One warning, `stop_too_far_from_shape`:
-on route 22, Origen-Destino, `CL 45 x CR 53` lies 303 m from the line. The
-stop is kept in the feed.
+- 024 Playón de los Comuneros → 024-1 Playón / Hueco (probable);
+  024O → 024-2 Playón / Oriental.
+- The two 041A ring variants (041D/041I in ArcGIS) became 041-1 Aranjuez Anillo
+  and 041-2 Guadalupe / San Antonio, without saying which is which. Both ArcGIS
+  records use the 041-1 values (041-2 is nearly identical; Sunday 12 instead
+  of 14 min, end 21:00 instead of 20:00). **Provisional.**
+- Without ArcGIS geometry (no trips): 024-3 Playón / Madre Laura (candidate
+  90375 "024 Barrial", no operator in the layer), 024-4 Playón Combinada
+  (evenings only).
+- 041-1 and 041-2 are operated jointly with Combuses (24–29 vehicles). Aranjuez
+  capacity: 131–150 vehicles.
