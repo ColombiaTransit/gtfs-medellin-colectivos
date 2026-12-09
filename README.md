@@ -1,10 +1,40 @@
 # gtfs-medellin-colectivos
 
-Companion pipeline to [`gtfs-medellin`](https://github.com/ColombiaTransit/gtfs-medellin),
-generating a GTFS feed for Medellín's **alimentador/colectivo** buses — the
-SITVA feeder buses that connect neighborhoods to Metro and Metroplús
-stations, operated by private companies (Sotrames, SAO6, Masivo de
-Occidente) rather than by Metro de Medellín directly.
+GTFS feeds for Medellín's **colectivo buses**: the private bus companies that run
+the city's urban routes, plus the Metro feeder routes (alimentadoras). Companion
+to [`gtfs-medellin`](https://github.com/ColombiaTransit/gtfs-medellin), which
+handles Metro de Medellín's own feed.
+
+## What this repository builds
+
+| Output | Builder | Sources |
+|---|---|---|
+| One feed per operator, `gtfs-<operator>.zip` (about 30) | `scripts/build_gtfs_arcgis.py data/<operator>_route_mapping.yml`; older builders `build_gtfs_{cootransmallat,transacoop,taxmaya,trsc,coonatra}.py` | Route lines and stops: Medellín ArcGIS `VC_Transporte/5` + `/6` (`raw/medellin_raw/`, refreshed by `download-medellin-transporte-layers.yml`). Frequencies: official acts of the Secretaría de Movilidad (2015 fichas, 2025/2026 resolutions), operator sources where no act exists |
+| Autobuses El Poblado Laureles, 130 series | `scripts/scrape_elpoblado.py` + `scripts/add_elpoblado_site_routes.py` | Operator website (not in ArcGIS) + 2015 fichas of Res. 2601/2015 |
+| Metro feeder routes C3/C6, `gtfs-medellin-colectivos.zip` | `scripts/build_gtfs.py` | Metro ArcGIS layers + `data/operators.yml` (see below) |
+| **Merged feed** `gtfs-medellin-merged.zip` | `scripts/merge_gtfs.py`, workflow `build-medellin-merged-gtfs.yml` (weekly) | All of the above; stops shared by ArcGIS paradero id |
+| Sotrames (GTFS-Flex, separate) | `scripts/build_gtfs_flex_sotrames.py` | Operator KML + zone schedules |
+
+- **Per-operator documentation and source status:** [`docs/README.md`](docs/README.md).
+- **Source per route** (official act, 2015 ficha, operator, spatial-only, …):
+  `data/coverage/route_coverage.csv`, built by `scripts/build_coverage_report.py`.
+- **Research registers** in `data/resolutions/` are a historical snapshot
+  (November 2026); see the note at the top of its README.
+- Holidays: `scripts/gtfs_holidays.py` adds Colombian holidays as
+  `calendar_dates.txt` (Festivo = Sunday service).
+
+Rules used throughout: the ArcGIS geometry is trusted; frequencies come from
+official acts where possible and are never invented; every assumption or
+uncertain match is written into `route_desc` and the docs; Moovit is not used as
+a source.
+
+---
+
+# Metro feeder feed (alimentadoras C3/C6)
+
+The rest of this README documents the original pipeline of this repository: the
+Metro feeder routes (cuencas C3 and C6) run by Sotrames, SAO6 and Masivo de
+Occidente (MDO), built into `gtfs-medellin-colectivos.zip`.
 
 ## Why this is a separate pipeline, not a patch to `gtfs-medellin`
 

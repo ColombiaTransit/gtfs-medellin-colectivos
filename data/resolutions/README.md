@@ -1,5 +1,17 @@
 # Medellín urban bus resolutions: source-first evidence register
 
+> **Historical research snapshot (status 17–19 November 2026).** The files in this
+> directory record the research as it stood then and are not kept up to date.
+> Several statuses have been overtaken since (for example the 2026 Coopeurbanos act
+> for 6E, the 2015 6F/6H fichas from Gaceta 4323 and the El Poblado 130 series).
+> The **current** source per route is `data/coverage/route_coverage.csv` (built by
+> `scripts/build_coverage_report.py`) and the per-operator pages in `docs/`.
+> `operator_coverage.csv` has an added column `feed_status_2026_12_09` with the
+> route count per source kind from that report. References to `data/medellin/`
+> point to an older ArcGIS download that was removed on 9 December 2026; the
+> builders use `raw/medellin_raw/`. The one-off research workflows and scripts
+> that produced these files were removed the same day and remain in git history.
+
 ## Latest consolidated register (18 November 2026)
 
 **Original Gaceta 5671 confirmed:** [verified 62-page original and selected visual QA](gaceta_5671_2025_original_pdf_visual_spotcheck.md) include all four 2025 acts; `TRONCAL 65` and `TRONCAL 73` have legally published maximum interval triples (not missing), with script assertions and corrected central registers. Seven veredal route records publish services per day rather than minutes. Source-only 86 ASTREA records now classify as **50 maximum-headway, 8 Metrosan paired return rows, 11 fixed rural departures, 10 standalone corridor entries without headway tables, 7 veredal daily-service counts**. Including the two separate joint Circular313 GTPC directions, the central consolidated register has **88 source records**, not 88 independent GTFS services. [Issue #12](https://github.com/ColombiaTransit/gtfs-medellin-colectivos/issues/12) tracks remaining old originals and legal applicability; both original 2025 Gacetas are now recovered.

@@ -1,33 +1,33 @@
-operator_name_arcgis,arcgis_unique_id_ruta,gaceta_4325_system,indexed_official_act_refs_to_verify,2025_acts_to_review,research_status
-Autobuses Poblado Laureles,8,8A,1154/2015;1155/2015 (system-wide fichas),202550076168/2025 (Circular 313 original verified),joint_circular313_original_2025_intervals_legal_verified_one_service_2_directions_shared_with_three_other_operators
-Autocol,3,6C,1041/2015;1044/2015;1042/2015;1043/2015 (system),,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending
-Coinvetrans,4,,,202550076150/2025 (Salud-Hotelera official);202550076168/2025 (Circular 313 original verified),salud_hotelera_original_and_joint_circular313_verified_do_not_duplicate_shared_313_service
-Combuses,2,6B,1161/2015;1160/2015;1162/2015 (system),202550076168/2025 (Circular 313 original verified),original_5667_circular313_service_windows_legal_max_headways_and_joint_operation_verified_2_gtpc_directions
-Conducciones América,16,8A,1170/2015;1154/2015;1155/2015 (system-wide fichas);201850015842/2018;201950052919/2019;202150006316/2021;202150044996/2021;202350001335/2023,,2018_2023_act_scope_mapped_all_16_arcgis_ids_original_operating_tables_missing
-Coonatra,17,8A,1154/2015;1155/2015 (system-wide fichas);389/2017,202550076174/2025 (Circular 301),2022_original_Calasanz_310_311_six_variant_tables_452_exact_departures_2025_manager_Floresta_minimum_capacity_2024_27_six_family_averages_2026_daytype_direction_identity_unverified
-Coopcerquin,2,,1046/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Coopetransa,3,,201750008183/2017;202350107467/2023,,2023_operator_report_original_fiche_069_and_ramal_covered_2023_municipal_act_still_unretrieved
-Cootrabel,2,,189/2017;202050048359/2020;202150163403/2021 (repealed);202350107412/2023,,2023_original_absent_2025_municipal_pilot_178_nuevo_amanecer_0420_2120_20min_2026_third_party_activity_legal_extension_unverified_2025_pilot_to_90374_identity_unproven
-Cootracovi,3,,1019/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Cootransblan,5,,1168/2015;2981/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Cootranscataluña,3,,1151/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Cootranscol,2,,"446/2011 (company authorization, not timetable);TRESCOOP_6E_member_202350107467_069_operator_report",,source_confirms_consorcio_member_not_separate_069_service
-Cootransi,4,,201750022231/2017;201950077279/2019;202050056226/2020;202350008449/2023,,6h_103_Moovit_2026_family_headways_weekday_3min_saturday_5min_sunday_3to7min_no_trusted_last_departure_four_arcgis_variants_not_four_independent_services
-Cootransmallat,8,,005/2009 (original headways);201750005329/2017 (6F);202150041167/2021;202350086596/2023;2023350087382/2023 (unverified reference number),,2026_operator_official_105_106_three_origin_family_hours_0400_2330_daily_minorista_to_bolivia_after_1800_eight_arcgis_variants_legal_headways_pending
-Cootranspinal,3,,896/2015;898/2015;1002/2015;201750005329/2017;202150041167/2021;202350089536/2023,,6f_087_Moovit_4min_mon_sat_8min_sun_sat_0500_2228_088_3min_mon_sat_3to6_sun_sat_0500_2300_087_special_shape_unverified
-Cootransvi,6,,201750022231/2017;201950077279/2019;202050056226/2020;202350008449/2023,,6h_107_Moovit_2026_family_headways_weekday_4min_saturday_5min_sunday_4to8min_Metro_confirms_three_107_branches_SanAntonio_Perlas_Raton_no_trusted_last_departure
-Copatra,12,,1049/2015 (6A);1002/2015 (6F);201750005329/2017 (6F);201850052586/2018 (6F);202150041167/2021 (6F),,6f_091_2026_public_variants_5_10_15min_mon_sat_sunday_ranges_5to10_10to20_15to30_older_Calle56a_2025_0335_2200_conflicts_with_new_synthetic_night_spans_090_previous_9min_source
-Expreso Campo Valdés,7,6C,1043/2015;1042/2015 (system);1044/2015,,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending
-Flota la Milagrosa,7,,1048/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Flota la V,5,,1047/2015;201950070736/2019;202350064269/2023,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Flota Nueva Villa,7,,1020/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Invetrans,2,,,202550076150/2025 (Salud-Hotelera),official_act_indexed_not_extracted
-Metrosan,11,8A,1154/2015;1155/2015 (system-wide fichas);305/2017;202150044995/2021,202550079848/2025,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending
-Palenque Robledal,22,,1169/2015 (repealed);201750021300/2017 (repealed);202250015351/2022 (geometry only; repealed);202550088689/2025 (original ASTREA reviewed),202550088689/2025 (original checked; later 2026 effectivity audit open),2025_primary_2A_route_windows_and_max_intervals_verified_20_new_legal_codes_22_old_ArcGIS_variant_mapping_pending
-Rápido San Cristóbal,21,,1167/2015,202550079865/2025,2015_system_fichas_visually_verified_later_acts_and_mapping_pending
-Santra,2,,,202550076174/2025 (Circular 315),official_act_indexed_not_extracted
-Tax Maya,13,8A,1154/2015;1155/2015 (2015 195-ii fiche p194);202150159197/2021 (195i temporary diversion only),,195ii_2015_official_fiche_plus_2021_public_context_and_operator_page_recent_moovit_schedule_no_current_legal_act
-Transacoop,9,,301/1998 (historical authorization cited in transport study);202550091562/2025 (fare-only reference),,6g_098_nine_old_variants_2026_Moovit_098_7_19_exact_departures_daily_0330_2130_ONE_direction_old_90263_candidate_unverified_other_branches_pending
-Transconor,1,6C;6B,1042/2015;1043/2015 (6C system);1162/2015;1160/2015;1161/2015 (6B system),,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending
-Transporte Aranjuez Santa Cruz,7,6B,1160/2015;1161/2015;1162/2015 (system),,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending
-Transporte Medellín Castilla,34,,1166/2015,202550076162/2025 (2A/2B),2015_system_fichas_visually_verified_later_acts_and_mapping_pending
+operator_name_arcgis,arcgis_unique_id_ruta,gaceta_4325_system,indexed_official_act_refs_to_verify,2025_acts_to_review,research_status,feed_status_2026_12_09
+Autobuses Poblado Laureles,8,8A,1154/2015;1155/2015 (system-wide fichas),202550076168/2025 (Circular 313 original verified),joint_circular313_original_2025_intervals_legal_verified_one_service_2_directions_shared_with_three_other_operators,official_2025_2026:8
+Autocol,3,6C,1041/2015;1044/2015;1042/2015;1043/2015 (system),,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending,official_2015_hours_assumed:2; spatial_only:1
+Coinvetrans,4,,,202550076150/2025 (Salud-Hotelera official);202550076168/2025 (Circular 313 original verified),salud_hotelera_original_and_joint_circular313_verified_do_not_duplicate_shared_313_service,official_2025_2026:4
+Combuses,2,6B,1161/2015;1160/2015;1162/2015 (system),202550076168/2025 (Circular 313 original verified),original_5667_circular313_service_windows_legal_max_headways_and_joint_operation_verified_2_gtpc_directions,official_2025_2026:1; spatial_only:1
+Conducciones América,16,8A,1170/2015;1154/2015;1155/2015 (system-wide fichas);201850015842/2018;201950052919/2019;202150006316/2021;202150044996/2021;202350001335/2023,,2018_2023_act_scope_mapped_all_16_arcgis_ids_original_operating_tables_missing,spatial_only:16
+Coonatra,17,8A,1154/2015;1155/2015 (system-wide fichas);389/2017,202550076174/2025 (Circular 301),2022_original_Calasanz_310_311_six_variant_tables_452_exact_departures_2025_manager_Floresta_minimum_capacity_2024_27_six_family_averages_2026_daytype_direction_identity_unverified,official_2015:4; official_2025_2026:1; operator_or_public:5; spatial_only:7
+Coopcerquin,2,,1046/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,official_2015:1; spatial_only:1
+Coopetransa,3,,201750008183/2017;202350107467/2023,,2023_operator_report_original_fiche_069_and_ramal_covered_2023_municipal_act_still_unretrieved,official_counts_derived:2; spatial_only:1
+Cootrabel,2,,189/2017;202050048359/2020;202150163403/2021 (repealed);202350107412/2023,,2023_original_absent_2025_municipal_pilot_178_nuevo_amanecer_0420_2120_20min_2026_third_party_activity_legal_extension_unverified_2025_pilot_to_90374_identity_unproven,operator_or_public:1; spatial_only:1
+Cootracovi,3,,1019/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,official_2015:1; spatial_only:2
+Cootransblan,5,,1168/2015;2981/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,official_2015:4; spatial_only:1
+Cootranscataluña,3,,1151/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,official_2015:2; spatial_only:1
+Cootranscol,2,,"446/2011 (company authorization, not timetable);TRESCOOP_6E_member_202350107467_069_operator_report",,source_confirms_consorcio_member_not_separate_069_service,official_counts_derived:2
+Cootransi,4,,201750022231/2017;201950077279/2019;202050056226/2020;202350008449/2023,,6h_103_Moovit_2026_family_headways_weekday_3min_saturday_5min_sunday_3to7min_no_trusted_last_departure_four_arcgis_variants_not_four_independent_services,official_2015:1; spatial_only:3
+Cootransmallat,8,,005/2009 (original headways);201750005329/2017 (6F);202150041167/2021;202350086596/2023;2023350087382/2023 (unverified reference number),,2026_operator_official_105_106_three_origin_family_hours_0400_2330_daily_minorista_to_bolivia_after_1800_eight_arcgis_variants_legal_headways_pending,official_2015:5; spatial_only:3
+Cootranspinal,3,,896/2015;898/2015;1002/2015;201750005329/2017;202150041167/2021;202350089536/2023,,6f_087_Moovit_4min_mon_sat_8min_sun_sat_0500_2228_088_3min_mon_sat_3to6_sun_sat_0500_2300_087_special_shape_unverified,official_2015:2; spatial_only:1
+Cootransvi,6,,201750022231/2017;201950077279/2019;202050056226/2020;202350008449/2023,,6h_107_Moovit_2026_family_headways_weekday_4min_saturday_5min_sunday_4to8min_Metro_confirms_three_107_branches_SanAntonio_Perlas_Raton_no_trusted_last_departure,official_2015:1; spatial_only:5
+Copatra,12,,1049/2015 (6A);1002/2015 (6F);201750005329/2017 (6F);201850052586/2018 (6F);202150041167/2021 (6F),,6f_091_2026_public_variants_5_10_15min_mon_sat_sunday_ranges_5to10_10to20_15to30_older_Calle56a_2025_0335_2200_conflicts_with_new_synthetic_night_spans_090_previous_9min_source,official_2015:5; spatial_only:7
+Expreso Campo Valdés,7,6C,1043/2015;1042/2015 (system);1044/2015,,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending,official_2015_hours_assumed:5; spatial_only:2
+Flota la Milagrosa,7,,1048/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,official_2015:5; spatial_only:2
+Flota la V,5,,1047/2015;201950070736/2019;202350064269/2023,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,spatial_only:5
+Flota Nueva Villa,7,,1020/2015,,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,official_2015:2; spatial_only:5
+Invetrans,2,,,202550076150/2025 (Salud-Hotelera),official_act_indexed_not_extracted,official_2025_2026:2
+Metrosan,11,8A,1154/2015;1155/2015 (system-wide fichas);305/2017;202150044995/2021,202550079848/2025,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending,official_2015:2; official_2025_2026:9
+Palenque Robledal,22,,1169/2015 (repealed);201750021300/2017 (repealed);202250015351/2022 (geometry only; repealed);202550088689/2025 (original ASTREA reviewed),202550088689/2025 (original checked; later 2026 effectivity audit open),2025_primary_2A_route_windows_and_max_intervals_verified_20_new_legal_codes_22_old_ArcGIS_variant_mapping_pending,official_2025_2026:16; spatial_only:6
+Rápido San Cristóbal,21,,1167/2015,202550079865/2025,2015_system_fichas_visually_verified_later_acts_and_mapping_pending,eliminated:4; official_2025_2026:4; operator_or_public:3; spatial_only:10
+Santra,2,,,202550076174/2025 (Circular 315),official_act_indexed_not_extracted,official_2015:2
+Tax Maya,13,8A,1154/2015;1155/2015 (2015 195-ii fiche p194);202150159197/2021 (195i temporary diversion only),,195ii_2015_official_fiche_plus_2021_public_context_and_operator_page_recent_moovit_schedule_no_current_legal_act,not_built:2; official_2015:9; operator_or_public:2
+Transacoop,9,,301/1998 (historical authorization cited in transport study);202550091562/2025 (fare-only reference),,6g_098_nine_old_variants_2026_Moovit_098_7_19_exact_departures_daily_0330_2130_ONE_direction_old_90263_candidate_unverified_other_branches_pending,assumed:1; operator_or_public:8
+Transconor,1,6C;6B,1042/2015;1043/2015 (6C system);1162/2015;1160/2015;1161/2015 (6B system),,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending,official_2025_2026:1
+Transporte Aranjuez Santa Cruz,7,6B,1160/2015;1161/2015;1162/2015 (system),,2015_unique_4325_fichas_visually_verified_later_acts_and_mapping_pending,official_2025_2026:7
+Transporte Medellín Castilla,34,,1166/2015,202550076162/2025 (2A/2B),2015_system_fichas_visually_verified_later_acts_and_mapping_pending,official_2025_2026:11; spatial_only:23
