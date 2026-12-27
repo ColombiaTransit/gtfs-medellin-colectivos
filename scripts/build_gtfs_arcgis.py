@@ -34,6 +34,7 @@ from pathlib import Path
 import yaml
 from gtfs_holidays import add_holiday_calendar_dates
 from pyproj import Transformer
+from stop_timing import hop_offsets_s
 
 RUTAS_PATH = Path("raw/medellin_raw/vc_transporte_rutas.json")
 PARADA_PATH = Path("raw/medellin_raw/vc_transporte_parada.json")
@@ -226,6 +227,10 @@ def main():
                 ordered_stops.append({"stop_id": stop_id, "name": (s.get("direccion") or "").strip() or (s.get("nombre") or "").strip() or f"Parada {s.get('nro_parada')}",
                                        "lat": s["latitud"], "lon": s["longitud"], "dist_along": dist_along})
             ordered_stops.sort(key=lambda x: x["dist_along"])
+            # ArcGIS sometimes lists one paradero twice in a direction; after
+            # sorting the copies are adjacent (a zero-distance hop in OTP).
+            ordered_stops = [s for i, s in enumerate(ordered_stops)
+                             if i == 0 or s["stop_id"] != ordered_stops[i - 1]["stop_id"]]
 
             if not ordered_stops:
                 print(f"  WARNING: no {recorrido} stops for {info['codigo']!r} "
@@ -255,7 +260,7 @@ def main():
                 for i in range(len(line_xy) - 1)
             )
             AVERAGE_SPEED_KMH = 18
-            running_time_s = total_len_m / (AVERAGE_SPEED_KMH * 1000 / 3600)
+            stop_offsets_s = hop_offsets_s(ordered_stops, AVERAGE_SPEED_KMH)  # see stop_timing.py
 
             for day_key, service_id in DAY_SERVICE_MAP:
                 day_schedule = route_cfg["schedule"].get(day_key)
@@ -267,9 +272,8 @@ def main():
                 trip_id = f"{route_id}_{dir_suffix}_{service_id}"
                 trip_rows.append({"route_id": route_id, "service_id": service_id,
                                    "trip_id": trip_id, "shape_id": shape_id})
-                for seq, s in enumerate(ordered_stops):
-                    fraction = s["dist_along"] / total_len_m if total_len_m > 0 else 0
-                    t = seconds_to_gtfs_time(running_time_s * fraction)
+                for seq, (s, offset_s) in enumerate(zip(ordered_stops, stop_offsets_s)):
+                    t = seconds_to_gtfs_time(offset_s)
                     stop_time_rows.append({
                         "trip_id": trip_id, "stop_id": s["stop_id"], "stop_sequence": seq,
                         "arrival_time": t, "departure_time": t,

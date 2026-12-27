@@ -67,6 +67,7 @@ from xml.etree import ElementTree as ET
 
 import yaml
 from pyproj import Transformer
+from stop_timing import hop_offsets_s
 
 # Committed snapshot of the scrape (scrape-coonatra.yml writes it), so the feed
 # builds without scraping; a fresh scrape in raw/ is used only if no snapshot exists.
@@ -390,9 +391,9 @@ def build_arcgis_stop_route(route_id, id_ruta, pdf_times, arcgis_rutas, arcgis_p
             for day_key, service_id in DAY_SERVICE_MAP:
                 trip_id = f"{route_id}_{dir_suffix}_{service_id}"
                 trip_rows.append({"route_id": route_id, "service_id": service_id, "trip_id": trip_id})
+                offsets = hop_offsets_s(ordered, AVERAGE_SPEED_KMH)  # see stop_timing.py
                 for seq, s in enumerate(ordered):
-                    fraction = s["dist_along"] / total_len_m if total_len_m > 0 else 0
-                    t = seconds_to_gtfs_time(running_time_s * fraction)
+                    t = seconds_to_gtfs_time(offsets[seq])
                     stop_time_rows.append({
                         "trip_id": trip_id, "stop_id": s["stop_id"], "stop_sequence": seq,
                         "arrival_time": t, "departure_time": t,
@@ -410,9 +411,9 @@ def build_arcgis_stop_route(route_id, id_ruta, pdf_times, arcgis_rutas, arcgis_p
             for trip_idx, dep_time in enumerate(pdf_times):
                 trip_id = f"{route_id}_{dir_suffix}_{trip_idx}"
                 trip_rows.append({"route_id": route_id, "service_id": "Diario", "trip_id": trip_id})
+                offsets = hop_offsets_s(ordered, AVERAGE_SPEED_KMH)  # see stop_timing.py
                 for seq, s in enumerate(ordered):
-                    fraction = s["dist_along"] / total_len_m if total_len_m > 0 else 0
-                    t = add_seconds(dep_time, running_time_s * fraction)
+                    t = add_seconds(dep_time, offsets[seq])
                     stop_time_rows.append({
                         "trip_id": trip_id, "stop_id": s["stop_id"], "stop_sequence": seq,
                         "arrival_time": t, "departure_time": t,
@@ -624,9 +625,9 @@ def main():
                 for trip_idx, dep_time in enumerate(pdf_times):
                     trip_id = f"{route_id}_{dir_suffix}_{trip_idx}"
                     trip_rows.append({"route_id": route_id, "service_id": "Diario", "trip_id": trip_id})
+                    offsets = hop_offsets_s(ordered_stops, AVERAGE_SPEED_KMH)  # see stop_timing.py
                     for seq, s in enumerate(ordered_stops):
-                        fraction = s["dist_along"] / dl["total_len_m"] if dl["total_len_m"] > 0 else 0
-                        t = add_seconds(dep_time, running_time_s * fraction)
+                        t = add_seconds(dep_time, offsets[seq])
                         stop_time_rows_regular.append({
                             "trip_id": trip_id, "stop_id": s["stop_id"], "stop_sequence": seq,
                             "arrival_time": t, "departure_time": t,

@@ -61,6 +61,10 @@ STOP_ROUTE_FIELD = "ruta"
 
 AVERAGE_SPEED_KMH = 18  # rough urban feeder-bus speed, for placeholder timing
 SUSPICIOUS_SNAP_DIST_M = 150  # flag stops further than this from their route's line
+# The paradas layer lists a stop once per itinerario, so a stop served in both
+# directions comes twice at the same position. The second copy goes to the other
+# direction only if that line passes within this distance; otherwise it is dropped.
+SECOND_DIRECTION_MAX_M = 50
 
 DAY_TYPE_SERVICE_IDS = {
     "laborable": "Laborable",
@@ -182,20 +186,32 @@ def assign_stops_to_directions(stops, direction_coords):
 
     by_sentido = {sentido: [] for sentido in prepared}
 
+    # The layer has one record per itinerario: a stop served in both directions
+    # appears twice (same stop_id). Snapping both copies to the closest direction
+    # put the stop twice in a row there (a zero-distance hop in OTP) and left it
+    # out of the other direction. Copies of one stop now go to different
+    # directions, closest first; a further copy only to a direction whose line
+    # passes within SECOND_DIRECTION_MAX_M.
+    copies = {}
     for stop in stops:
-        best_sentido, best_dist_along, best_perp = None, 0.0, float("inf")
+        copies.setdefault(stop["stop_id"], []).append(stop)
+
+    for stop_id, group in copies.items():
+        stop = group[0]
+        options = []
         for sentido, (line_xy, seg_cum, lat0) in prepared.items():
             dist_along, perp = _project_point(
                 stop["stop_lon"], stop["stop_lat"], line_xy, seg_cum, lat0
             )
-            if perp < best_perp:
-                best_sentido, best_dist_along, best_perp = sentido, dist_along, perp
-
-        if best_sentido is None:
-            continue
-        stop["_dist_along_m"] = best_dist_along
-        stop["_snap_dist_m"] = best_perp
-        by_sentido[best_sentido].append(stop)
+            options.append((perp, sentido, dist_along))
+        options.sort(key=lambda o: o[0])
+        for i, (copy, (perp, sentido, dist_along)) in enumerate(zip(group, options)):
+            if i > 0 and perp > SECOND_DIRECTION_MAX_M:
+                break
+            placed = dict(copy)
+            placed["_dist_along_m"] = dist_along
+            placed["_snap_dist_m"] = perp
+            by_sentido[sentido].append(placed)
 
     for stop_list in by_sentido.values():
         stop_list.sort(key=lambda s: s["_dist_along_m"])
@@ -216,10 +232,11 @@ def write_csv(path: Path, fieldnames, rows):
 
 
 def _add_minutes(hhmmss: str, minutes: float) -> str:
+    """Add a fractional number of minutes, rounded to whole seconds (rounding
+    to whole minutes gave many 0-minute hops between stops 100-200 m apart)."""
     h, m, s = (int(x) for x in hhmmss.split(":"))
-    total = h * 60 + m + minutes
-    total_int = int(round(total))
-    return f"{total_int // 60:02d}:{total_int % 60:02d}:{s:02d}"
+    total = int(round(h * 3600 + m * 60 + s + minutes * 60))
+    return f"{total // 3600:02d}:{total % 3600 // 60:02d}:{total % 60:02d}"
 
 
 def main():
