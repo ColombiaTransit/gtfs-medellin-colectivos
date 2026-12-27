@@ -41,6 +41,7 @@ from pathlib import Path
 
 import yaml
 from pyproj import Transformer
+from stop_timing import hop_offsets_s
 
 RUTAS_PATH = Path("raw/medellin_raw/vc_transporte_rutas.json")
 PARADA_PATH = Path("raw/medellin_raw/vc_transporte_parada.json")
@@ -224,9 +225,9 @@ def main():
                 trip_id = f"{route_id}_{dir_suffix}_{service_id}"
                 trip_rows.append({"route_id": route_id, "service_id": service_id,
                                    "trip_id": trip_id, "shape_id": shape_id})
+                offsets = hop_offsets_s(ordered_stops, AVERAGE_SPEED_KMH)  # see stop_timing.py
                 for seq, s in enumerate(ordered_stops):
-                    fraction = s["dist_along"] / total_len_m if total_len_m > 0 else 0
-                    t = seconds_to_gtfs_time(running_time_s * fraction)
+                    t = seconds_to_gtfs_time(offsets[seq])
                     stop_time_rows.append({
                         "trip_id": trip_id, "stop_id": s["stop_id"], "stop_sequence": seq,
                         "arrival_time": t, "departure_time": t,

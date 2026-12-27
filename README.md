@@ -29,7 +29,11 @@ handles Metro de Medellín's own feed.
 Rules used throughout: the ArcGIS geometry is trusted; frequencies come from
 official acts where possible and are never invented; every assumption or
 uncertain match is written into `route_desc` and the docs; Moovit is not used as
-a source.
+a source. Stop times come from the distance along the line at an assumed speed,
+but a hop is never faster than its straight-line distance at that speed
+(`scripts/stop_timing.py`), and a trip never calls at the same stop twice in a
+row (feeder stops listed once per direction go to both directions;
+`merge_gtfs.py` drops a repeated call that appears after stops are shared).
 
 ---
 

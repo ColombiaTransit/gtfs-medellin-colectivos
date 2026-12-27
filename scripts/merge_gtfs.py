@@ -160,12 +160,22 @@ def main():
                 row["shape_id"] = maps["shape"].get(r["shape_id"], r["shape_id"])
             add_cols("trips", row); merged["trips"].append(row)
 
-        for f in ("stop_times", "frequencies"):
-            for r in feed.get(f, []):
-                row = dict(r, trip_id=maps["trip"][r["trip_id"]])
-                if f == "stop_times":
-                    row["stop_id"] = maps["stop"][r["stop_id"]]
-                add_cols(f, row); merged[f].append(row)
+        # Two records of one ArcGIS paradero in a direction become the same stop
+        # here; a trip then calls at it twice in a row (a zero-distance hop in
+        # OTP). The repeated call is dropped; stop_sequence may keep a gap.
+        last_stop, repeated = {}, 0
+        for r in sorted(feed.get("stop_times", []), key=lambda r: (r["trip_id"], int(r["stop_sequence"]))):
+            row = dict(r, trip_id=maps["trip"][r["trip_id"]], stop_id=maps["stop"][r["stop_id"]])
+            if last_stop.get(row["trip_id"]) == row["stop_id"]:
+                repeated += 1
+                continue
+            last_stop[row["trip_id"]] = row["stop_id"]
+            add_cols("stop_times", row); merged["stop_times"].append(row)
+        if repeated:
+            print(f"  {key}: {repeated} repeated call(s) at the same stop dropped")
+        for r in feed.get("frequencies", []):
+            row = dict(r, trip_id=maps["trip"][r["trip_id"]])
+            add_cols("frequencies", row); merged["frequencies"].append(row)
 
         for r in feed.get("fare_attributes", []):
             new = remap("fare", r["fare_id"]); taken["fare"].add(new)
